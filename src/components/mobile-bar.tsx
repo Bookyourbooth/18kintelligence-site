@@ -9,12 +9,12 @@ const cookieQuestionOpen = () => cookieChoice() === "ask" || cookieSettingsOpen(
 
 /**
  * Phones and tablets: the free call one tap away from anywhere on the long page. It stays out of
- * the way of everything that matters more: it hides while a booking card is on screen, while the
+ * the way of everything that matters more: it hides while a booking card or any gold call button is on screen, while the
  * calendar sheet or the cookie question is open, and while someone is typing (so it never rides
  * above the keyboard). Hidden, it leaves the tab order too.
  *
- * The same watch sets html[data-book-away] once no booking card is on screen, which is when the
- * desktop nav's "Book a free call" turns gold. So there's one gold booking control per screen.
+ * The same watch sets html[data-book-away] once no gold booking control is on screen, which is when the
+ * desktop nav's "Book a free call" turns gold. So a screen never shows two gold bars.
  */
 export function MobileBar() {
   const [cardOnScreen, setCardOnScreen] = useState(true);
@@ -23,17 +23,23 @@ export function MobileBar() {
   const asking = useSyncExternalStore(subscribeToCookies, cookieQuestionOpen, () => false);
 
   useEffect(() => {
-    const cards = ["book", "close"].map((id) => document.getElementById(id)).filter((el): el is HTMLElement => Boolean(el));
-    if (!cards.length || !("IntersectionObserver" in window)) {
+    // The two booking cards and every gold call button in the page. A copy hidden with display:none never
+    // intersects, so it can't hold the bar down.
+    const golds = [...document.querySelectorAll<HTMLElement>("#book, #close, main a.btn.au")];
+    if (!golds.length || !("IntersectionObserver" in window)) {
       setCardOnScreen(false);
       return;
     }
     const seen = new Map<Element, boolean>();
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => seen.set(e.target, e.isIntersecting));
-      setCardOnScreen([...seen.values()].some(Boolean));
-    });
-    cards.forEach((c) => io.observe(c));
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => seen.set(e.target, e.isIntersecting));
+        setCardOnScreen([...seen.values()].some(Boolean));
+      },
+      // Hidden under the sticky header doesn't count as on screen. The header is 72px, or 64px on phones.
+      { rootMargin: `-${parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav")) || 72}px 0px 0px 0px` },
+    );
+    golds.forEach((c) => io.observe(c));
     return () => io.disconnect();
   }, []);
 

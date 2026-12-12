@@ -79,6 +79,7 @@ export default function Home() {
             <div className="hero-copy">
               <h1>I plan your marketing and carry it out myself</h1>
               <p className="hero-sub">
+                <span className="k-face hs-face" aria-hidden="true"></span>
                 I&apos;m Kwame, a growth partner for business owners. <span className="hs-more">I film the videos and build what your plan needs with AI.</span>
               </p>
             </div>
@@ -129,7 +130,7 @@ export default function Home() {
             {/* After the steps in the HTML, so phones read it last; on wide screens it docks under the intro. */}
             <div className="how-ask">
               <p className="face">
-                <img src="/journey/now.jpg" width={56} height={56} alt="Kwame" />
+                <span className="k-face" aria-hidden="true"></span>
                 <span>You&apos;ll speak to me, Kwame. I&apos;m the person who&apos;d do the work.</span>
               </p>
               <a className="btn au" href={CALL.href} {...ext}>
@@ -179,6 +180,18 @@ export default function Home() {
                     .
                   </p>
                   <small>From Instagram Insights, checked in June and November 2026.</small>
+                  {/* The real screenshots behind the figures, untouched: rounded corners only. Each opens full size. */}
+                  <div className="receipts">
+                    {[
+                      { s: reach, says: `${reach.value} ${reach.label}` },
+                      { s: firstWeek, says: `${firstWeek.value} views in the reel's first week` },
+                      { s: saves, says: `${saves.value} ${saves.label}` },
+                    ].map(({ s, says }) => (
+                      <a key={s.proof} href={s.proof} target="_blank" rel="noopener noreferrer">
+                        <img src={s.proof} width={585} height={1300} loading="lazy" alt={`Instagram Insights screenshot: ${says}`} />
+                      </a>
+                    ))}
+                  </div>
                 </div>
               )}
               <a className="build-card" href="https://bybhub.io" target="_blank" rel="noopener noreferrer">
@@ -452,9 +465,6 @@ export default function Home() {
 
       <footer className="gut">
         <div className="wrap">
-          <a className="wordmark foot-mark" href="#top">
-            <b>18k</b>intelligence
-          </a>
           <div className="foot-top">
             <div className="foot-about">
               <span className="hallmark" aria-label="Hallmark: 750, 18 karat">
@@ -492,6 +502,10 @@ export default function Home() {
               <CookieSettingsButton before=" · ">Cookie settings</CookieSettingsButton>
             </span>
           </div>
+          {/* The name closes the page. */}
+          <a className="wordmark foot-mark" href="#top">
+            <b>18k</b>intelligence
+          </a>
         </div>
       </footer>
 

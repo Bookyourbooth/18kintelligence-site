@@ -28,7 +28,7 @@
   --step-body: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
   --step-lead: clamp(1.125rem, 1.02rem + 0.5vw, 1.5rem);
   --step-head: clamp(2rem, 1.25rem + 2.1vw, 3rem);
-  --step-display: clamp(2.375rem, 1.4rem + 3.6vw, 5.25rem);
+  --step-display: clamp(2.25rem, 1.4rem + 3.6vw, 5.25rem);
   --r: 2px;
   --nav: 72px;
   --margin: clamp(20px, 3.4vw, 56px);
@@ -126,6 +126,11 @@ html[data-book-away] .nav-book:hover { filter: brightness(1.06); }
 .hero-copy, .hero-book { grid-column: 1 / -1; }
 .hero h1 { max-width: 13em; }
 .hero-sub { margin-top: clamp(16px, 2vw, 24px); font-size: var(--step-lead); line-height: 1.42; letter-spacing: -.012em; max-width: 44ch; color: var(--ink); }
+/* His face, cropped from the hero still with CSS: no filter, no ring. In the hero on phones only (wide screens have the
+   film beside it), and as the avatar in How I work. */
+.k-face { display: inline-block; flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--raise-2) url(/journey/now.jpg) 42% 29% / 216% auto no-repeat; }
+.hs-face { width: 1.75em; height: 1.75em; margin: -0.35em 0.45em -0.3em 0; vertical-align: middle; }
+@media (min-width: 901px) { .hs-face { display: none; } }
 .hero-book { margin-top: clamp(24px, 3.2vw, 40px); display: grid; gap: 4px; justify-items: start; }
 .hero-learn .text-link { color: var(--mute); text-decoration-color: rgb(163 158 149 / .5); }
 .hero-learn .text-link:hover { color: var(--ink); text-decoration-color: var(--ink); }
@@ -161,20 +166,23 @@ html[data-book-away] .nav-book:hover { filter: brightness(1.06); }
 .chips legend span { color: var(--mute); font-weight: 400; }
 .chip { position: relative; display: block; }
 .chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.chip span { display: flex; align-items: center; gap: 12px; height: 100%; min-height: 52px; padding: 12px 16px 12px 14px; border-radius: var(--r); background: var(--au-2); color: var(--ink); font: 500 .9375rem/1.25 var(--body); transition: background-color var(--t-fast) var(--ease); }
-.chip span::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--mute); transition: border-width var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
+.chip span { display: flex; align-items: center; gap: 12px; height: 100%; min-height: 52px; padding: 12px 16px 12px 14px; border-radius: var(--r); background: var(--au-2); color: var(--ink); font: 500 .9375rem/1.25 var(--body); text-wrap: balance; transition: background-color var(--t-fast) var(--ease); }
+.chip span::before { content: ""; flex: none; box-sizing: border-box; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--mute); transition: border-width var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
 .chip:hover span, .chip input:checked + span { background: var(--au-3); }
 /* Checked is a shape change (the ring fills), not colour alone. */
 .chip input:checked + span::before { border: 5px solid var(--gold); }
 .chip input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
 .book-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .book-go { min-width: 260px; min-height: 56px; font-size: 1.0625rem; }
-.book-foot small { color: var(--mute); font-size: var(--step-small); max-width: 30ch; }
+.book-foot small { color: var(--mute); font-size: var(--step-small); max-width: 30ch; text-wrap: pretty; }
+/* The call's facts: a quiet line. The 750 hallmark stays the only bordered object. #A39E95 on --au = 6.3:1 */
+.book-facts { color: var(--mute); font: 500 var(--step-small)/1.4 var(--body); letter-spacing: .01em; font-variant-numeric: lining-nums tabular-nums; }
+.book-facts span { margin-inline: .3em; color: var(--edge); }
 @media (max-width: 600px) {
   .book { gap: 16px; padding: 20px 18px; }
   .book-line { display: none; }
   .chips { gap: 6px; }
-  .chip span { min-height: 48px; padding: 10px 12px; gap: 10px; font-size: .875rem; }
+  .chip span { min-height: 48px; padding: 8px 10px; gap: 8px; font-size: .875rem; }
   .book-go { width: 100%; min-width: 0; }
   .book-foot small { max-width: none; }
 }
@@ -191,14 +199,23 @@ section { padding-block: var(--sec); }
 .how-intro .lede { max-width: 42ch; }
 .how-ask { grid-column: 1 / span 5; grid-row: 2; align-self: end; display: grid; gap: 20px; justify-items: start; }
 .face { display: flex; align-items: center; gap: 14px; color: var(--mute); max-width: 36ch; }
-.face img { width: 56px; height: 56px; flex: none; border-radius: 50%; object-fit: cover; object-position: 50% 30%; }
 .how-body { grid-column: 7 / -1; grid-row: 1 / span 2; display: grid; gap: 48px; align-content: start; }
 .how-who { display: grid; gap: 10px; }
+.how-who h3 { font: 500 var(--step-body)/1.3 var(--body); letter-spacing: 0; color: var(--mute); }
 .how-who p { font-size: var(--step-lead); line-height: 1.42; max-width: 40ch; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 36px; counter-reset: step; }
-.steps li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: 12px; row-gap: 8px; counter-increment: step; }
-.steps li::before { content: counter(step); grid-row: 1 / span 2; font: 300 var(--step-lead)/1.25 var(--serif); color: var(--gold); font-variant-numeric: lining-nums tabular-nums; }
+.steps li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: 12px; row-gap: 8px; align-content: start; counter-increment: step; }
+.steps li::before { content: counter(step); grid-row: 1 / span 2; font: 300 var(--step-lead)/1.25 var(--serif); color: var(--mute); font-variant-numeric: lining-nums tabular-nums; }
 .steps p { color: var(--mute); max-width: 52ch; }
+/* Wide screens: the intro and who it's for share the top line, the steps run across as one row, the ask closes it. */
+@media (min-width: 1240px) {
+  .how { row-gap: clamp(56px, 6vw, 88px); }
+  .how-intro { grid-column: 1 / span 6; grid-row: 1; }
+  .how-body { display: contents; }
+  .how-who { grid-column: 8 / -1; grid-row: 1; align-self: start; padding-top: .5rem; }
+  .steps { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .how-ask { grid-column: 1 / -1; grid-row: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px; }
+}
 @media (max-width: 900px) {
   .how-intro, .how-body, .how-ask { grid-column: 1 / -1; grid-row: auto; }
   .how-ask .btn.au { width: 100%; min-height: 56px; }
@@ -208,7 +225,7 @@ section { padding-block: var(--sec); }
 .proof-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 32px; align-items: end; margin-bottom: clamp(40px, 5vw, 64px); }
 .proof-top .sec-head { grid-column: 1 / span 6; margin: 0; }
 .figure { grid-column: 8 / -1; display: grid; gap: 8px; justify-items: start; }
-.figure b { font-size: var(--step-display); font-weight: 300; line-height: .95; letter-spacing: -.02em; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); }
+.figure b { font-size: clamp(4.5rem, 1.2rem + 8.4vw, 9.5rem); font-weight: 300; line-height: .9; letter-spacing: -.035em; margin-left: -.04em; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); }
 .figure span { font-size: var(--step-lead); line-height: 1.35; max-width: 24ch; }
 .figure .text-link { font-size: var(--step-small); color: var(--mute); }
 @media (max-width: 900px) { .proof-top .sec-head, .figure { grid-column: 1 / -1; } }
@@ -225,11 +242,23 @@ section { padding-block: var(--sec); }
 .proof-more { margin-top: 40px; display: grid; gap: 8px; }
 .proof-more p { font-size: var(--step-lead); line-height: 1.45; max-width: 52ch; }
 .proof-more small { color: var(--mute); font-size: var(--step-small); }
+/* The real Insights screenshots, untouched: rounded corners only, no border, no filter. Each opens full size. */
+.receipts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 440px; }
+.receipts a { display: block; aspect-ratio: 9 / 16; overflow: hidden; border-radius: var(--r); background: var(--raise); }
+.receipts img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+@media (min-width: 901px) {
+  .proof-more { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .proof-more > p, .proof-more > small { grid-column: 1 / span 7; }
+  .proof-more > p { grid-row: 1; align-self: end; }
+  .proof-more > small { grid-row: 2; align-self: start; }
+  .receipts { grid-column: 9 / -1; grid-row: 1 / span 2; justify-self: end; width: 100%; }
+}
+@media (max-width: 900px) { .receipts { margin-top: 12px; max-width: 360px; } }
 .build-card { margin-top: clamp(56px, 7vw, 104px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 20px; align-items: end; color: inherit; text-decoration: none; }
 .bc-pic { grid-column: 1 / span 7; display: block; aspect-ratio: 16 / 10; border-radius: var(--r); overflow: hidden; background: var(--raise); }
-.bc-pic img { width: 100%; height: 100%; object-fit: cover; }
+.bc-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .bc-copy { grid-column: 8 / -1; display: grid; gap: 12px; justify-items: start; }
-.bc-copy b { font: 400 var(--step-head)/1.08 var(--serif); letter-spacing: -.015em; }
+.bc-copy b { font: 400 var(--step-head)/1.08 var(--serif); letter-spacing: -.015em; text-wrap: balance; }
 .bc-copy > span:not(.text-link) { color: var(--mute); max-width: 40ch; }
 .build-card:hover .text-link { text-decoration-color: var(--ink); }
 .build-card:focus-visible { outline: none; }
@@ -271,6 +300,8 @@ section { padding-block: var(--sec); }
 .faq-wrap .sec-head { grid-column: 1 / span 5; position: sticky; top: calc(var(--nav) + 24px); margin: 0; }
 .faq-ask { margin-top: 16px; display: grid; gap: 16px; justify-items: start; color: var(--mute); }
 .faq { grid-column: 7 / -1; display: grid; gap: 4px; }
+/* Wide screens: the text sits on the column line and the hover/open tone hangs into the gutter. */
+@media (min-width: 901px) { .faq { margin-inline: -20px; } }
 .faq h3 { font-size: var(--step-body); color: var(--mute); font-weight: 500; padding: 0 20px 8px; }
 .faq h3 ~ h3 { margin-top: 32px; }
 .faq details { border-radius: var(--r); transition: background-color var(--t-fast) var(--ease); }
@@ -295,11 +326,14 @@ section { padding-block: var(--sec); }
 
 /* Learn: the second path. The kit on the left, what's on the way as one quiet list on the right. No gold fills. */
 .learn { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 56px; align-items: start; }
-.learn-kit { grid-column: 1 / span 5; display: grid; gap: 20px; }
+.learn-kit { grid-column: 1 / span 5; display: grid; gap: 20px; align-content: start; padding: clamp(24px, 3vw, 44px); background: var(--raise); border-radius: var(--r); }
+.learn-kit .btn.quiet { background: var(--raise-3); }
+.learn-kit .btn.quiet:hover { background: #35302B; }
 .lk-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
 .learn-kit > p { color: var(--mute); max-width: 46ch; }
 .learn-next { grid-column: 7 / -1; display: grid; gap: 28px; }
 .ln-head { display: grid; gap: 8px; }
+.ln-head h3 { font: 500 var(--step-body)/1.3 var(--body); letter-spacing: 0; color: var(--mute); }
 .ln-head p { color: var(--mute); max-width: 52ch; }
 .ln-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
 .ln-list > li { display: grid; gap: 4px; scroll-margin-top: 96px; }
@@ -309,9 +343,28 @@ section { padding-block: var(--sec); }
 .ln-list .kind { margin-left: auto; }
 .ln-list p { color: var(--mute); max-width: 56ch; }
 @media (max-width: 900px) { .learn-kit, .learn-next { grid-column: 1 / -1; } }
+/* Wide screens: the kit is one full-width band; what's on the way reads as a ledger, names left, descriptions right. */
+@media (min-width: 901px) {
+  .learn { row-gap: clamp(48px, 5vw, 72px); }
+  .learn-kit { grid-column: 1 / -1; }
+  .learn-next { grid-column: 1 / -1; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 28px; }
+  .ln-head, .ln-list { grid-column: 1 / -1; }
+  .ln-head, .ln-list > li { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; }
+  .ln-head > h3, .ln-list > li > div { grid-column: 1 / span 5; }
+  .ln-head > p, .ln-list > li > p { grid-column: 7 / -1; }
+  .learn-next > .capture { grid-column: 7 / -1; }
+}
+/* The kit's text and form sit side by side only once the form's column can hold the field and the button on one line. */
+@media (min-width: 1180px) {
+  .learn-kit { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 12px; }
+  .learn-kit > .lk-head, .learn-kit > p { grid-column: 1 / span 6; }
+  .learn-kit > .lk-head { align-self: end; }
+  .learn-kit > p { align-self: start; }
+  .learn-kit > .capture { grid-column: 8 / -1; grid-row: 1 / span 2; align-self: center; }
+}
 
 /* Email forms: a field with a real edge and a quiet button beside it. */
-.capture { display: grid; gap: 10px; max-width: 520px; }
+.capture { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; max-width: 520px; }
 .capture-row { display: flex; gap: 8px; }
 .capture-row input { flex: 1; min-width: 0; min-height: 52px; padding: 0 16px; background: var(--bg); border: 1px solid var(--edge); border-radius: var(--r); color: var(--ink); font: 400 1rem/1 var(--body); }
 .capture-row input::placeholder { color: var(--mute); }
@@ -458,7 +511,9 @@ section { padding-block: var(--sec); }
 
 /* Closing band: the lit surface comes back as a whole field. The page's one centred moment. */
 .close-band { background: var(--au); padding-block: clamp(80px, 10vw, 144px); }
-.close { max-width: 680px; display: grid; justify-items: center; text-align: center; gap: 16px; }
+.close { max-width: 1040px; display: grid; justify-items: center; text-align: center; gap: 20px; }
+.close h2 { font-size: var(--step-display); font-weight: 360; line-height: 1.04; letter-spacing: -.022em; }
+@media (max-width: 600px) { .close h2 { font-weight: 400; } }
 .close .lede { max-width: 36ch; }
 .book.book-band { padding: 0; background: none; max-width: none; justify-items: center; margin-top: 12px; }
 .book-band .book-foot { flex-direction: column; gap: 16px; }
@@ -473,8 +528,8 @@ footer .wrap { container-type: inline-size; }
 .foot-about { grid-column: 1 / span 5; display: grid; gap: 16px; }
 .foot-about p { color: var(--mute); max-width: 36ch; }
 .foot-top .capture { grid-column: 7 / -1; }
-.foot-mark { display: block; font-size: min(calc((100vw - 2 * var(--margin)) / 6.8), 228px); font-size: min(14.9cqi, 228px); line-height: .82; letter-spacing: -0.055em; white-space: nowrap; margin: clamp(56px, 7vw, 96px) 0 24px; }
-.foot-bot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--mute); font-size: var(--step-small); }
+.foot-mark { display: block; font-size: min(calc((100vw - 2 * var(--margin)) / 7), 220px); font-size: min(14.35cqi, 220px); line-height: .86; letter-spacing: -0.035em; white-space: nowrap; margin: clamp(48px, 6vw, 88px) 0 0; }
+.foot-bot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: clamp(40px, 5vw, 64px); color: var(--mute); font-size: var(--step-small); }
 .foot-bot a { color: var(--mute); }
 .socials { display: flex; gap: 4px 20px; flex-wrap: wrap; align-items: center; }
 .socials a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--ink); }

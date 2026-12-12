@@ -27,12 +27,12 @@ type Props = {
 export function BookCard({ id, title, line, className, chips = true, labelledBy, children }: Props) {
   const [focus, setFocus] = useState("");
   const headingId = title ? `${id}-h` : undefined;
+  // The call's facts as one quiet line, so the gold button is the only lit thing in the card.
   const facts = (
-    <span className="hallmark" aria-label={`Free, ${site.call.length}, ${site.call.format}`}>
-      <span>Free</span>
-      <span>{site.call.length.replace(" ", "\u00a0")}</span>
-      <span>{site.call.format.replace(" ", "\u00a0")}</span>
-    </span>
+    <p className="book-facts">
+      Free <span aria-hidden="true">·</span> {site.call.length.replace(" ", "\u00a0")} <span aria-hidden="true">·</span>{" "}
+      {site.call.format.replace(" ", "\u00a0")}
+    </p>
   );
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
