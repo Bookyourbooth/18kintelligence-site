@@ -3,11 +3,13 @@
 import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
+import { isFunnelSlug } from "@/funnels";
 import {
   PIXEL_SCRIPT,
   chooseCookies,
   cookieChoice,
   cookieSettingsOpen,
+  dmFormDone,
   isSilentPath,
   openCookieSettings,
   pageView,
@@ -27,6 +29,9 @@ export function CookieConsent() {
   const open = useSyncExternalStore(subscribeToCookies, cookieSettingsOpen, () => false);
   const pathname = usePathname();
   const silent = isSilentPath(pathname);
+  const sent = useSyncExternalStore(subscribeToCookies, dmFormDone, () => false);
+  // On an Instagram DM page the question would sit over the form, so it waits until the form is sent.
+  const later = isFunnelSlug(pathname.slice(1)) && !sent;
 
   useEffect(() => {
     pageView(pathname);
@@ -38,7 +43,7 @@ export function CookieConsent() {
     <>
       {choice === "accepted" && !silent && <Script id="meta-pixel" src={PIXEL_SCRIPT} strategy="afterInteractive" />}
 
-      {(open || (choice === "ask" && !silent)) && (
+      {(open || (choice === "ask" && !silent && !later)) && (
         <section className="cookies" aria-labelledby="cookie-question">
           <h2 id="cookie-question">Can I use advertising cookies?</h2>
           <p>

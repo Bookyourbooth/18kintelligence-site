@@ -1,0 +1,296 @@
+/**
+ * The Instagram comment-to-DM pages, one per keyword. The auto-reply app (Bookyourbooth/ig-autoreply,
+ * config/rules.json) sends people to these exact addresses, so a page's slug never changes.
+ *
+ * GAPS. Anything written as `todo("…")` is something Kwame still has to supply. It shows on the page in a
+ * dashed "To add" box, so it can never pass for finished work, and `gaps()` lists it. Switch a keyword on in
+ * the auto-reply app only once its page has no gaps left.
+ *
+ * DELIVERY. A pack goes out on screen and by email once its `url` is set: a file in /public, or a Notion,
+ * Google Drive or YouTube link. Until then the form still works. The email says the pack will follow, and
+ * Kwame gets a note to send it by hand.
+ *
+ * TAGS. Every sign-up is saved in Resend with its page as `source`. Learners (system, edit, prompt, learn) also
+ * join the "18K Intelligence list", the weekly email. Business owners (growth, win) don't: they hear about
+ * working together instead. Once the segments below exist, each sign-up also joins its page's segment and its
+ * audience's.
+ */
+
+export type Todo = { todo: string };
+export type Copy = string | Todo;
+export const todo = (what: string): Todo => ({ todo: what });
+export const isTodo = (c: unknown): c is Todo => typeof c === "object" && c !== null && "todo" in c;
+
+export const FUNNEL_SLUGS = ["growth", "system", "edit", "prompt", "learn", "win"] as const;
+export type FunnelSlug = (typeof FUNNEL_SLUGS)[number];
+export const isFunnelSlug = (s: unknown): s is FunnelSlug => typeof s === "string" && (FUNNEL_SLUGS as readonly string[]).includes(s);
+
+export type Pack = {
+  /** How the email and the page name it, e.g. "the growth playbook". */
+  name: string;
+  /** Where it lives: a file in /public ("/packs/prompts.pdf") or a full Notion, Google Drive or YouTube link. Empty until it exists. */
+  url: string;
+  /** A lesson's YouTube video id, to play it on the page (an unlisted video is fine). */
+  video?: string;
+  /** The button that opens it. */
+  open: string;
+  /** What the page shows where the pack goes, until `url` is set. */
+  missing: Todo;
+  /** A line under it, in Kwame's words from the DM. */
+  after?: string;
+  subject: string;
+};
+
+export type Next =
+  | { kind: "call"; heading: string; text: string; button: string }
+  | { kind: "waitlist"; heading: string; text: string; button: string; done: string }
+  | { kind: "link"; heading: string; text: Copy; button: string; href: string; hrefTodo?: Todo };
+
+export type Funnel = {
+  slug: FunnelSlug;
+  audience: "business" | "learner";
+  /** The comment keyword(s) in the auto-reply app. */
+  keyword: string;
+  /** The browser tab, and the link preview in the DM. */
+  title: string;
+  description: string;
+  /** The second half of the 750 hallmark. */
+  stamp: string;
+  h1: string;
+  lede: string;
+  /** "business" adds business name and Instagram handle. "application" is /win's form. */
+  fields: "basic" | "business" | "application";
+  button: string;
+  /** What it holds, under the form. */
+  inside: { heading: string; items: Copy[] };
+  /** What they get. /win has none: it's an application. */
+  pack?: Pack;
+  next: Next;
+};
+
+/** The /win closing date, shown under the form and in the rules. Write it as a sentence, e.g. "Closes Friday 30 January 2027 at 11:59pm UK time." */
+export const WIN_CLOSES: Copy = todo("Closing date and time (UK time)");
+
+/**
+ * /win/rules. Each gap is a decision only Kwame can make. Have the finished rules checked before the competition
+ * opens: this is a plain-English draft, not legal advice.
+ */
+export const winRules = {
+  promoter: todo("Who runs it: your full name or business name, and a business address"),
+  prize: todo("The prize: exactly what the winner gets (for example how many videos or which software), roughly what it's worth, and by when it's delivered"),
+  winners: todo("How many winners"),
+  judging: todo("How winners are picked: the criteria, and the judges. One judge must be independent of you and of the entrants, and their full name given on request"),
+  told: todo("When and how winners are told, for example by email within 7 days of the closing date, and how long they have to reply"),
+  announced: todo("How winners are announced, for example the business name on Instagram, with their permission"),
+  series: todo("If the work is filmed for the challenge series: say so, and what winners agree to"),
+};
+
+const WAITLIST: Next = {
+  kind: "waitlist",
+  heading: "Want to go further?",
+  text: "My courses and the 18K Club open soon. Join the waitlist to hear first. Founding members keep their price for life.",
+  button: "Join the waitlist",
+  done: "You're on the waitlist. I'll email you when doors open.",
+};
+
+const OPENS_HERE = "Fill this in and it opens here, with a copy sent to your inbox.";
+
+export const funnels: Record<FunnelSlug, Funnel> = {
+  growth: {
+    slug: "growth",
+    audience: "business",
+    keyword: "GROWTH",
+    title: "The growth playbook I use with brands",
+    description: "Free for business owners. It opens straight away, and I'll email you a copy.",
+    stamp: "Free playbook",
+    h1: "The growth playbook I use with brands",
+    lede: "Free for business owners. Fill this in and it opens here, with a copy sent to your inbox.",
+    fields: "business",
+    button: "Send me the playbook",
+    inside: {
+      heading: "What's in it",
+      items: [todo("One line on what a business owner gets from the playbook"), todo("Three to five short points on what's inside")],
+    },
+    pack: {
+      name: "the growth playbook",
+      url: "",
+      open: "Open the playbook",
+      missing: todo("The playbook itself: a PDF, or a Notion or Google Drive link. It opens here and goes out in the email."),
+      subject: "Your growth playbook",
+    },
+    next: {
+      kind: "call",
+      heading: "Want help putting it to work?",
+      text: "Book a free 30-minute call. Tell me what your business does, and I'll tell you where I'd start.",
+      button: "Book a free 30-min call",
+    },
+  },
+
+  system: {
+    slug: "system",
+    audience: "learner",
+    keyword: "SYSTEM",
+    title: "The system I run my content and business on",
+    description: "Free. It opens straight away, and I'll email you a copy.",
+    stamp: "Free system",
+    h1: "The system I run my content and business on",
+    lede: OPENS_HERE,
+    fields: "basic",
+    button: "Send me the system",
+    inside: { heading: "What's in it", items: [todo("What the system covers, in three to five short points")] },
+    pack: {
+      name: "the system",
+      url: "",
+      open: "Open the system",
+      missing: todo("The system itself: a Notion template, a doc or a video link."),
+      subject: "The system I run my content and business on",
+    },
+    next: WAITLIST,
+  },
+
+  edit: {
+    slug: "edit",
+    audience: "learner",
+    keyword: "EDIT",
+    title: "My editing style, broken down step by step",
+    description: "Free. It opens straight away, and I'll email you a copy.",
+    stamp: "Free breakdown",
+    h1: "My editing style, broken down step by step",
+    lede: OPENS_HERE,
+    fields: "basic",
+    button: "Send me the breakdown",
+    inside: { heading: "What's in it", items: [todo("The steps the breakdown walks through")] },
+    pack: {
+      name: "the editing breakdown",
+      url: "",
+      open: "Open the breakdown",
+      missing: todo("The breakdown itself: a video, PDF or Notion link."),
+      after: "Try it on your next video and tag me @18kintelligence. I want to see it.",
+      subject: "My editing style, broken down",
+    },
+    next: WAITLIST,
+  },
+
+  prompt: {
+    slug: "prompt",
+    audience: "learner",
+    keyword: "PROMPT, PROMPTS",
+    title: "My free prompt pack",
+    description: "It opens straight away, and I'll email you a copy.",
+    stamp: "Free prompts",
+    h1: "My free prompt pack",
+    lede: OPENS_HERE,
+    fields: "basic",
+    button: "Send me the prompts",
+    inside: { heading: "What's in it", items: [todo("How many prompts there are, and what they're for")] },
+    pack: {
+      name: "the prompt pack",
+      url: "",
+      open: "Open the prompt pack",
+      missing: todo("The prompt pack itself: a PDF, Notion or Google Doc link."),
+      after: "Save it. You'll be using these every week.",
+      subject: "Your free prompt pack",
+    },
+    next: WAITLIST,
+  },
+
+  learn: {
+    slug: "learn",
+    audience: "learner",
+    keyword: "LEARN",
+    title: "A free lesson from my course",
+    description: "Watch it straight away, and I'll email you the link.",
+    stamp: "Free lesson",
+    h1: "A free lesson from my course",
+    lede: "Fill this in and the lesson plays right here. I'll email you the link too.",
+    fields: "basic",
+    button: "Watch the lesson",
+    inside: { heading: "About the lesson", items: [todo("Which course it's from, and what the lesson teaches")] },
+    pack: {
+      name: "the free lesson",
+      url: "",
+      video: "",
+      open: "Watch the lesson",
+      missing: todo("The lesson: a YouTube link (unlisted is fine) to play here, or a written lesson."),
+      subject: "Your free lesson",
+    },
+    next: {
+      kind: "waitlist",
+      heading: "If it clicked, join the waitlist",
+      text: "The course and the 18K Club open soon. People on the waitlist hear first, and founding members keep their price for life.",
+      button: "Join the waitlist",
+      done: "You're on the waitlist. I'll email you when doors open.",
+    },
+  },
+
+  win: {
+    slug: "win",
+    audience: "business",
+    keyword: "WIN",
+    title: "Win a free video campaign or software build",
+    description: "Apply for your business. UK businesses only, free to enter.",
+    stamp: "Free to enter",
+    h1: "Win a free video campaign or software build for your business",
+    lede: "For UK businesses. Tell me about yours and what you need. It takes a few minutes.",
+    fields: "application",
+    button: "Send my application",
+    inside: {
+      heading: "How it works",
+      items: [
+        "It's free to apply, and you don't have to buy, follow or share anything.",
+        winRules.prize,
+        winRules.judging,
+        WIN_CLOSES,
+        winRules.series,
+      ],
+    },
+    next: {
+      kind: "link",
+      heading: "What happens next",
+      text: winRules.told,
+      button: "Watch the challenge series",
+      href: "https://instagram.com/18kintelligence",
+      hrefTodo: todo("Where the challenge series lives. The button opens your Instagram for now."),
+    },
+  },
+};
+
+export const WIN_NEEDS = { video: "Video marketing", software: "A software build", unsure: "Not sure yet" } as const;
+export type WinNeed = keyof typeof WIN_NEEDS;
+
+/**
+ * Resend segments for the tags. An empty id is skipped, so sign-ups still work before the segments exist.
+ * Learners who opt in also join the "18K Intelligence list" (RESEND_SEGMENT_ID). Business owners don't.
+ */
+export const SEGMENTS: { page: Record<FunnelSlug, string>; audience: Record<Funnel["audience"], string>; waitlist: string } = {
+  page: { growth: "", system: "", edit: "", prompt: "", learn: "", win: "" },
+  audience: { business: "", learner: "" },
+  waitlist: "",
+};
+
+/**
+ * Contact fields saved alongside `source`. Resend refuses a contact with a field it doesn't know, so a key
+ * goes in here only once it exists in Resend (Audience, Properties).
+ * The full set: business_name, instagram, website, utm_source, utm_medium, utm_campaign, utm_content, utm_term.
+ */
+export const CONTACT_FIELDS: readonly string[] = [];
+
+/** Every gap on a page, as plain text, for the README and for checking before a keyword goes on. */
+export function gaps(slug: FunnelSlug): string[] {
+  const f = funnels[slug];
+  const out = new Set<string>();
+  const add = (c: Copy | undefined) => {
+    if (isTodo(c)) out.add(c.todo);
+  };
+  f.inside.items.forEach(add);
+  if (f.pack && !f.pack.url && !f.pack.video) add(f.pack.missing);
+  if (f.next.kind === "link") {
+    add(f.next.text);
+    add(f.next.hrefTodo);
+  }
+  if (slug === "win") {
+    add(WIN_CLOSES);
+    Object.values(winRules).forEach(add);
+  }
+  return [...out];
+}

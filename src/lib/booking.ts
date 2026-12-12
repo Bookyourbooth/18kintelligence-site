@@ -6,9 +6,10 @@ import { site } from "@/content";
  * loads only when someone asks to see times, never on page load.
  */
 
-type State = { open: boolean; focus: string };
+/** `from` is the page a booking started on when it isn't the home page, such as "/growth". */
+type State = { open: boolean; focus: string; from: string };
 
-let state: State = { open: false, focus: "" };
+let state: State = { open: false, focus: "", from: "" };
 const listeners = new Set<() => void>();
 
 const set = (next: State) => {
@@ -24,17 +25,20 @@ export function subscribeToBooking(listener: () => void) {
 }
 
 export const bookingState = () => state;
-export const SERVER_STATE: State = { open: false, focus: "" };
+export const SERVER_STATE: State = { open: false, focus: "", from: "" };
 
 /** Where bookings from this site say they came from, so Kwame can tell them apart in Cal.com. */
 export const BOOKED_FROM = "Booked from 18kintelligence.com";
 
-/** The note Cal.com prefills on its form. Visitors can still edit it there. */
-export const bookingNote = (focus: string) => (focus ? `Help with: ${focus}. ${BOOKED_FROM}` : BOOKED_FROM);
+/** The note Cal.com prefills on its form, e.g. "Booked from 18kintelligence.com/growth". Visitors can still edit it there. */
+export const bookingNote = (focus: string, from = "") => {
+  const where = `${BOOKED_FROM}${from}`;
+  return focus ? `Help with: ${focus}. ${where}` : where;
+};
 
 /** The Cal.com page, dark to match the site, with the note prefilled. */
-export function bookingSrc(focus = "") {
-  const q = new URLSearchParams({ theme: "dark", notes: bookingNote(focus) });
+export function bookingSrc(focus = "", from = "") {
+  const q = new URLSearchParams({ theme: "dark", notes: bookingNote(focus, from) });
   return `${site.call.url}?${q}`;
 }
 
@@ -52,9 +56,9 @@ export const takeOpener = () => {
   return el;
 };
 
-export function openBooking(focus = "", opener?: Element | null) {
+export function openBooking(focus = "", opener?: Element | null, page = "") {
   from = opener instanceof HTMLElement ? opener : document.activeElement instanceof HTMLElement ? document.activeElement : null;
-  set({ open: true, focus });
+  set({ open: true, focus, from: page });
 }
 
 export function closeBooking() {

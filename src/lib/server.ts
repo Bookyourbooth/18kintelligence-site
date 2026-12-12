@@ -72,22 +72,91 @@ export function layout(inner: string): string {
 </table></td></tr></table></body></html>`;
 }
 
+/** Resend's answers worth another go: too many requests a second, or a request that failed on the way. */
+const AGAIN = new Set(["rate_limit_exceeded", "application_error", "internal_server_error", "concurrent_idempotent_requests"]);
+
 /**
- * Adds or updates a contact in the "18K Intelligence list" segment. Best effort: a
- * failure is logged, never shown to the visitor, because the email they
- * asked for has already gone.
+ * Calls Resend, and tries twice more when the answer is worth another go. It allows 10 requests a second across
+ * bybhub, 4angles and 18K, and a request can fail on the way. Give an email an idempotency key, so a retry after
+ * a send that did go through isn't a second email.
+ */
+export async function withRetry<T extends { error: { name: string } | null }>(call: () => Promise<T>): Promise<T> {
+  let res = await call();
+  for (let wait = 700; res.error && AGAIN.has(res.error.name) && wait <= 1400; wait *= 2) {
+    await new Promise((r) => setTimeout(r, wait + Math.random() * 300));
+    res = await call();
+  }
+  return res;
+}
+
+/**
+ * Saves a contact, or adds to the one already there. Best effort: a failure is logged, never shown to the visitor,
+ * whose email has already gone.
+ *
+ * This Resend account is shared with bybhub and 4angles, and a contact's unsubscribe covers all of them. So a
+ * contact that already exists keeps its unsubscribe whatever this form says, and keeps its `source`, the place it
+ * first came from. It gains the segments, a name it didn't have, and the other fields.
+ * - `properties`: only keys that exist in Resend, or it refuses the whole save (see CONTACT_FIELDS in funnels.ts).
+ * - `segments`: ids to join. Empty ones are skipped.
+ * - `optIn`: whether a new contact gets broadcasts. False makes it unsubscribed.
+ */
+export async function upsertContact(c: {
+  email: string;
+  name?: string;
+  properties: Record<string, string>;
+  segments: string[];
+  optIn: boolean;
+}) {
+  const m = mailer();
+  if (!m) return;
+  const [firstName, ...rest] = (c.name ?? "").trim().split(/\s+/);
+  const names = { firstName: firstName || undefined, lastName: rest.join(" ") || undefined };
+  const segments = [...new Set(c.segments.filter(Boolean))];
+
+  const found = await withRetry(() => m.resend.contacts.get({ email: c.email }));
+  if (found.error && found.error.name !== "not_found" && found.error.statusCode !== 404) {
+    console.error("contact not saved: lookup failed", c.properties.source, found.error);
+    return;
+  }
+
+  if (!found.data) {
+    const created = await withRetry(() =>
+      m.resend.contacts.create({
+        email: c.email,
+        ...names,
+        unsubscribed: !c.optIn,
+        properties: c.properties,
+        segments: segments.map((id) => ({ id })),
+      }),
+    );
+    if (!created.error) return;
+    // Two sign-ups at once can both find nothing, and then the second can't create it. It joins the segments below.
+    console.error("contact not created", c.properties.source, created.error);
+  } else {
+    const fields = Object.fromEntries(Object.entries(c.properties).filter(([k]) => k !== "source"));
+    const patch = {
+      ...(!found.data.first_name && names.firstName ? { firstName: names.firstName } : {}),
+      ...(!found.data.last_name && names.lastName ? { lastName: names.lastName } : {}),
+      ...(Object.keys(fields).length ? { properties: fields } : {}),
+    };
+    if (Object.keys(patch).length) {
+      const updated = await withRetry(() => m.resend.contacts.update({ email: c.email, ...patch }));
+      if (updated.error) console.error("contact not updated", c.properties.source, updated.error);
+    }
+  }
+
+  for (const segmentId of segments) {
+    const added = await withRetry(() => m.resend.contacts.segments.add({ email: c.email, segmentId }));
+    if (added.error) console.error("contact not added to segment", segmentId, added.error);
+  }
+}
+
+/**
+ * A sign-up from the home page's forms, or a buyer: into the "18K Intelligence list" segment. Best effort, like
+ * upsertContact: someone already there (from a DM page, say) joins the list and keeps their unsubscribe.
  */
 export async function saveContact(email: string, source: string, name?: string) {
   const m = mailer();
   if (!m?.segmentId) return;
-  const [firstName, ...rest] = (name ?? "").trim().split(/\s+/);
-  const res = await m.resend.contacts.create({
-    email,
-    firstName: firstName || undefined,
-    lastName: rest.join(" ") || undefined,
-    unsubscribed: false,
-    segments: [{ id: m.segmentId }],
-    properties: { source },
-  });
-  if (res.error) console.error("contact not saved", source, res.error);
+  await upsertContact({ email, name, properties: { source }, segments: [m.segmentId], optIn: true });
 }

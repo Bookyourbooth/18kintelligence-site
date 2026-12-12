@@ -28,7 +28,7 @@ const SLOW_MS = 10_000;
  * instead; Cmd, Ctrl, Shift and middle clicks still get a new tab. Arriving at /#pick-a-time opens it.
  */
 export function BookSheet() {
-  const { open, focus } = useSyncExternalStore(subscribeToBooking, bookingState, () => SERVER_STATE);
+  const { open, focus, from } = useSyncExternalStore(subscribeToBooking, bookingState, () => SERVER_STATE);
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -45,7 +45,8 @@ export function BookSheet() {
       // The sheet's own new-tab link is the way out when the frame won't load, so it stays a link.
       if (!a || !isBookingHref(a.getAttribute("href")) || a.closest("dialog")) return;
       e.preventDefault();
-      openBooking("", a);
+      // A funnel page's call button says where it is (data-booked-from), so the booking's note can too.
+      openBooking("", a, (a as HTMLElement).dataset.bookedFrom ?? "");
     };
     const onPointer = (e: PointerEvent) => {
       // A touch may be the start of a scroll, so only a mouse or pen press warms up the connection.
@@ -68,7 +69,7 @@ export function BookSheet() {
     if (!d) return;
     if (open && !d.open) {
       opener.current = takeOpener();
-      const next = bookingSrc(focus);
+      const next = bookingSrc(focus, from);
       // Same answer as last time: keep the frame, and any half-filled booking in it.
       if (next !== src) {
         setReady(false);
@@ -80,7 +81,7 @@ export function BookSheet() {
     } else if (!open && d.open) {
       d.close();
     }
-  }, [open, focus, src]);
+  }, [open, focus, from, src]);
 
   // Say so if the calendar is slow, so the new-tab link is the obvious next step.
   useEffect(() => {
