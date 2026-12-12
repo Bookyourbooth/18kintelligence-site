@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { CaptureForm } from "@/components/capture-form";
 import type { JourneyStep } from "@/content";
+import { bookingSrc, isBookingHref } from "@/lib/booking";
 
 /*
  * The About section as a story you scroll through.
@@ -412,7 +413,7 @@ export function Journey({ steps }: { steps: JourneyStep[] }) {
     [mode],
   );
 
-  // A link straight to a chapter or past the story (#ch-6, #consult) lands there once the layout has switched.
+  // A link straight to a chapter or to a part of the page (#ch-6, #book) lands there once the layout has switched.
   useEffect(() => {
     if (mode === "rest" || landed.current) return;
     landed.current = true;
@@ -426,10 +427,6 @@ export function Journey({ steps }: { steps: JourneyStep[] }) {
 
   return (
     <div className={`story ${mode}`} ref={box} style={{ "--n": n } as CSSProperties}>
-      {/* Keyboard users can pass the ten chapters in one step. */}
-      <a className="btn skip" href="#consult">
-        Skip the story
-      </a>
       <nav className="story-line" ref={line} aria-label="Chapters of the story">
         <p className="sl-now" aria-hidden="true">
           <b>{cur.when}</b>
@@ -554,7 +551,7 @@ export function Journey({ steps }: { steps: JourneyStep[] }) {
                       <a
                         className="text-link"
                         key={l.href}
-                        href={l.href}
+                        href={isBookingHref(l.href) ? bookingSrc() : l.href}
                         {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       >
                         {l.label}

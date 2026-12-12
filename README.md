@@ -1,18 +1,20 @@
 # 18K Intelligence website
 
-Personal brand site: free Starter Kit and weekly email, digital products sold through Stripe, paid 1:1 calls
-through Cal.com, and the 18K Club waitlist. Next.js 16 (App Router) · React 19 · TypeScript. Node 22 (`.nvmrc`).
+Personal brand site: free 30-minute calls booked through Cal.com, the free Starter Kit and weekly email, digital
+products sold through Stripe, and the 18K Club waitlist. Next.js 16 (App Router) · React 19 · TypeScript. Node 22 (`.nvmrc`).
 
 ## What it does
 
-- **Email signups** (`POST /api/subscribe`): hero (kit), footer (newsletter) and community (waitlist) forms.
+- **Email signups** (`POST /api/subscribe`): the Starter Kit forms in Learn, the story and the footer (`source` kit),
+  and the "On the way" list (`source` early).
   Each sends its own email through Resend and saves the contact to the "18K Intelligence list" segment with a `source`.
 - **Products** (`src/content.ts`): name, copy, price and a `live` switch. A product only sells when `live: true`
   and its `ACCESS_URL_<SLUG>` is set; until then the card says "Coming soon" and points to the list.
 - **Checkout** (`POST /api/checkout`): Stripe Checkout with the price taken from `content.ts` on the server.
 - **Delivery** (`POST /api/stripe/webhook`): on payment, emails the buyer their access link, saves them as a
   customer and emails you a sale notification. The signature check uses `STRIPE_WEBHOOK_SECRET`.
-- **1:1 calls**: the button opens your paid Cal.com event (`CAL_CONSULT_URL`) with the chosen focus as notes.
+- **Free calls**: the booking card opens the free 30-minute Cal.com event (`site.call.url` in `content.ts`) in a sheet
+  on the page, with the chosen answer as notes. Without script it opens Cal.com in a new tab.
 - **Proof sections**: stats, videos and testimonials stay hidden until you add real ones to `content.ts`.
 
 ## Run locally
@@ -37,8 +39,6 @@ npm run dev
 `next.config.ts` runs Turbopack's plugin work on threads, because Hostinger's build host kills the
 child processes it would otherwise spawn. Don't remove it.
 
-`CAL_CONSULT_URL` is read when the page is built, so redeploy after changing it.
-
 ## Stripe
 
 1. Start in test mode: `STRIPE_SECRET_KEY=sk_test_…`.
@@ -50,8 +50,8 @@ child processes it would otherwise spawn. Don't remove it.
 
 ## Cal.com
 
-Create a 60-minute paid event, install the Stripe app in Cal.com so it charges at booking, and put the
-event link in `CAL_CONSULT_URL`. Set `consult.priceLabel` in `content.ts` to show the price on the card.
+The free 30-minute event's link lives in `site.call.url` in `src/content.ts`. 4anglesagency.com uses the same
+event, so change its Cal.com description together with the copy here. Keep it free: no price on the card.
 
 ## Meta Pixel
 

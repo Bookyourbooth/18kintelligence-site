@@ -95,7 +95,7 @@ export const site = {
       { name: "Hostinger", use: "Hosting and domain email" },
       { name: "Resend", use: "Emails and the mailing list" },
       { name: "Stripe", use: "Payments" },
-      { name: "Cal.com", use: "Paid call bookings" },
+      { name: "Cal.com", use: "Call bookings" },
     ],
     /** e.g. { name: "Sony FX3", use: "Main camera" } */
     gear: [] as { name: string; use: string }[],
@@ -115,30 +115,31 @@ export const site = {
   ] as { value: string; label: string; period: string; proof: string }[],
   /** Looping clips of real posts. Each tile opens the post on Instagram. */
   videos: [
-    { title: "A 7‑second reel that reached the most people", tag: "Reach", src: "/work/reels/reach.mp4", poster: "/work/reach.jpg", href: "https://www.instagram.com/reel/DZ5alo8M8sv/" },
+    { title: "A 7‑second reel that reached the most people", tag: "280,776 views", src: "/work/reels/reach.mp4", poster: "/work/reach.jpg", href: "https://www.instagram.com/reel/DZ5alo8M8sv/" },
     { title: "Losing £70k and starting again", tag: "Story", src: "/work/reels/story.mp4", poster: "/work/story.jpg", href: "https://www.instagram.com/reel/DVLc9KQDDKr/" },
     { title: "Five mistakes I made building bybhub", tag: "Lessons", src: "/work/reels/mistakes.mp4", poster: "/work/mistakes.jpg", href: "https://www.instagram.com/reel/DXMA3zWjNEL/" },
     { title: "My process in five steps, on a real client job", tag: "Tutorial", src: "/work/reels/process.mp4", poster: "/work/process.jpg", href: "https://www.instagram.com/reel/DavWhHGMfwq/" },
   ] as { title: string; tag: string; src: string; poster: string; href: string }[],
   testimonials: [] as { quote: string; name: string; role: string }[],
 
-  consult: {
-    length: "60 min",
+  /**
+   * The free 30-minute call, the main action on the home page. Every booking control opens this
+   * Cal.com event inside the page (components/book-sheet), or in a new tab without script.
+   * It's a public link, also used by 4anglesagency.com: change the event's description in Cal.com
+   * together with the copy here, and never put a price on it while the site calls it free.
+   */
+  call: {
+    url: "https://cal.com/kwame-afrifah-owusu-n6tvpg/strategy-call",
+    length: "30 min",
     format: "Google Meet",
-    /** Shown on the card when set. The real price is charged by Cal.com, so change both together. */
-    priceLabel: "£99",
-    /** Short form of the policy on the Cal.com event. Change both together. */
-    policy: "Free to reschedule, or a full refund if you cancel, up to 2 business days before your call.",
-    /** Before, during and after the call, in order. Change the Cal.com event description to match. */
+    /** Optional answers on the booking card. The one picked goes to Cal.com as the booking's notes. */
+    focuses: ["More bookings or enquiries", "More online sales", "Launch something new", "Save time with AI"],
+    /** What happens from the call on, in order (the "How I work" section). */
     steps: [
-      { name: "Before", detail: "Pay when you book, then answer a short questionnaire so we start on your plan, not on background." },
-      { name: "The call", detail: "One focused hour on Google Meet, on the thing you're stuck on. It's recorded." },
-      { name: "After", detail: "Your summary pack: everything we covered, written up in one place, with an action plan of next steps in order. Plus the recording." },
-    ],
-    focuses: [
-      { name: "Brand & content strategy", detail: "What to post, where, and how to turn views into customers." },
-      { name: "Website or app review", detail: "A live teardown of your site or product idea, with fixes ranked by impact." },
-      { name: "Film & production", detail: "Gear, workflow and storytelling for your next shoot or campaign." },
+      { name: "A free 30-minute call", detail: "You tell me about your business and what you want more of. I tell you what I'd do first." },
+      { name: "What it would take", detail: "If we're a fit, I explain how working together would run and what it costs. You decide in your own time." },
+      { name: "I carry it out", detail: "I film and edit the videos and post them. When the plan needs a website or a booking system, I build it with AI." },
+      { name: "Every month", detail: "I show you what worked, in numbers, and we change the next month's plan to match." },
     ],
   },
 
@@ -325,7 +326,7 @@ export const journey: JourneyStep[] = [
       "It sharpened my skills and brought in extra cash. That kept me afloat, and every bit of it went back into Book Your Booth.",
     ],
     media: { kind: "video", src: "/journey/ch05.mp4", poster: "/journey/ch05.jpg", ratio: "9:16", alt: "", caption: "On set for a night shoot in July 2024, then shoots from December 2025 and January 2026", shots: [{ t: 0.0, caption: "On set for a night shoot, July 2024" }, { t: 2.47, caption: "A car shoot, December 2025" }, { t: 4.03, caption: "Same night, setting up inside the car" }, { t: 5.18, caption: "A shoot at a boxing gym, January 2026" }, { t: 7.12, caption: "Same day, filming the ring" }] },
-    became: { label: "1:1 calls", href: "#consult" },
+    became: { label: "my client work", href: "#how" },
   },
   {
     when: "February 2025",
@@ -386,13 +387,13 @@ export const journey: JourneyStep[] = [
     year: "18K",
     title: "18K Intelligence",
     body: [
-      "Somewhere between January 2026 and now, it all connected. Everything from the last five years is what I teach here: the slow build, the bugs, the camera, the money I lost and the rebuild.",
-      "18K Intelligence is that whole journey, laid out so you can learn it without the expensive parts.",
+      "Somewhere between January 2026 and now, it all connected. Today I work with business owners as their growth partner: I plan their marketing and carry it out with a camera and AI.",
+      "I also teach what those five years taught me about filmmaking, marketing and building with AI, so you can learn it without the expensive parts.",
     ],
     media: site.portrait
       ? { kind: "image", src: site.portrait, alt: "Kwame, 18K Intelligence", caption: "Me, now" }
       : { kind: "video", src: "/journey/now.mp4", poster: "/journey/now.jpg", alt: "", caption: "Me, on camera, documenting and spreading what I've learned", shots: [{ t: 0.0, caption: "Me, on camera" }, { t: 5.48, caption: "Documenting and spreading what I've learned" }] },
     kit: true,
-    links: [{ label: `Or book a 1:1 call${site.consult.priceLabel ? `, ${site.consult.priceLabel}` : ""}`, href: "#consult" }],
+    links: [{ label: "Or book a free 30-min call", href: site.call.url }],
   },
 ];

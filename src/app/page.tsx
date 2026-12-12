@@ -1,32 +1,58 @@
-import type { CSSProperties } from "react";
-import { BookCall } from "@/components/book-call";
+import { BookCard } from "@/components/book-card";
+import { BookSheet } from "@/components/book-sheet";
 import { BuyButton } from "@/components/buy-button";
 import { CaptureForm } from "@/components/capture-form";
 import { HeroMedia } from "@/components/hero-media";
 import { KitLink } from "@/components/kit-link";
+import { MobileBar } from "@/components/mobile-bar";
 import { MobileMenu } from "@/components/mobile-menu";
 import { CookieSettingsButton } from "@/components/cookie-consent";
 import { Reels } from "@/components/reels";
 import { Journey } from "@/components/journey";
 import { CURRENCY, formatPrice, journey, kitItems, site } from "@/content";
+import { bookingSrc } from "@/lib/booking";
 
 /** "a, b and c" */
 const listOf = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
 
+/**
+ * Every booking link points at the Cal.com event itself, dark and tagged as booked from this site, so it works
+ * without script and in a new tab; book-sheet opens it in the page.
+ */
+const CALL = { label: "Book a free call", href: bookingSrc() };
+const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
+
+function FaqAsk({ className }: { className: string }) {
+  return (
+    <div className={className}>
+      <p>Still got a question? Ask me on the call.</p>
+      <a className="btn au" href={CALL.href} {...ext}>
+        Book a free 30-min call
+      </a>
+    </div>
+  );
+}
+
 export default function Home() {
-  const calUrl = process.env.CAL_CONSULT_URL ?? "";
   const live = site.products.filter((p) => p.live);
   const coming = site.products.filter((p) => !p.live);
   const kitList = listOf(kitItems().map((k) => k.phrase));
-  const sections = [
+  const [reach, firstWeek, followers, saves] = site.stats;
+  // In page order. The phone menu also lists the FAQ; the desktop nav leaves it out to stay short.
+  const menu = [
+    { label: "How I work", href: "#how" },
     ...(site.videos.length > 0 ? [{ label: "Work", href: "#work" }] : []),
+    { label: "FAQ", href: "#faq" },
+    { label: "Learn", href: "#learn" },
     { label: "My story", href: "#about" },
-    { label: "1:1 calls", href: "#consult" },
-    { label: "Courses", href: live.length > 0 ? "#products" : "#next" },
   ];
+  const sections = menu.filter((l) => l.href !== "#faq");
 
   return (
     <>
+      <a className="btn skip-link" href="#book">
+        Skip to booking
+      </a>
       <header className="nav gut">
         <div className="wrap nav-in">
           <a className="wordmark" href="#top">
@@ -38,185 +64,153 @@ export default function Home() {
                 {l.label}
               </a>
             ))}
-            <KitLink className="btn">Get the free kit</KitLink>
-            <MobileMenu links={sections} />
+            <a className="btn nav-book" href={CALL.href} {...ext}>
+              {CALL.label}
+            </a>
+            <MobileMenu links={menu} call={CALL} />
           </nav>
         </div>
       </header>
 
       <main id="top">
-        <div className="gut">
+        {/* First screen: who it's for, what I do, and the call as a real control. */}
+        <div className="gut hero-band">
           <div className="wrap hero">
             <div className="hero-copy">
-              <h1>Build it with AI and take it to market</h1>
-              <p className="lede">
-                I&apos;m Kwame, founder of 4angles. My first app took nearly three years and more than £70,000. I rebuilt it with AI in a
-                few months, and each week I show you how.
-              </p>
-              <CaptureForm
-                formId="join"
-                id="hero-email"
-                source="kit"
-                label={`Get the free Starter Kit: ${kitList}.`}
-                button="Send me the kit"
-                note={
-                  <>
-                    Plus one email a week on building, filming and marketing. Unsubscribe anytime. <a href="/privacy">Privacy</a>
-                  </>
-                }
-              />
-              <p className="hero-more">
-                <a className="text-link" href="#about">
-                  Read how it happened
-                </a>
-                <a className="text-link" href="#consult">
-                  Book a 1:1 call{site.consult.priceLabel && `, ${site.consult.priceLabel}`}
-                </a>
+              <h1>I plan your marketing and carry it out myself</h1>
+              <p className="hero-sub">
+                I&apos;m Kwame, a growth partner for business owners. <span className="hs-more">I film the videos and build what your plan needs with AI.</span>
               </p>
             </div>
-
+            <div className="hero-book">
+              <BookCard
+                id="book"
+                title="Book a free 30-minute call"
+                line="Tell me about your business and where you want it to go. I'll tell you what I'd do first."
+              >
+                {/* Older links to the paid call (#consult) land here. */}
+                <span id="consult" className="anchor" aria-hidden="true"></span>
+              </BookCard>
+              <p className="hero-learn">
+                <KitLink className="text-link">Want to learn it yourself? Get the free Starter Kit</KitLink>
+              </p>
+            </div>
             <HeroMedia />
           </div>
         </div>
 
-        {site.videos.length > 0 && (
-          <section id="work" className="gut" aria-labelledby="work-h">
-            <div className="wrap">
-              <div className="sec-head">
-                <h2 id="work-h">Filmed, edited and posted by me</h2>
+        <section id="how" className="gut band-raise" aria-labelledby="how-h">
+          <div className="wrap how">
+            <div className="how-intro">
+                <h2 id="how-h">One person, from the plan to the work going live</h2>
                 <p className="lede">
-                  These are real posts from @18kintelligence. The same workflow is what I teach on the calls and in the kit.
+                  I picked up a camera in 2024 because the videographers I hired couldn&apos;t put what was in my head on screen. Two years
+                  later I learned to build with AI, after nearly three years of paying a developer for my first app. Now I do both for
+                  business owners, working from one plan.
                 </p>
-              </div>
-              <Reels videos={site.videos} />
-              {site.stats.length > 0 && (
-                <>
-                  <dl className="stats" style={{ "--cols": site.stats.length } as CSSProperties}>
-                    {site.stats.map((s) => (
-                      <div key={s.value}>
-                        <dt>{s.label}</dt>
-                        <dd className="stat-v">{s.value}</dd>
-                        <dd className="stat-proof">
-                          <a href={s.proof} target="_blank" rel="noopener noreferrer">
-                            See screenshot<span className="sr-only">: {s.value} {s.label}</span>
-                          </a>
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <p className="stats-note">From Instagram Insights for the first reel above, checked in June and November 2026.</p>
-                </>
-              )}
-              <div className="reels-foot">
-                <span>New videos every week.</span>
-                <a className="btn" href={site.instagram} target="_blank" rel="noopener noreferrer">
-                  Follow @18kintelligence
+                <a className="text-link" href="#about">
+                  Read the whole story
                 </a>
+            </div>
+            <div className="how-body">
+              <div className="how-who">
+                <h3>Who it&apos;s for</h3>
+                <p>Business owners who want more customers and don&apos;t have the time or the team to run their marketing.</p>
               </div>
-            </div>
-          </section>
-        )}
-
-        <section id="about" className="gut" aria-labelledby="ab-h">
-          <div className="wrap">
-            <div className="sec-head">
-              <h2 id="ab-h">I learned it the expensive way</h2>
-              <p className="lede">
-                Five years, two versions of the same app and more than £70,000. Here&apos;s how it happened, and what each part became.
-              </p>
-            </div>
-            <Journey steps={journey} />
-          </div>
-        </section>
-
-        <section id="consult" className="gut" aria-labelledby="con-h">
-          <div className="wrap consult">
-            <div className="consult-copy">
-              <h2 id="con-h">Get my eyes on your business</h2>
-              <p className="lede">
-                One focused hour on the thing you&apos;re stuck on. Afterwards I send you a summary pack of everything we covered, with an
-                action plan for what to do next.
-              </p>
-              <ol className="consult-steps">
-                {site.consult.steps.map((st) => (
+              <ol className="steps">
+                {site.call.steps.map((st) => (
                   <li key={st.name}>
-                    <b>{st.name}</b>
+                    <h3>{st.name}</h3>
                     <p>{st.detail}</p>
                   </li>
                 ))}
               </ol>
             </div>
-            <div className="consult-card">
-              <h3>1:1 strategy call</h3>
-              <ul className="ticks">
-                <li>{site.consult.length} on {site.consult.format}, recorded</li>
-                <li>A summary pack of everything we covered</li>
-                <li>An action plan with your next steps, in order</li>
-              </ul>
-              <dl className="consult-meta">
-                {site.consult.priceLabel && (
-                  <div>
-                    <dt>Price</dt>
-                    <dd>{site.consult.priceLabel}</dd>
-                  </div>
-                )}
-                <div>
-                  <dt>Length</dt>
-                  <dd>{site.consult.length}</dd>
-                </div>
-                <div>
-                  <dt>Where</dt>
-                  <dd>{site.consult.format}</dd>
-                </div>
-              </dl>
-              <BookCall calUrl={calUrl} focuses={site.consult.focuses} price={site.consult.priceLabel} policy={site.consult.policy} />
+            {/* After the steps in the HTML, so phones read it last; on wide screens it docks under the intro. */}
+            <div className="how-ask">
+              <p className="face">
+                <img src="/journey/now.jpg" width={56} height={56} alt="Kwame" />
+                <span>You&apos;ll speak to me, Kwame. I&apos;m the person who&apos;d do the work.</span>
+              </p>
+              <a className="btn au" href={CALL.href} {...ext}>
+                Book a free 30-min call
+              </a>
             </div>
           </div>
         </section>
 
-        {live.length > 0 && (
-          <section id="products" className="gut" aria-labelledby="prod-h" style={{ paddingTop: 0 }}>
+        {site.videos.length > 0 && (
+          <section id="work" className="gut" aria-labelledby="work-h">
             <div className="wrap">
-              <div className="sec-head">
-                <h2 id="prod-h">Learn the systems I use</h2>
-                <p className="lede">Self-paced and practical. Buy once and keep lifetime access, including future updates.</p>
+              <div className="proof-top">
+                <div className="sec-head">
+                  <h2 id="work-h">I do it for my own business first</h2>
+                  <p className="lede">
+                    Real posts from @18kintelligence, and bybhub.io, the studio booking platform I rebuilt with AI. I use the same process on
+                    client work.
+                  </p>
+                </div>
+                {reach && (
+                  <p className="figure">
+                    <b>{reach.value}</b>
+                    <span>{reach.label}</span>
+                    <a className="text-link" href={reach.proof} target="_blank" rel="noopener noreferrer">
+                      See the Insights screenshot
+                    </a>
+                  </p>
+                )}
               </div>
-              <div className="products">
-                {live.map((p) => (
-                  <article className="product" id={p.slug} key={p.slug}>
-                    <div className="cover">
-                      {p.flagship && (
-                        <span className="hallmark">
-                          <span>750</span>
-                          <span>FLAGSHIP</span>
-                        </span>
-                      )}
-                      <b>
-                        {p.cover[0]} <em>{p.cover[1]}</em>
-                      </b>
-                      <span className="kind">{[p.kind, ...p.meta].join(", ")}</span>
-                    </div>
-                    <div className="product-body">
-                      <p>{p.summary}</p>
-                      <ul className="ticks">
-                        {p.points.map((pt) => (
-                          <li key={pt}>{pt}</li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div className="price-row">
-                      <span className="price">{formatPrice(p.price)}</span>
-                      <BuyButton slug={p.slug} name={p.name} value={p.price / 100} currency={CURRENCY} />
-                    </div>
-                  </article>
-                ))}
+              <Reels videos={site.videos} />
+              {firstWeek && followers && saves && (
+                <div className="proof-more">
+                  <p>
+                    It had{" "}
+                    <a href={firstWeek.proof} target="_blank" rel="noopener noreferrer">
+                      {firstWeek.value}
+                    </a>{" "}
+                    of those views in its first week, and brought{" "}
+                    <a href={followers.proof} target="_blank" rel="noopener noreferrer">
+                      {followers.value} new followers
+                    </a>
+                    ,{" "}
+                    <a href={saves.proof} target="_blank" rel="noopener noreferrer">
+                      {saves.value} {saves.label}
+                    </a>
+                    .
+                  </p>
+                  <small>From Instagram Insights, checked in June and November 2026.</small>
+                </div>
+              )}
+              <a className="build-card" href="https://bybhub.io" target="_blank" rel="noopener noreferrer">
+                <span className="bc-pic">
+                  <img src="/work/hero-site.jpg" width={960} height={600} alt="" loading="lazy" />
+                </span>
+                <span className="bc-copy">
+                                    <b>bybhub.io, built with AI</b>
+                  <span>
+                    A platform for booking creative studios. The first version took nearly three years with a developer. I rebuilt it with AI in
+                    a few months.
+                  </span>
+                  <span className="text-link">Visit bybhub.io</span>
+                </span>
+              </a>
+              <div className="sec-foot">
+                <p>
+                  New videos every week.{" "}
+                  <a className="text-link" href={site.instagram} target="_blank" rel="noopener noreferrer">
+                    Follow @18kintelligence
+                  </a>
+                </p>
+                <a className="btn au" href={CALL.href} {...ext}>
+                  Book a free 30-min call
+                </a>
               </div>
             </div>
           </section>
         )}
 
         {site.testimonials.length > 0 && (
-          <section className="gut" aria-labelledby="q-h" style={{ paddingTop: 0 }}>
+          <section className="gut" aria-labelledby="q-h">
             <div className="wrap">
               <div className="sec-head">
                 <h2 id="q-h">What people say</h2>
@@ -241,96 +235,217 @@ export default function Home() {
           </section>
         )}
 
-        {/* Everything not open yet, with one list to hear first. */}
-        <section id="next" className="gut" aria-labelledby="next-h" style={{ paddingTop: 0 }}>
-          <div className="wrap upcoming">
-            <div className="upcoming-head">
-              <h2 id="next-h">On the way</h2>
-              <p className="lede">
-                {coming.length > 0 ? "Self-paced courses and a members' club. " : "A members' club. "}Join the list to hear first, and
-                founding members keep their price for life.
-              </p>
-              <CaptureForm id="early-email" source="early" label="Get first access" button="Join the list" />
-            </div>
-            <ul className="upcoming-list">
-              {coming.map((p) => (
-                <li id={p.slug} key={p.slug}>
-                  <div>
-                    <b>
-                      {p.name}
-                      {p.flagship && <span className="flag">Flagship</span>}
-                    </b>
-                    <span className="kind">{[p.kind, ...p.meta].join(", ")}</span>
-                  </div>
-                  <p>{p.summary}</p>
-                  {p.flagship && (
-                    <ul className="ticks">
-                      {p.points.map((pt) => (
-                        <li key={pt}>{pt}</li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              ))}
-              <li id="community">
-                <div>
-                  <b>The 18K Club</b>
-                  <span className="kind">Community</span>
-                </div>
-                <p>Monthly live build sessions, feedback on your content, sites and apps, and early access to every course.</p>
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        <section className="gut" aria-labelledby="faq-h" style={{ paddingTop: 0 }}>
-          <div className="wrap">
-            <div className="faq-wrap">
+        <section id="faq" className="gut band-raise" aria-labelledby="faq-h">
+          <div className="wrap faq-wrap">
             <div className="sec-head">
-              <h2 id="faq-h">Good to know</h2>
-              <p className="lede">Calls, courses and access, answered.</p>
+              <h2 id="faq-h">Before you book</h2>
+              <FaqAsk className="faq-ask wide-only" />
             </div>
             <div className="faq">
+              <h3>The call and working together</h3>
               <details>
-                <summary>What&apos;s in the free Starter Kit?</summary>
-                <p>{kitList.charAt(0).toUpperCase() + kitList.slice(1)}. It&apos;s one page you can bookmark, and I add to it as I go.</p>
+                <summary>Is the call really free?</summary>
+                <p>Yes. It&apos;s 30 minutes with me on Google Meet. There&apos;s nothing to pay, and you don&apos;t need a card to book.</p>
+              </details>
+              <details>
+                <summary>What happens on the call?</summary>
+                <p>You tell me about your business, your customers and what you want more of. I tell you what I&apos;d do first and why.</p>
+              </details>
+              <details>
+                <summary>Will you try to sell me something?</summary>
+                <p>
+                  If I think I can help, I&apos;ll tell you how working together would look. If I can&apos;t, I&apos;ll say so. You don&apos;t
+                  need to decide anything on the call.
+                </p>
+              </details>
+              <details>
+                <summary>How much does it cost to work with you?</summary>
+                <p>
+                  It depends on what your plan needs: how often we film, where we post and what needs building. If we&apos;re a fit, I tell you
+                  what it costs before you agree to anything.
+                </p>
+              </details>
+              <details>
+                <summary>Do I need to prepare anything?</summary>
+                <p>No. If you have a website or social accounts, have the links to hand.</p>
+              </details>
+              <details>
+                <summary>Can I move or cancel the call?</summary>
+                <p>Yes. Your confirmation email from Cal.com has links to reschedule or cancel.</p>
+              </details>
+              <details>
+                <summary>Where are you based?</summary>
+                <p>London. I can plan, build and report for a business anywhere. For filming, tell me where you are on the call.</p>
+              </details>
+              <details>
+                <summary>How do you use AI?</summary>
+                <p>
+                  I build websites, booking systems and apps with Claude Code. For video I film everything myself, and use AI tools like
+                  Higgsfield and ElevenLabs where they help.
+                </p>
+              </details>
+              <h3>Learning with me</h3>
+              <details>
+                <summary>I want to learn this myself. Where do I start?</summary>
+                <p>
+                  With the free Starter Kit: {kitList}. You also get one email a week on building, filming and marketing.
+                </p>
+              </details>
+              <details>
+                <summary>When do the courses open?</summary>
+                <p>There are no dates yet. Everyone on the list hears first, and founding members keep their price for life.</p>
               </details>
               <details>
                 <summary>How often will you email me?</summary>
                 <p>Once a week, on building, filming and marketing. You can unsubscribe anytime.</p>
               </details>
-              <details>
-                <summary>What if I need to move or cancel my call?</summary>
-                <p>{site.consult.policy} After that there&apos;s no refund, but contact me and I&apos;ll try to help if something urgent came up.</p>
-              </details>
-              <details>
-                <summary>What happens after I book a call?</summary>
-                <p>
-                  You get a confirmation email, a short questionnaire and the Google Meet link. After the call I send you the recording and
-                  your summary pack.
-                </p>
-              </details>
-              <details>
-                <summary>What&apos;s in the summary pack?</summary>
-                <p>
-                  Everything we covered on the call, written up in one place: what we looked at, what I&apos;d change and why, and an
-                  action plan with your next steps in order. It&apos;s yours to keep and work through.
-                </p>
-              </details>
-              <details>
-                <summary>Do I need experience to take the courses?</summary>
-                <p>No. Each course starts from the basics and builds up to the workflows I use on client work.</p>
-              </details>
-              <details>
-                <summary>How long do I have access?</summary>
-                <p>For life, including future updates to the course you bought.</p>
-              </details>
-              <details>
-                <summary>How do I get my course after paying?</summary>
-                <p>Straight after checkout you get an email with your access link. Keep it: it&apos;s yours for life.</p>
-              </details>
+              {live.length > 0 && (
+                <>
+                  <details>
+                    <summary>Do I need experience to take the courses?</summary>
+                    <p>No. Each course starts from the basics and builds up to the workflows I use on client work.</p>
+                  </details>
+                  <details>
+                    <summary>How long do I have access?</summary>
+                    <p>For life, including future updates to the course you bought.</p>
+                  </details>
+                  <details>
+                    <summary>How do I get my course after paying?</summary>
+                    <p>Straight after checkout you get an email with your access link. Keep it: it&apos;s yours for life.</p>
+                  </details>
+                </>
+              )}
             </div>
+            <FaqAsk className="faq-ask narrow-only" />
+          </div>
+        </section>
+
+        {/* The second path: people who want to learn it rather than hire it. No gold here. */}
+        <section id="learn" className="gut" aria-labelledby="learn-h">
+          <div className="wrap">
+            <div className="sec-head">
+              <h2 id="learn-h">Learn to do it yourself</h2>
+              <p className="lede">
+                I teach what I use on client work: filmmaking, marketing strategy and building with AI. Start with the free Starter Kit.
+              </p>
             </div>
+
+            {live.length > 0 && (
+              <div id="products" className="products">
+                {live.map((p) => (
+                  <article className="product" id={p.slug} key={p.slug}>
+                    <div className="cover">
+                      {p.flagship && (
+                        <span className="hallmark">
+                          <span>750</span>
+                          <span>Flagship</span>
+                        </span>
+                      )}
+                      <b>
+                        {p.cover[0]} <em>{p.cover[1]}</em>
+                      </b>
+                      <span className="kind">{[p.kind, ...p.meta].join(", ")}</span>
+                    </div>
+                    <div className="product-body">
+                      <p>{p.summary}</p>
+                      <ul className="ticks">
+                        {p.points.map((pt) => (
+                          <li key={pt}>{pt}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="price-row">
+                      <span className="price">{formatPrice(p.price)}</span>
+                      <BuyButton slug={p.slug} name={p.name} value={p.price / 100} currency={CURRENCY} />
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+
+            <div className="learn">
+              <div className="learn-kit">
+                <div className="lk-head">
+                  <h3>Creator-Builder Starter Kit</h3>
+                  <span className="hallmark" aria-label="Hallmark: 750, free">
+                    <span>750</span>
+                    <span>Free</span>
+                  </span>
+                </div>
+                <p>
+                  {kitList.charAt(0).toUpperCase() + kitList.slice(1)}. One page you can bookmark, and I add to it as I go.
+                </p>
+                <CaptureForm
+                  formId="join"
+                  id="learn-email"
+                  source="kit"
+                  label="Get the free Starter Kit"
+                  button="Send me the kit"
+                  note={
+                    <>
+                      Plus one email a week on building, filming and marketing. Unsubscribe anytime. <a href="/privacy">Privacy</a>
+                    </>
+                  }
+                />
+              </div>
+              <div id="next" className="learn-next">
+                <div className="ln-head">
+                  <h3>On the way</h3>
+                  <p>
+                    {coming.length > 0 ? "Courses and a members' club. " : "A members' club. "}Everyone on the list hears first, and founding
+                    members keep their price for life.
+                  </p>
+                </div>
+                <ul className="ln-list">
+                  {coming.map((p) => (
+                    <li id={p.slug} key={p.slug}>
+                      <div>
+                        <b>{p.name}</b>
+                        {p.flagship && (
+                          <span className="hallmark">
+                            <span>750</span>
+                            <span>Flagship</span>
+                          </span>
+                        )}
+                        <span className="kind">{[p.kind, ...p.meta].join(", ")}</span>
+                      </div>
+                      <p>{p.summary}</p>
+                    </li>
+                  ))}
+                  <li id="community">
+                    <div>
+                      <b>The 18K Club</b>
+                      <span className="kind">Community</span>
+                    </div>
+                    <p>Monthly live build sessions, feedback on your content, sites and apps, and early access to every course.</p>
+                  </li>
+                </ul>
+                <CaptureForm id="early-email" source="early" label="Get first access" button="Join the list" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="gut" aria-labelledby="ab-h">
+          <div className="wrap">
+            <div className="story-intro">
+              <div className="sec-head">
+                <h2 id="ab-h">I learned it the expensive way</h2>
+                <p className="lede">Five years, two versions of the same app and more than £70,000. It&apos;s why I do the work myself now.</p>
+              </div>
+              <a className="btn quiet" href="#close">
+                Skip the story
+              </a>
+            </div>
+            <Journey steps={journey} />
+          </div>
+        </section>
+
+        <section className="gut close-band" aria-labelledby="close-h">
+          <div className="wrap close">
+            <h2 id="close-h">Start with a free 30-minute call</h2>
+            <p className="lede">Pick a time that suits you. There&apos;s nothing to prepare.</p>
+            <BookCard id="close" className="book-band" chips={false} labelledBy="close-h" />
           </div>
         </section>
       </main>
@@ -341,17 +456,30 @@ export default function Home() {
             <b>18k</b>intelligence
           </a>
           <div className="foot-top">
-            <div style={{ display: "grid", gap: "14px" }}>
+            <div className="foot-about">
               <span className="hallmark" aria-label="Hallmark: 750, 18 karat">
                 <span>750</span>
                 <span>18K</span>
               </span>
-              <p style={{ color: "var(--mute)", maxWidth: "40ch" }}>One email a week on building, filming and marketing.</p>
+              <p>Growth partner for business owners. I also teach what I know.</p>
             </div>
-            <CaptureForm id="ft-email" source="kit" label="Get the free Starter Kit and one email a week" button="Send me the kit" />
+            <CaptureForm
+              id="ft-email"
+              source="kit"
+              label="Not ready for a call? Get the free Starter Kit"
+              button="Send me the kit"
+              note={
+                <>
+                  Plus one email a week. Unsubscribe anytime. <a href="/privacy">Privacy</a>
+                </>
+              }
+            />
           </div>
           <div className="foot-bot">
             <div className="socials">
+              <a href={CALL.href} {...ext}>
+                {CALL.label}
+              </a>
               {site.socials.map((s) => (
                 <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
                   {s.label}
@@ -366,6 +494,9 @@ export default function Home() {
           </div>
         </div>
       </footer>
+
+      <BookSheet />
+      <MobileBar />
     </>
   );
 }

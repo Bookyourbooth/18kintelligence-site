@@ -1,10 +1,11 @@
 "use client";
 
 /**
- * Phones: the header's section links in a popover, so the 1:1 call is one tap away from anywhere on
- * the page. The popover closes itself on Esc or a tap outside; a link closes it too.
+ * Phones and tablets: the header's section links in a popover, led by the free call, so booking is
+ * one tap away from anywhere on the page. The popover closes itself on Esc or a tap outside; a link
+ * closes it too. The call link opens the booking sheet (components/book-sheet).
  */
-export function MobileMenu({ links }: { links: { label: string; href: string }[] }) {
+export function MobileMenu({ links, call }: { links: { label: string; href: string }[]; call: { label: string; href: string } }) {
   return (
     <>
       <button className="menu-btn" type="button" popoverTarget="menu">
@@ -19,6 +20,9 @@ export function MobileMenu({ links }: { links: { label: string; href: string }[]
           if ((e.target as HTMLElement).closest("a")) e.currentTarget.hidePopover();
         }}
       >
+        <a className="btn au" href={call.href} target="_blank" rel="noopener noreferrer">
+          {call.label}
+        </a>
         {links.map((l) => (
           <a key={l.href} href={l.href}>
             {l.label}
