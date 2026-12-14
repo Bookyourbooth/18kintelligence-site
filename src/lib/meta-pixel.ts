@@ -399,6 +399,7 @@ const LISTS = {
   newsletter: "Weekly email",
   waitlist: "Waitlist",
   early: "Courses and Club list",
+  shotlist: "Shot list pack",
   // The Instagram DM pages (src/funnels.ts).
   growth: "Growth playbook",
   system: "Content and business system",
