@@ -6,10 +6,11 @@ import { HeroMedia } from "@/components/hero-media";
 import { KitLink } from "@/components/kit-link";
 import { MobileBar } from "@/components/mobile-bar";
 import { MobileMenu } from "@/components/mobile-menu";
+import { ContactForm } from "@/components/contact-form";
 import { CookieSettingsButton } from "@/components/cookie-consent";
 import { Reels } from "@/components/reels";
 import { Journey } from "@/components/journey";
-import { CURRENCY, formatPrice, journey, kitItems, site } from "@/content";
+import { CURRENCY, formatMoney, formatPrice, journey, kitItems, site } from "@/content";
 import { bookingSrc } from "@/lib/booking";
 
 /** "a, b and c" */
@@ -22,10 +23,14 @@ const listOf = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -
 const CALL = { label: "Book a free call", href: bookingSrc() };
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
+/** Beside the FAQ heading on wide screens: send a question on the site, or talk it through on a call. */
 function FaqAsk({ className }: { className: string }) {
   return (
     <div className={className}>
-      <p>Still got a question? Ask me on the call.</p>
+      <p>Still got a question? Send it to me here and I&apos;ll reply by email, or ask me on a free call.</p>
+      <a className="text-link" href="#ask">
+        Send me a question
+      </a>
       <a className="btn au" href={CALL.href} {...ext}>
         Book a free 30-min call
       </a>
@@ -107,8 +112,8 @@ export default function Home() {
                 <h2 id="how-h">One person, from the plan to the work going live</h2>
                 <p className="lede">
                   I picked up a camera in 2024 because the videographers I hired couldn&apos;t put what was in my head on screen. Two years
-                  later I learned to build with AI, after nearly three years of paying a developer for my first app. Now I do both for
-                  business owners, and teach them to anyone who wants to learn.
+                  later I learned to build with AI, after nearly three years of paying a developer for my first app. Now I do either or both
+                  for business owners, whatever they need, and teach them to anyone who wants to learn.
                 </p>
                 <a className="text-link" href="#about">
                   Read the whole story
@@ -119,8 +124,8 @@ export default function Home() {
                 <h3>Who it&apos;s for</h3>
                 <p>Business owners who want to scale.</p>
                 <p>
-                  People who want to learn the skills and systems I teach: sales, marketing, funnels, filmmaking, content and building with
-                  AI.
+                  People who want to learn the skills and systems I teach: sales, marketing, funnels, filmmaking, editing, content and
+                  building with AI.
                 </p>
               </div>
             </div>
@@ -271,13 +276,17 @@ export default function Home() {
               <details>
                 <summary>How much does it cost to work with you?</summary>
                 <p>
-                  It depends on what your plan needs: how often we film, where we post and what needs building. If we&apos;re a fit, I tell you
-                  what it costs before you agree to anything.
+                  It depends on what you need. Some clients need videos filmed and posted, some only need software built, like a website, an
+                  app, a system or an automation, and some need both. If we&apos;re a fit, I tell you what it costs before you agree to
+                  anything.
                 </p>
               </details>
               <details>
                 <summary>Do I need to prepare anything?</summary>
-                <p>No. If you have a website or social accounts, have the links to hand.</p>
+                <p>
+                  Come knowing what you want to achieve or learn, and the problems you&apos;re facing right now. If you have a website or
+                  social accounts, have the links to hand too.
+                </p>
               </details>
               <details>
                 <summary>Can I move or cancel the call?</summary>
@@ -290,27 +299,25 @@ export default function Home() {
               <details>
                 <summary>How do you use AI?</summary>
                 <p>
-                  I build websites, booking systems and apps with Claude Code. For video I film everything myself, and use AI tools like
-                  Higgsfield and ElevenLabs where they help.
+                  I build websites, apps, booking systems, business systems and automations with Claude Code. For video I film everything
+                  myself, and use AI tools like Higgsfield and ElevenLabs where they help.
                 </p>
               </details>
               <h3>Learning with me</h3>
               <details>
                 <summary>I want to learn this myself. Where do I start?</summary>
                 <p>
-                  With the free Starter Kit: {kitList}. You also get one email a week on building, filming and marketing.
+                  You can learn with me one to one, in my 18K Club community, or through my packs. They&apos;re all paid. The first pack drops
+                  on 10 January and the Club is on the way, so join the waitlist to hear first. For one-to-one, send me a question below.
                 </p>
               </details>
               <details>
                 <summary>How does the pre-order work?</summary>
                 <p>
-                  Message me PREORDER on Instagram and I&apos;ll send you the details to pay £30. The shot list video guide drops on 10
-                  January, and from that day it&apos;s £50.
+                  Press Pre-order and pay £30 by card, securely through Stripe. The shot list video guide drops on 10 January and I&apos;ll
+                  email it to you that day. From then on it&apos;s £50. Got a question first? Send it to me below, and we can talk it through
+                  by email or on a call.
                 </p>
-              </details>
-              <details>
-                <summary>How often will you email me?</summary>
-                <p>Once a week, on building, filming and marketing, plus an email when a pack or video drops. You can unsubscribe anytime.</p>
               </details>
               {live.length > 0 && (
                 <>
@@ -328,8 +335,15 @@ export default function Home() {
                   </details>
                 </>
               )}
+              <h3 id="ask-h">Ask me something else</h3>
+              <ContactForm id="ask" />
             </div>
-            <FaqAsk className="faq-ask narrow-only" />
+            <div className="faq-ask narrow-only">
+              <p>Rather talk it through?</p>
+              <a className="btn au" href={CALL.href} {...ext}>
+                Book a free 30-min call
+              </a>
+            </div>
           </div>
         </section>
 
@@ -421,13 +435,19 @@ export default function Home() {
                       </div>
                       <p>{d.summary}</p>
                       <p className="drop-offer">
-                        <b>{d.price}</b> {d.offer}
+                        <b>{formatMoney(d.preorderPrice, d.currency)}</b> to pre-order. That&apos;s a special discounted price. It goes up to{" "}
+                        {formatMoney(d.fullPrice, d.currency)} on the day it drops.
                       </p>
-                      <p>
-                        <a className="text-link" href={d.cta.href} target="_blank" rel="noopener noreferrer">
-                          {d.cta.label}
-                        </a>
-                      </p>
+                      <div className="drop-buy">
+                        <BuyButton
+                          slug={d.slug}
+                          name={d.name}
+                          value={d.preorderPrice / 100}
+                          currency={d.currency}
+                          label={`Pre-order for ${formatMoney(d.preorderPrice, d.currency)}`}
+                        />
+                        <small>Pay by card through Stripe. I&apos;ll email it to you on {d.day}.</small>
+                      </div>
                     </li>
                   ))}
                   {coming.map((p) => (

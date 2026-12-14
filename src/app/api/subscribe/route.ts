@@ -12,7 +12,7 @@ const SOURCES = {
     body: (kitUrl: string) =>
       `<p>Hey,</p><p>Thanks for joining. Here's your Creator-Builder Starter Kit: ${listOf(kitItems().map((k) => k.phrase))}.</p>
 ${kitUrl ? button(kitUrl, "Get the kit") : "<p>I'll send your download link in a separate email shortly.</p>"}
-<p>Every week I'll send you one email on building, filming and marketing. Reply any time and tell me what you're working on.</p><p>Kwame<br>18K Intelligence</p>`,
+<p>Every week I'll send you one email on building, filming, editing and marketing. Reply any time and tell me what you're working on.</p><p>Kwame<br>18K Intelligence</p>`,
   },
   courses: {
     subject: "You're on the list for the 18K courses",
@@ -30,7 +30,7 @@ ${kitUrl ? button(kitUrl, "Get the kit") : "<p>I'll send your download link in a
       `<p>Hey,</p><p>You're on the waitlist. You'll hear first when each pack and video drops. The first one is my shot list video guide, on 10 January.</p>
 <p>Here's your free Starter Kit: ${listOf(kitItems().map((k) => k.phrase))}.</p>
 ${kitUrl ? button(kitUrl, "Get the kit") : "<p>I'll send your download link in a separate email shortly.</p>"}
-<p>Every week I'll also send you my free newsletter on building, filming and marketing. Reply any time and tell me what you want to learn first.</p><p>Kwame<br>18K Intelligence</p>`,
+<p>Every week I'll also send you my free newsletter on building, filming, editing and marketing. Reply any time and tell me what you want to learn first.</p><p>Kwame<br>18K Intelligence</p>`,
   },
   early: {
     subject: "You're on the list for 18K courses and the Club",

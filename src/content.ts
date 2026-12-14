@@ -29,6 +29,23 @@ export type Product = {
 
 export const CURRENCY = "usd";
 
+/** A pack or video with a release date, sold as a pre-order until then. Prices are in pence. */
+export type Drop = {
+  slug: string;
+  name: string;
+  kind: string;
+  /** Shown beside the name, e.g. "Drops 10 January". */
+  when: string;
+  /** The day alone, for sentences: "10 January". */
+  day: string;
+  summary: string;
+  preorderPrice: number;
+  fullPrice: number;
+  currency: string;
+  /** ISO time it comes out. Pre-orders close then. */
+  dropsAt: string;
+};
+
 export const site = {
   name: "18K Intelligence",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
@@ -137,8 +154,10 @@ export const site = {
   },
 
   /**
-   * Packs and videos that have a date. Shown first under "On the way". Pre-orders are taken by Instagram DM
-   * (keyword PREORDER) until there's a checkout for them. Matches the closing card of the free shot list pack.
+   * Packs and videos that have a date. Shown first under "On the way", each with a Stripe pre-order button
+   * (api/checkout). Before `dropsAt` a checkout is a pre-order at `preorderPrice` and the buyer gets a
+   * "your pre-order is in" email; from `dropsAt` it costs `fullPrice` and only sells once
+   * ACCESS_URL_<SLUG> is set, like a pack. Matches the closing card of the free shot list pack.
    */
   drops: [
     {
@@ -146,12 +165,16 @@ export const site = {
       name: "Shot list video guide",
       kind: "Video guide",
       when: "Drops 10 January",
+      /** For emails: "It drops on 10 January". */
+      day: "10 January",
       summary: "I explain and show you the shots and how they come out in a video.",
-      price: "£30",
-      offer: "to pre-order. That's a special discounted price. It goes up to £50 on the day it drops.",
-      cta: { label: "Pre-order: message me PREORDER on Instagram", href: "https://ig.me/m/18kintelligence" },
+      preorderPrice: 3000,
+      fullPrice: 5000,
+      currency: "gbp",
+      /** Midnight UK time on 10 January 2027 (GMT, so the same as UTC). */
+      dropsAt: "2027-01-10T00:00:00Z",
     },
-  ] as { slug: string; name: string; kind: string; when: string; summary: string; price: string; offer: string; cta: { label: string; href: string } }[],
+  ] as Drop[],
 
   /** In the order Kwame listed the skills he teaches (14 Dec 2026). */
   products: [
@@ -187,6 +210,18 @@ export const site = {
       ],
       meta: [],
       price: 9700,
+      live: false,
+    },
+    {
+      slug: "edit-it-yourself",
+      name: "Edit It Yourself",
+      kind: "Packs and videos",
+      cover: ["Edit It", "Yourself"],
+      summary: "Edit your own videos the way I edit mine, from the first cut to captions, sound and colour.",
+      points: [],
+      meta: [],
+      /** No price yet: set one before `live` goes on. */
+      price: 0,
       live: false,
     },
     {
@@ -238,6 +273,25 @@ export function formatPrice(minor: number): string {
 
 export function productBySlug(slug: string): Product | undefined {
   return site.products.find((p) => p.slug === slug);
+}
+
+export function dropBySlug(slug: string): Drop | undefined {
+  return site.drops.find((d) => d.slug === slug);
+}
+
+/** What a drop costs right now, and whether buying it now is a pre-order. */
+export function dropPrice(d: Drop, now = Date.now()): { amount: number; preorder: boolean } {
+  const preorder = now < Date.parse(d.dropsAt);
+  return { amount: preorder ? d.preorderPrice : d.fullPrice, preorder };
+}
+
+/** "£30", "£49.50", "$97": pounds in UK style, anything else as formatPrice does. */
+export function formatMoney(minor: number, currency: string): string {
+  return new Intl.NumberFormat(currency.toLowerCase() === "gbp" ? "en-GB" : "en-US", {
+    style: "currency",
+    currency: currency.toUpperCase(),
+    minimumFractionDigits: minor % 100 === 0 ? 0 : 2,
+  }).format(minor / 100);
 }
 
 export type JourneyStep = {
@@ -410,7 +464,7 @@ export const journey: JourneyStep[] = [
     year: "18K",
     title: "Growth operator",
     body: [
-      "Somewhere between January 2026 and now, it all connected. I'm a growth operator now: I build the systems with AI, film the content and run the sales and marketing, for my clients and for my own businesses.",
+      "Somewhere between January 2026 and now, it all connected. I'm a growth operator now: I build the systems with AI, film and edit the content, and run the sales and marketing. Clients get whichever parts they need, and my own businesses get all of it.",
       "18K Intelligence is where I teach all of it, so you can learn every skill without the expensive parts.",
     ],
     media: site.portrait

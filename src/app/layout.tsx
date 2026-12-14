@@ -9,7 +9,7 @@ const sans = Geist({ subsets: ["latin"], variable: "--f-sans", display: "swap" }
 const serif = Source_Serif_4({ subsets: ["latin"], variable: "--f-serif", display: "swap", axes: ["opsz"], style: ["normal"] });
 
 const description =
-  "Learn the skills to grow a business from Kwame, a growth operator: building websites, apps and automations with AI, filmmaking, content, marketing and sales. Join the waitlist, get the free Starter Kit or book a free 30-minute call.";
+  "Learn the skills to grow a business from Kwame, a growth operator: building websites, apps and automations with AI, filmmaking, editing, content, marketing and sales. Join the waitlist, get the free Starter Kit or book a free 30-minute call.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

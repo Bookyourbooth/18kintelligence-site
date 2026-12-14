@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { trackCheckout } from "@/lib/meta-pixel";
 
-/** Sends the buyer to Stripe Checkout for one product. `value` is the price in dollars, for Meta. */
-export function BuyButton({ slug, name, value, currency }: { slug: string; name: string; value: number; currency: string }) {
+/** Sends the buyer to Stripe Checkout for one pack or drop. `value` is the price in whole units (pounds, dollars), for Meta. */
+export function BuyButton({ slug, name, value, currency, label = "Buy now" }: { slug: string; name: string; value: number; currency: string; label?: string }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -33,7 +33,7 @@ export function BuyButton({ slug, name, value, currency }: { slug: string; name:
   return (
     <>
       <button className="btn au" type="button" onClick={buy} disabled={busy}>
-        {busy ? "Opening checkout…" : "Buy now"}
+        {busy ? "Opening checkout…" : label}
       </button>
       <p className="buy-msg bad" role="status" style={{ gridColumn: "1 / -1", flexBasis: "100%" }}>
         {error}
