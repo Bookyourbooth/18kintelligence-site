@@ -360,7 +360,7 @@ export default function Home() {
               {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
             </div>
             <span>
-              © {new Date().getFullYear()} 18K Intelligence · <a href="/privacy">Privacy</a>
+              © {new Date().getFullYear()} 18K Intelligence · Run by Kwame Afrifah-Owusu · <a href="/privacy">Privacy</a>
               <CookieSettingsButton before=" · ">Cookie settings</CookieSettingsButton>
             </span>
           </div>
