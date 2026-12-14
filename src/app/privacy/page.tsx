@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CookieSettingsButton } from "@/components/cookie-consent";
 import { site } from "@/content";
+import { funnels } from "@/funnels";
 import { PIXEL_ID } from "@/lib/meta-pixel";
 
 export const metadata: Metadata = { title: "Privacy" };
@@ -17,12 +18,29 @@ export default function Privacy() {
         <h2>What I collect</h2>
         <ul>
           <li>Your email address when you get the free kit, join the weekly email or join the community waitlist.</li>
+          <li>
+            Your name and email address when you ask for one of my free guides or lessons. For the growth playbook, also your
+            business name and, if you give it, your Instagram handle.
+          </li>
+          <li>
+            If you apply to win a free video campaign or software build: your name, email, business name, website or
+            Instagram, what you need and why your business should win.
+          </li>
+          <li>Where you came from, when the link you followed says so (tags such as utm_source=instagram).</li>
           <li>Your name, email and payment when you buy a product. Card details go to Stripe and never reach me.</li>
           <li>Your booking details when you book a call through Cal.com.</li>
         </ul>
         <h2>How I use it</h2>
         <ul>
-          <li>To send what you signed up for: the kit, the weekly email or waitlist news.</li>
+          <li>To send what you signed up for: the kit, a guide or lesson, the weekly email or waitlist news.</li>
+          <li>
+            To follow up in a way that fits you: business owners hear about working with me, people learning hear about my
+            courses and community.
+          </li>
+          <li>
+            To run the competition: read applications, pick winners and deliver the prize. Applying doesn&apos;t sign you up
+            for anything else. You only get emails about growing a business if you tick the box for them.
+          </li>
           <li>To deliver products you buy and help if something goes wrong.</li>
           <li>Every email has an unsubscribe link, and you can leave at any time.</li>
         </ul>
@@ -39,10 +57,20 @@ export default function Privacy() {
           )}
         </p>
         <p>
-          The booking calendar on the home page comes from Cal.com. It only loads when you ask to see available times, and the
-          answer you picked, if any, goes with it as the booking&apos;s note. From then on Cal.com handles your booking under{" "}
-          <a href="https://cal.com/privacy">its own privacy policy</a>.
+          The booking calendar comes from Cal.com. It only loads when you ask to see available times, and the booking&apos;s
+          note says which page you booked from and, if you picked one, what you want help with. From then on Cal.com handles
+          your booking under <a href="https://cal.com/privacy">its own privacy policy</a>.
         </p>
+        <p>
+          If you start one of the sign-up forms and leave the page, what you typed is kept in that browser tab until you
+          send it or close the tab, so it&apos;s still there when you come back. It stays on your device.
+        </p>
+        {funnels.learn.pack?.video && (
+          <p>
+            The free lesson plays from YouTube in its privacy-enhanced mode, so YouTube sets no cookies until you press play.
+            From then on <a href="https://policies.google.com/privacy">Google&apos;s privacy policy</a> applies.
+          </p>
+        )}
         {PIXEL_ID && (
           <>
             <h2 id="cookies">Cookies</h2>

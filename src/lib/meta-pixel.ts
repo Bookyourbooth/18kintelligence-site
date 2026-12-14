@@ -116,6 +116,19 @@ export function cookieChoice(): CookieChoice {
 
 export const cookieSettingsOpen = () => settingsOpen;
 
+/**
+ * The Instagram DM pages (src/funnels.ts) need a phone's whole screen for their form, so there the cookie
+ * question waits until the form is sent. Consent works as everywhere else: nothing is set or sent before an
+ * answer, and the sign-up waits in `waiting` until a yes.
+ */
+let dmFormSent = false;
+export const dmFormDone = () => dmFormSent;
+export function finishDmForm() {
+  if (dmFormSent) return;
+  dmFormSent = true;
+  changed();
+}
+
 /** The "Cookie settings" link: consent has to be as easy to take back as to give. */
 export function openCookieSettings() {
   settingsOpen = true;
@@ -386,6 +399,13 @@ const LISTS = {
   newsletter: "Weekly email",
   waitlist: "Waitlist",
   early: "Courses and Club list",
+  // The Instagram DM pages (src/funnels.ts).
+  growth: "Growth playbook",
+  system: "Content and business system",
+  edit: "Editing breakdown",
+  prompt: "Prompt pack",
+  learn: "Free lesson",
+  win: "Win application",
 } as const;
 
 /**

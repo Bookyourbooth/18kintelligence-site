@@ -65,7 +65,7 @@ export function CaptureForm({ id, source, label, button, note, formId }: Props) 
   }
 
   return (
-    <form className="capture" id={formId} onSubmit={onSubmit} noValidate>
+    <form className="capture" id={formId} method="post" onSubmit={onSubmit} noValidate>
       <label className="label g" htmlFor={id}>
         {label}
       </label>

@@ -8,6 +8,8 @@ products sold through Stripe, and the 18K Club waitlist. Next.js 16 (App Router)
 - **Email signups** (`POST /api/subscribe`): the Starter Kit forms in Learn, the story and the footer (`source` kit),
   and the "On the way" list (`source` early).
   Each sends its own email through Resend and saves the contact to the "18K Intelligence list" segment with a `source`.
+  Resend is shared with bybhub and 4angles, and one unsubscribe covers all three, so a contact who's already there
+  joins the list but keeps their unsubscribe and their first `source` (`upsertContact` in `src/lib/server.ts`).
 - **Products** (`src/content.ts`): name, copy, price and a `live` switch. A product only sells when `live: true`
   and its `ACCESS_URL_<SLUG>` is set; until then the card says "Coming soon" and points to the list.
 - **Checkout** (`POST /api/checkout`): Stripe Checkout with the price taken from `content.ts` on the server.
@@ -16,6 +18,26 @@ products sold through Stripe, and the 18K Club waitlist. Next.js 16 (App Router)
 - **Free calls**: the booking card opens the free 30-minute Cal.com event (`site.call.url` in `content.ts`) in a sheet
   on the page, with the chosen answer as notes. Without script it opens Cal.com in a new tab.
 - **Proof sections**: stats, videos and testimonials stay hidden until you add real ones to `content.ts`.
+- **Instagram DM pages** (`/growth`, `/system`, `/edit`, `/prompt`, `/learn`, `/win`, plus `/win/rules`): see below.
+
+## Instagram DM pages
+
+The auto-reply app (`Bookyourbooth/ig-autoreply`) DMs these exact addresses, so the slugs never change. Each page is
+one form (`POST /api/funnel`): the pack shows on the page and goes by email, then one next step. /win is a
+competition application with its rules at /win/rules.
+
+- **Content** lives in `src/funnels.ts`. Anything not supplied yet is a dashed "TO ADD" box on the page, and
+  `gaps(slug)` lists what a page still needs. Switch a keyword on only when its page has none left.
+- **Who joins what**: learners (system, edit, prompt, learn) join the "18K Intelligence list". Business owners
+  (growth) don't; you get an email with their details instead. /win applicants are only saved in Resend if they tick
+  the box for emails; every application is emailed to you. `source` is the page they first came from.
+- **`OWNER_EMAIL`** must be set: growth leads, applications and "send this by hand" notes go there. If it's missing
+  or that email fails, the sign-up is written to the server log so it isn't lost.
+- **UTM tags** in the DM link are read when the form is sent and go in your email. To keep them (and business name,
+  Instagram and website) on the contact, add those fields in Resend and list them in `CONTACT_FIELDS`.
+- **Segments** per page and audience are ready in `SEGMENTS`, empty until they exist in Resend (the current plan
+  allows 3 and all 3 are used).
+- The current Resend plan sends 100 emails a day and 3,000 a month across bybhub, 4angles and 18K. A sign-up uses one or two.
 
 ## Run locally
 
