@@ -134,13 +134,6 @@ export const site = {
     format: "Google Meet",
     /** Optional answers on the booking card. The one picked goes to Cal.com as the booking's notes. */
     focuses: ["More bookings or enquiries", "More online sales", "Launch something new", "Save time with AI"],
-    /** What happens from the call on, in order (the "How I work" section). */
-    steps: [
-      { name: "A free 30-minute call", detail: "You tell me about your business and what you want more of. I tell you what I'd do first." },
-      { name: "What it would take", detail: "If we're a fit, I explain how working together would run and what it costs. You decide in your own time." },
-      { name: "I carry it out", detail: "I film and edit the videos and post them. When the plan needs a website or a booking system, I build it with AI." },
-      { name: "Every month", detail: "I show you what worked, in numbers, and we change the next month's plan to match." },
-    ],
   },
 
   /**

@@ -108,7 +108,7 @@ export default function Home() {
                 <p className="lede">
                   I picked up a camera in 2024 because the videographers I hired couldn&apos;t put what was in my head on screen. Two years
                   later I learned to build with AI, after nearly three years of paying a developer for my first app. Now I do both for
-                  business owners, working from one plan.
+                  business owners, and teach them to anyone who wants to learn.
                 </p>
                 <a className="text-link" href="#about">
                   Read the whole story
@@ -117,18 +117,14 @@ export default function Home() {
             <div className="how-body">
               <div className="how-who">
                 <h3>Who it&apos;s for</h3>
-                <p>Business owners who want more customers and don&apos;t have the time or the team to run their marketing.</p>
+                <p>Business owners who want to scale.</p>
+                <p>
+                  People who want to learn the skills and systems I teach: sales, marketing, funnels, filmmaking, content and building with
+                  AI.
+                </p>
               </div>
-              <ol className="steps">
-                {site.call.steps.map((st) => (
-                  <li key={st.name}>
-                    <h3>{st.name}</h3>
-                    <p>{st.detail}</p>
-                  </li>
-                ))}
-              </ol>
             </div>
-            {/* After the steps in the HTML, so phones read it last; on wide screens it docks under the intro. */}
+            {/* After who it's for in the HTML and on screen: phones read it last, wide screens show it under who it's for. */}
             <div className="how-ask">
               <p className="face">
                 <span className="k-face" aria-hidden="true"></span>
