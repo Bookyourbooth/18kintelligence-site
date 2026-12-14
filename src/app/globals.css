@@ -141,7 +141,10 @@ html[data-book-away] .nav-book:hover { filter: brightness(1.06); }
   .hero-copy, .hero-book { grid-column: 1 / span 7; }
   .hero-copy { align-self: end; padding-top: clamp(24px, 5vh, 64px); }
   .hero-book { align-self: start; padding-bottom: clamp(32px, 6vh, 72px); }
-  .hero-media { grid-column: 8 / -1; grid-row: 1 / span 2; position: relative; margin-right: calc(-1 * (max(var(--margin), env(safe-area-inset-right, 0px)) + max(0px, (100vw - 2 * var(--margin) - var(--wrap)) / 2))); }
+  .hero-side { grid-column: 8 / -1; grid-row: 1 / span 2; display: flex; flex-direction: column; --bleed: calc(max(var(--margin), env(safe-area-inset-right, 0px)) + max(0px, (100vw - 2 * var(--margin) - var(--wrap)) / 2)); margin-right: calc(-1 * var(--bleed)); }
+  .hero-media { position: relative; flex: 1 1 auto; min-height: 0; }
+  /* Docked to the bottom of the first screen until it reaches its place under the film, so the field shows on arrival. */
+  .hero-join { position: sticky; bottom: 0; z-index: 1; border-radius: 0; padding: clamp(20px, 2vw, 30px) calc(var(--bleed) + clamp(20px, 2vw, 32px)) clamp(22px, 2.2vw, 32px) clamp(20px, 2vw, 32px); }
   .hero-media video { position: absolute; inset: 0; }
 }
 @media (min-width: 901px) and (max-width: 1199px) {
@@ -150,10 +153,48 @@ html[data-book-away] .nav-book:hover { filter: brightness(1.06); }
 @media (max-width: 900px) {
   .hero-copy { padding-top: 20px; }
   .hero-book { margin-bottom: 28px; }
-  .hero-media { grid-column: 1 / -1; justify-self: stretch; margin-inline: calc(-1 * max(var(--margin), env(safe-area-inset-left, 0px))); height: min(125vw, 78svh); }
+  .hero-media { order: 4; grid-column: 1 / -1; justify-self: stretch; margin-inline: calc(-1 * max(var(--margin), env(safe-area-inset-left, 0px))); height: min(125vw, 78svh); }
+  .hero-side { display: contents; }
+  .hero-copy { order: 1; }
+  .hero-join { order: 2; grid-column: 1 / -1; margin-top: 24px; }
+  .hero-book { order: 3; }
 }
 /* Short phones keep the button on the first screen. */
 @media (max-width: 600px) and (max-height: 700px) { .hs-more { display: none; } }
+
+/* The free pack in the hero: its pages, what it is, and one field. A raised panel, no lines. */
+.hero-join { background: var(--raise); border-radius: var(--r); padding: clamp(18px, 2vw, 26px); container-type: inline-size; }
+.hj-in { display: grid; grid-template-columns: clamp(80px, 24cqi, 136px) minmax(0, 1fr); gap: 16px clamp(16px, 4.5cqi, 26px); align-items: center; }
+.hj-pics { position: relative; aspect-ratio: 1 / 1.336; }
+.hj-pics img { position: absolute; width: 86%; height: auto; border-radius: 4px; transition: transform var(--t) var(--ease); }
+.hj-pics img:first-child { top: 0; right: 0; }
+/* The cover in front, cut out of the page behind by a gap in the panel's own tone. */
+.hj-pics img:last-child { bottom: 0; left: 0; outline: 3px solid var(--raise); }
+.hero-join:hover .hj-pics img:first-child { transform: translate(3px, -3px); }
+.hj-copy { display: grid; gap: 8px; }
+.hj-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.hj-head h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.05; }
+.hj-copy p { color: var(--mute); max-width: 44ch; }
+.hj-in > .ps-form, .hj-in > .ps-done { grid-column: 1 / -1; }
+/* Wide enough: the pages stand beside both the words and the field. */
+@container (min-width: 470px) {
+  .hj-pics { grid-row: span 2; align-self: start; }
+  .hj-in > .ps-form, .hj-in > .ps-done { grid-column: 2; }
+}
+.ps-form { max-width: none; }
+.ps-form .capture-row input { background: var(--bg); }
+.ps-form .msg:empty { display: none; }
+.ps-done { display: grid; gap: 12px; }
+.ps-done p { color: var(--ink); }
+.ps-done p:focus { outline: none; }
+.ps-done b { font-weight: 500; overflow-wrap: anywhere; }
+.ps-open { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+/* Narrow phones: the field, then the button, each the full width. */
+@media (max-width: 420px) {
+  .ps-form .capture-row { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .ps-open .btn { width: 100%; }
+}
+.pack-body .ps-form { margin-top: 6px; }
 
 /* The booking card: the one lit object on the first screen. */
 .book { position: relative; width: 100%; max-width: 720px; display: grid; gap: 20px; padding: clamp(20px, 2.2vw, 32px); background: var(--au); border-radius: var(--r); scroll-margin-top: calc(var(--nav) + 16px); }
@@ -228,7 +269,14 @@ section { padding-block: var(--sec); }
 @media (max-width: 900px) { .proof-top .sec-head, .figure { grid-column: 1 / -1; } }
 .reels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
 .reel-item, .reel { display: grid; gap: 6px; align-content: start; color: inherit; text-decoration: none; }
-.reel-item { gap: 18px; }
+.reel-item { gap: 10px; }
+.reel-more { display: grid; gap: 14px; }
+.reel-more summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; justify-self: start; font-size: var(--step-small); color: var(--mute); list-style: none; cursor: pointer; transition: color var(--t-fast) var(--ease); }
+.reel-more summary::-webkit-details-marker { display: none; }
+.reel-more summary::after { content: ""; flex: none; width: 7px; height: 7px; margin-top: -4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform var(--t) var(--ease); }
+.reel-more summary:hover, .reel-more[open] summary { color: var(--ink); }
+.reel-more[open] summary::after { transform: translateY(4px) rotate(-135deg); }
+.reel-more summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
 .reel-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; font-size: var(--step-small); line-height: 1.35; color: var(--mute); font-variant-numeric: lining-nums tabular-nums; }
 .reel-stats b { font-weight: 500; color: var(--ink); }
 .reel-receipts { display: grid; gap: 8px; }
@@ -246,21 +294,6 @@ section { padding-block: var(--sec); }
 .reel:focus-visible { outline: none; }
 .reel:focus-visible .reel-frame { outline: 2px solid var(--gold); outline-offset: 3px; }
 @media (max-width: 999px) { .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; } .reel-stats { grid-template-columns: 1fr; } }
-.proof-more { margin-top: 40px; display: grid; gap: 8px; }
-.proof-more p { font-size: var(--step-lead); line-height: 1.45; max-width: 52ch; }
-.proof-more small { color: var(--mute); font-size: var(--step-small); }
-/* The real Insights screenshots, untouched: rounded corners only, no border, no filter. Each opens full size. */
-.receipts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 440px; }
-.receipts a { display: block; aspect-ratio: 9 / 16; overflow: hidden; border-radius: var(--r); background: var(--raise); }
-.receipts img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-@media (min-width: 901px) {
-  .proof-more { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
-  .proof-more > p, .proof-more > small { grid-column: 1 / span 7; }
-  .proof-more > p { grid-row: 1; align-self: end; }
-  .proof-more > small { grid-row: 2; align-self: start; }
-  .receipts { grid-column: 9 / -1; grid-row: 1 / span 2; justify-self: end; width: 100%; }
-}
-@media (max-width: 900px) { .receipts { margin-top: 12px; max-width: 360px; } }
 .build-card { margin-top: clamp(56px, 7vw, 104px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 20px; align-items: end; color: inherit; text-decoration: none; }
 .bc-pic { grid-column: 1 / span 7; display: block; aspect-ratio: 16 / 10; border-radius: var(--r); overflow: hidden; background: var(--raise); }
 .bc-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -342,30 +375,39 @@ section { padding-block: var(--sec); }
 .ln-head { display: grid; gap: 8px; }
 .ln-head h3 { font: 500 var(--step-body)/1.3 var(--body); letter-spacing: 0; color: var(--mute); }
 .ln-head p { color: var(--mute); max-width: 52ch; }
-.ln-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
-.ln-list > li { display: grid; gap: 4px; scroll-margin-top: 96px; }
-.ln-list > li > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
-.ln-list b { font: 500 var(--step-lead)/1.25 var(--body); letter-spacing: -.012em; }
-.ln-list .hallmark { align-self: center; }
-.ln-list .kind { margin-left: auto; }
-.ln-list p { color: var(--mute); max-width: 56ch; }
-/* A drop with a date: its pre-order price in gold, the one lit thing in the list. */
-.ln-list .drop-offer { color: var(--ink); }
-.ln-list .drop-offer b { font: 800 1.15rem/1 var(--display); color: var(--gold); letter-spacing: -.02em; }
-.ln-list > li > .drop-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 8px; }
-@media (min-width: 901px) { .ln-list > li > .drop-buy { grid-column: 7 / -1; } }
+.ln-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ln-list > li { scroll-margin-top: 96px; }
+/* Each pack: one closed row on its own raised tone, opened in place like the FAQ. */
+.pack { border-radius: var(--r); background: var(--raise); transition: background-color var(--t-fast) var(--ease); }
+.pack:hover, .pack[open] { background: var(--raise-2); }
+.pack summary { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 14px 18px; list-style: none; cursor: pointer; border-radius: var(--r); }
+.pack summary::-webkit-details-marker { display: none; }
+.pack summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-top: -4px; border-right: 1.5px solid var(--mute); border-bottom: 1.5px solid var(--mute); transform: rotate(45deg); transition: transform var(--t) var(--ease); }
+.pack[open] summary::after { transform: translateY(5px) rotate(-135deg); }
+.pack summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.pack-name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-width: 0; }
+.pack-name b { font: 500 var(--step-lead)/1.25 var(--body); letter-spacing: -.012em; }
+.pack-status { margin-left: auto; flex: none; font-size: var(--step-small); color: var(--mute); text-align: right; }
+/* The one thing in the list you can buy now: its status in gold. */
+.pack-status.on { color: var(--gold); font-weight: 600; }
+.pack-body { display: grid; gap: 10px; padding: 0 18px 20px; }
+.pack-body p { color: var(--mute); max-width: 56ch; }
+.pack-body .drop-offer { color: var(--ink); }
+.pack-body .drop-offer b { font: 800 1.15rem/1 var(--display); color: var(--gold); letter-spacing: -.02em; }
+.pack-body .drop-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 4px; }
 .drop-buy small { color: var(--mute); font-size: var(--step-small); max-width: 32ch; }
 .drop-buy .buy-msg:empty { display: none; }
 @media (max-width: 900px) { .learn-kit, .learn-next { grid-column: 1 / -1; } }
-/* Wide screens: the kit is one full-width band; what's on the way reads as a ledger, names left, descriptions right. */
+/* Wide screens: the kit is one full-width band; what's on the way is two columns of closed rows. */
 @media (min-width: 901px) {
   .learn { row-gap: clamp(48px, 5vw, 72px); }
   .learn-kit { grid-column: 1 / -1; }
   .learn-next { grid-column: 1 / -1; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 28px; }
   .ln-head, .ln-list { grid-column: 1 / -1; }
-  .ln-head, .ln-list > li { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; }
-  .ln-head > h3, .ln-list > li > div { grid-column: 1 / span 5; }
-  .ln-head > p, .ln-list > li > p { grid-column: 7 / -1; }
+  .ln-head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; }
+  .ln-head > h3 { grid-column: 1 / span 5; }
+  .ln-head > p { grid-column: 7 / -1; }
+  .ln-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .learn-next > .capture { grid-column: 7 / -1; }
 }
 /* The kit's text and form sit side by side only once the form's column can hold the field and the button on one line. */
@@ -708,7 +750,7 @@ html:has(.book-sheet[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, .btn.au svg, .chip span, .chip span::before, .reel h3, .sc-became, .sl-dot, .faq details, .faq summary::after, .mbar, .mbar.away, .bs-frame iframe, .bs-close { transition: none; }
+  .btn, .btn.au svg, .chip span, .chip span::before, .reel h3, .sc-became, .sl-dot, .faq details, .faq summary::after, .pack, .pack summary::after, .hj-pics img, .reel-more summary, .reel-more summary::after, .mbar, .mbar.away, .bs-frame iframe, .bs-close { transition: none; }
   .book-sheet[open] { animation: none; }
   .btn.au:hover svg { transform: none; }
 }

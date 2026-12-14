@@ -10,6 +10,8 @@ import { ContactForm } from "@/components/contact-form";
 import { CookieSettingsButton } from "@/components/cookie-consent";
 import { Reels } from "@/components/reels";
 import { Journey } from "@/components/journey";
+import { OpenOnHash } from "@/components/open-on-hash";
+import { PackSignup } from "@/components/pack-signup";
 import { CURRENCY, dropPrice, formatMoney, formatPrice, journey, kitItems, site } from "@/content";
 import { bookingSrc } from "@/lib/booking";
 import { accessUrl } from "@/lib/server";
@@ -55,16 +57,21 @@ export default function Home() {
     return { ...d, amount, preorder, ready: preorder || Boolean(accessUrl(d.slug)) };
   });
   const guide = drops.find((d) => d.slug === "shot-list-video-guide");
-  const [reach, firstWeek, followers, saves] = site.stats;
+  const [reach] = site.stats;
   // In page order. The phone menu also lists the FAQ; the desktop nav leaves it out to stay short.
   const menu = [
     { label: "How I work", href: "#how" },
     ...(site.videos.length > 0 ? [{ label: "Work", href: "#work" }] : []),
-    { label: "FAQ", href: "#faq" },
     { label: "Packs", href: "#learn" },
     { label: "My story", href: "#about" },
+    { label: "FAQ", href: "#faq" },
   ];
   const sections = menu.filter((l) => l.href !== "#faq");
+  const packNote = (
+    <>
+      You&apos;ll also hear first when each pack and video drops. Unsubscribe anytime. <a href="/privacy">Privacy</a>
+    </>
+  );
 
   return (
     <>
@@ -115,7 +122,29 @@ export default function Home() {
                 <KitLink className="text-link">Want to learn it yourself? Join the waitlist</KitLink>
               </p>
             </div>
-            <HeroMedia />
+            {/* Wide screens: the film with the free pack under it. Phones: the pack comes before the call, the film after. */}
+            <div className="hero-side">
+              <HeroMedia />
+              <section className="hero-join" aria-labelledby="join-h">
+                <div className="hj-in">
+                  <div className="hj-pics" aria-hidden="true">
+                    <img src="/packs/shot-list-pack-p3.jpg" alt="" width={320} height={453} decoding="async" />
+                    <img src="/packs/shot-list-pack-cover.jpg" alt="" width={320} height={453} decoding="async" />
+                  </div>
+                  <div className="hj-copy">
+                    <div className="hj-head">
+                      <h2 id="join-h">The shot list pack</h2>
+                      <span className="hallmark">
+                        <span>750</span>
+                        <span>Free</span>
+                      </span>
+                    </div>
+                    <p>The 50 shots I use on client jobs, each with a picture. Join my newsletter and I&apos;ll send it straight over.</p>
+                  </div>
+                  <PackSignup id="hero-email" note={packNote} />
+                </div>
+              </section>
+            </div>
           </div>
         </div>
 
@@ -177,38 +206,6 @@ export default function Home() {
                 )}
               </div>
               <Reels videos={site.videos} />
-              {firstWeek && followers && saves && (
-                <div className="proof-more">
-                  <p>
-                    It had{" "}
-                    <a href={firstWeek.proof} target="_blank" rel="noopener noreferrer">
-                      {firstWeek.value}
-                    </a>{" "}
-                    of those views in its first week, and brought{" "}
-                    <a href={followers.proof} target="_blank" rel="noopener noreferrer">
-                      {followers.value} new followers
-                    </a>
-                    ,{" "}
-                    <a href={saves.proof} target="_blank" rel="noopener noreferrer">
-                      {saves.value} {saves.label}
-                    </a>
-                    .
-                  </p>
-                  <small>From Instagram Insights, checked in June and November 2026.</small>
-                  {/* The real screenshots behind the figures, untouched: rounded corners only. Each opens full size. */}
-                  <div className="receipts">
-                    {[
-                      { s: reach, says: `${reach.value} ${reach.label}` },
-                      { s: firstWeek, says: `${firstWeek.value} views in the reel's first week` },
-                      { s: saves, says: `${saves.value} ${saves.label}` },
-                    ].map(({ s, says }) => (
-                      <a key={s.proof} href={s.proof} target="_blank" rel="noopener noreferrer">
-                        <img src={s.proof} width={585} height={1300} loading="lazy" alt={`Instagram Insights screenshot: ${says}`} />
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
               <a className="build-card" href="https://bybhub.io" target="_blank" rel="noopener noreferrer">
                 <span className="bc-pic">
                   <img src="/work/hero-site.jpg" width={960} height={600} alt="" loading="lazy" />
@@ -262,6 +259,217 @@ export default function Home() {
             </div>
           </section>
         )}
+
+        {/* The second path: people who want to learn it rather than hire it. No gold here. */}
+        <section id="learn" className="gut" aria-labelledby="learn-h">
+          <div className="wrap">
+            <div className="sec-head">
+              <h2 id="learn-h">Learn to do it yourself</h2>
+              <p className="lede">
+                I&apos;m teaching every skill I use: building websites, apps and automations with AI, filmmaking, content creation and
+                editing, marketing, sales, funnels and digital ads. Start with the free Starter Kit.
+              </p>
+            </div>
+
+            {live.length > 0 && (
+              <div id="products" className="products">
+                {live.map((p) => (
+                  <article className="product" id={p.slug} key={p.slug}>
+                    <div className="cover">
+                      {p.flagship && (
+                        <span className="hallmark">
+                          <span>750</span>
+                          <span>Flagship</span>
+                        </span>
+                      )}
+                      <b>
+                        {p.cover[0]} <em>{p.cover[1]}</em>
+                      </b>
+                      <span className="kind">{[p.kind, ...p.meta].join(", ")}</span>
+                    </div>
+                    <div className="product-body">
+                      <p>{p.summary}</p>
+                      <ul className="ticks">
+                        {p.points.map((pt) => (
+                          <li key={pt}>{pt}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="price-row">
+                      <span className="price">{formatPrice(p.price)}</span>
+                      <BuyButton slug={p.slug} name={p.name} value={p.price / 100} currency={CURRENCY} />
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+
+            <div className="learn">
+              <div className="learn-kit">
+                <div className="lk-head">
+                  <h3>Creator-Builder Starter Kit</h3>
+                  <span className="hallmark" aria-label="Hallmark: 750, free">
+                    <span>750</span>
+                    <span>Free</span>
+                  </span>
+                </div>
+                <p>
+                  {kitList.charAt(0).toUpperCase() + kitList.slice(1)}. One page you can bookmark, and I add to it as I go.
+                </p>
+                <CaptureForm
+                  formId="join"
+                  id="learn-email"
+                  source="waitlist"
+                  label="Join the waitlist. You'll hear first when each pack drops, and get my free Starter Kit today."
+                  button="Join the waitlist"
+                  note={
+                    <>
+                      Plus my free newsletter, one email a week. Unsubscribe anytime. <a href="/privacy">Privacy</a>
+                    </>
+                  }
+                />
+              </div>
+              <div id="next" className="learn-next">
+                <div className="ln-head">
+                  <h3>Packs and videos on the way</h3>
+                  <p>
+                    {coming.length > 0 ? "Packs, videos and a members' club. " : "A members' club. "}Join the waitlist to hear first when each one
+                    drops.
+                  </p>
+                </div>
+                {/* Each pack is one closed row: its name and where it stands; tap it to read what it is (and, for the guide, to pre-order). */}
+                <ul className="ln-list">
+                  <li id="shot-list-pack">
+                    <details className="pack">
+                      <summary>
+                        <span className="pack-name">
+                          <b>Shot list pack</b>
+                        </span>
+                        <span className="pack-status on">Free</span>
+                      </summary>
+                      <div className="pack-body">
+                        <span className="kind">PDF, 12 pages</span>
+                        <p>
+                          The 50 shots I use on client jobs, each with a picture, plus a real chauffeur job shot by shot. Use it with your phone or a
+                          camera.
+                        </p>
+                        <PackSignup id="pack-email" note={packNote} />
+                      </div>
+                    </details>
+                  </li>
+                  {drops.map((d) => (
+                    <li id={d.slug} key={d.slug}>
+                      <details className="pack">
+                        <summary>
+                          <span className="pack-name">
+                            <b>{d.name}</b>
+                          </span>
+                          <span className={d.ready ? "pack-status on" : "pack-status"}>
+                            {d.preorder ? `Pre-order ${formatMoney(d.amount, d.currency)}` : d.ready ? "Out now" : "Nearly ready"}
+                          </span>
+                        </summary>
+                        <div className="pack-body">
+                          <span className="kind">
+                            {d.kind}, {d.preorder ? d.when : d.ready ? "Out now" : "Nearly ready"}
+                          </span>
+                          <p>{d.summary}</p>
+                          {d.preorder ? (
+                            <p className="drop-offer">
+                              <b>{formatMoney(d.preorderPrice, d.currency)}</b> to pre-order. That&apos;s a special discounted price. It goes up to{" "}
+                              {formatMoney(d.fullPrice, d.currency)} on the day it drops.
+                            </p>
+                          ) : d.ready ? (
+                            <p className="drop-offer">
+                              <b>{formatMoney(d.amount, d.currency)}</b>. Your access link comes by email straight after you pay.
+                            </p>
+                          ) : (
+                            <p className="drop-offer">Join the waitlist and I&apos;ll email you the moment it&apos;s ready.</p>
+                          )}
+                          {d.ready && (
+                            <div className="drop-buy">
+                              <BuyButton
+                                slug={d.slug}
+                                name={d.name}
+                                value={d.amount / 100}
+                                currency={d.currency}
+                                label={`${d.preorder ? "Pre-order" : "Buy"} for ${formatMoney(d.amount, d.currency)}`}
+                              />
+                              <small>
+                                {d.preorder ? `Pay by card through Stripe. I'll email it to you on ${d.day}, and you can get a full refund until then.` : "Pay by card through Stripe."}{" "}
+                                <a href="/refunds">Refunds</a>
+                              </small>
+                            </div>
+                          )}
+                        </div>
+                      </details>
+                    </li>
+                  ))}
+                  {coming.map((p) => (
+                    <li id={p.slug} key={p.slug}>
+                      <details className="pack">
+                        <summary>
+                          <span className="pack-name">
+                            <b>{p.name}</b>
+                            {p.flagship && (
+                              <span className="hallmark">
+                                <span>750</span>
+                                <span>Flagship</span>
+                              </span>
+                            )}
+                          </span>
+                          <span className="pack-status">Coming soon</span>
+                        </summary>
+                        <div className="pack-body">
+                          <span className="kind">{[p.kind, ...p.meta].join(", ")}</span>
+                          <p>{p.summary}</p>
+                        </div>
+                      </details>
+                    </li>
+                  ))}
+                  <li id="community">
+                    <details className="pack">
+                      <summary>
+                        <span className="pack-name">
+                          <b>The 18K Club</b>
+                        </span>
+                        <span className="pack-status">Coming soon</span>
+                      </summary>
+                      <div className="pack-body">
+                        <span className="kind">Community</span>
+                        <p>Monthly live build sessions, feedback on your content, sites and apps, and early access to every pack.</p>
+                      </div>
+                    </details>
+                  </li>
+                </ul>
+                <CaptureForm
+                  id="early-email"
+                  source="waitlist"
+                  label="Join the waitlist to hear first when each one drops."
+                  button="Join the waitlist"
+                  note="Plus my free newsletter, one email a week. Unsubscribe anytime."
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="gut" aria-labelledby="ab-h">
+          <div className="wrap">
+            <div className="story-intro">
+              <div className="sec-head">
+                <h2 id="ab-h">How I became a growth operator</h2>
+                <p className="lede">
+                  Five years, two versions of the same app and more than £70,000. Here&apos;s how it happened, and the skill each part taught
+                  me.
+                </p>
+              </div>
+              <a className="btn quiet" href="#close">
+                Skip the story
+              </a>
+            </div>
+            <Journey steps={journey} />
+          </div>
+        </section>
 
         <section id="faq" className="gut band-raise" aria-labelledby="faq-h">
           <div className="wrap faq-wrap">
@@ -396,175 +604,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* The second path: people who want to learn it rather than hire it. No gold here. */}
-        <section id="learn" className="gut" aria-labelledby="learn-h">
-          <div className="wrap">
-            <div className="sec-head">
-              <h2 id="learn-h">Learn to do it yourself</h2>
-              <p className="lede">
-                I&apos;m teaching every skill I use: building websites, apps and automations with AI, filmmaking, content creation and
-                editing, marketing, sales, funnels and digital ads. Start with the free Starter Kit.
-              </p>
-            </div>
-
-            {live.length > 0 && (
-              <div id="products" className="products">
-                {live.map((p) => (
-                  <article className="product" id={p.slug} key={p.slug}>
-                    <div className="cover">
-                      {p.flagship && (
-                        <span className="hallmark">
-                          <span>750</span>
-                          <span>Flagship</span>
-                        </span>
-                      )}
-                      <b>
-                        {p.cover[0]} <em>{p.cover[1]}</em>
-                      </b>
-                      <span className="kind">{[p.kind, ...p.meta].join(", ")}</span>
-                    </div>
-                    <div className="product-body">
-                      <p>{p.summary}</p>
-                      <ul className="ticks">
-                        {p.points.map((pt) => (
-                          <li key={pt}>{pt}</li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div className="price-row">
-                      <span className="price">{formatPrice(p.price)}</span>
-                      <BuyButton slug={p.slug} name={p.name} value={p.price / 100} currency={CURRENCY} />
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
-
-            <div className="learn">
-              <div className="learn-kit">
-                <div className="lk-head">
-                  <h3>Creator-Builder Starter Kit</h3>
-                  <span className="hallmark" aria-label="Hallmark: 750, free">
-                    <span>750</span>
-                    <span>Free</span>
-                  </span>
-                </div>
-                <p>
-                  {kitList.charAt(0).toUpperCase() + kitList.slice(1)}. One page you can bookmark, and I add to it as I go.
-                </p>
-                <CaptureForm
-                  formId="join"
-                  id="learn-email"
-                  source="waitlist"
-                  label="Join the waitlist. You'll hear first when each pack drops, and get my free Starter Kit today."
-                  button="Join the waitlist"
-                  note={
-                    <>
-                      Plus my free newsletter, one email a week. Unsubscribe anytime. <a href="/privacy">Privacy</a>
-                    </>
-                  }
-                />
-              </div>
-              <div id="next" className="learn-next">
-                <div className="ln-head">
-                  <h3>Packs and videos on the way</h3>
-                  <p>
-                    {coming.length > 0 ? "Packs, videos and a members' club. " : "A members' club. "}Join the waitlist to hear first when each one
-                    drops.
-                  </p>
-                </div>
-                <ul className="ln-list">
-                  {drops.map((d) => (
-                    <li id={d.slug} key={d.slug} className="drop">
-                      <div>
-                        <b>{d.name}</b>
-                        <span className="kind">
-                          {d.kind}, {d.preorder ? d.when : d.ready ? "Out now" : "Nearly ready"}
-                        </span>
-                      </div>
-                      <p>{d.summary}</p>
-                      {d.preorder ? (
-                        <p className="drop-offer">
-                          <b>{formatMoney(d.preorderPrice, d.currency)}</b> to pre-order. That&apos;s a special discounted price. It goes up to{" "}
-                          {formatMoney(d.fullPrice, d.currency)} on the day it drops.
-                        </p>
-                      ) : d.ready ? (
-                        <p className="drop-offer">
-                          <b>{formatMoney(d.amount, d.currency)}</b>. Your access link comes by email straight after you pay.
-                        </p>
-                      ) : (
-                        <p className="drop-offer">Join the waitlist and I&apos;ll email you the moment it&apos;s ready.</p>
-                      )}
-                      {d.ready && (
-                        <div className="drop-buy">
-                          <BuyButton
-                            slug={d.slug}
-                            name={d.name}
-                            value={d.amount / 100}
-                            currency={d.currency}
-                            label={`${d.preorder ? "Pre-order" : "Buy"} for ${formatMoney(d.amount, d.currency)}`}
-                          />
-                          <small>
-                            {d.preorder ? `Pay by card through Stripe. I'll email it to you on ${d.day}, and you can get a full refund until then.` : "Pay by card through Stripe."}{" "}
-                            <a href="/refunds">Refunds</a>
-                          </small>
-                        </div>
-                      )}
-                    </li>
-                  ))}
-                  {coming.map((p) => (
-                    <li id={p.slug} key={p.slug}>
-                      <div>
-                        <b>{p.name}</b>
-                        {p.flagship && (
-                          <span className="hallmark">
-                            <span>750</span>
-                            <span>Flagship</span>
-                          </span>
-                        )}
-                        <span className="kind">{[p.kind, ...p.meta].join(", ")}</span>
-                      </div>
-                      <p>{p.summary}</p>
-                    </li>
-                  ))}
-                  <li id="community">
-                    <div>
-                      <b>The 18K Club</b>
-                      <span className="kind">Community</span>
-                    </div>
-                    <p>Monthly live build sessions, feedback on your content, sites and apps, and early access to every pack.</p>
-                  </li>
-                </ul>
-                <CaptureForm
-                  id="early-email"
-                  source="waitlist"
-                  label="Join the waitlist to hear first when each one drops."
-                  button="Join the waitlist"
-                  note="Plus my free newsletter, one email a week. Unsubscribe anytime."
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="about" className="gut" aria-labelledby="ab-h">
-          <div className="wrap">
-            <div className="story-intro">
-              <div className="sec-head">
-                <h2 id="ab-h">How I became a growth operator</h2>
-                <p className="lede">
-                  Five years, two versions of the same app and more than £70,000. Here&apos;s how it happened, and the skill each part taught
-                  me.
-                </p>
-              </div>
-              <a className="btn quiet" href="#close">
-                Skip the story
-              </a>
-            </div>
-            <Journey steps={journey} />
-          </div>
-        </section>
-
         <section className="gut close-band" aria-labelledby="close-h">
           <div className="wrap close">
             <h2 id="close-h">Start with a free 30-minute call</h2>
@@ -622,6 +661,7 @@ export default function Home() {
       </footer>
 
       <BookSheet />
+      <OpenOnHash />
       <MobileBar />
     </>
   );

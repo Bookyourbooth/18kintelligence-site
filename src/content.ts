@@ -146,8 +146,27 @@ export const site = {
   ] as { value: string; label: string; period: string; proof: string }[],
   /** Looping clips of real posts. Each tile opens the post on Instagram. */
   videos: [
-    { title: "A 7‑second reel that reached the most people", tag: "280,776 views", src: "/work/reels/reach.mp4", poster: "/work/reach.jpg", href: "https://www.instagram.com/reel/DZ5alo8M8sv/" },
-    { title: "Losing £70k and starting again", tag: "Story", src: "/work/reels/story.mp4", poster: "/work/story.jpg", href: "https://www.instagram.com/reel/DVLc9KQDDKr/" },
+    { title: "How I made my first client £10,000 in less than 30 days", tag: "Client story", src: "/work/reels/ten-k.mp4", poster: "/work/ten-k.jpg", href: "https://www.instagram.com/reel/DgfgvQyIucw/" },
+    {
+      title: "A 7‑second reel that reached the most people",
+      tag: "280,776 views",
+      src: "/work/reels/reach.mp4",
+      poster: "/work/reach.jpg",
+      href: "https://www.instagram.com/reel/DZ5alo8M8sv/",
+      // The same Insights numbers as `stats` above, shown under the reel's own tile.
+      stats: [
+        { value: "101,678", label: "in week one" },
+        { value: "396", label: "new followers" },
+        { value: "3,349", label: "saves" },
+        { value: "3,110", label: "reposts" },
+      ],
+      note: "From Instagram Insights, June and Nov 2026",
+      receipts: [
+        { src: "/proof/reel-summary.jpg", alt: "Instagram Insights screenshot: 280,776 views on one 7-second reel and 396 new followers from it" },
+        { src: "/proof/reel-views.jpg", alt: "Instagram Insights screenshot: 101,678 views in the reel's first week" },
+        { src: "/proof/reel-engagement.jpg", alt: "Instagram Insights screenshot: 3,349 saves and 3,110 reposts" },
+      ],
+    },
     // From Kwame's Insights screenshots, 14 Dec 2026 at 17:26-17:28. Views include 238 from Facebook;
     // shares are the reel's own share count (Insights shows "--"). A snapshot: these don't update themselves.
     {
@@ -171,7 +190,7 @@ export const site = {
         { src: "/proof/web-app-views.jpg", alt: "Instagram Insights views for the reel: 5,201 on Instagram and 238 on Facebook, a 41.8% skip rate and a 1.5% share rate" },
       ],
     },
-    { title: "How I made my first client £10,000 in less than 30 days", tag: "Client story", src: "/work/reels/ten-k.mp4", poster: "/work/ten-k.jpg", href: "https://www.instagram.com/reel/DgfgvQyIucw/" },
+    { title: "Losing £70k and starting again", tag: "Story", src: "/work/reels/story.mp4", poster: "/work/story.jpg", href: "https://www.instagram.com/reel/DVLc9KQDDKr/" },
   ] as Video[],
   testimonials: [] as { quote: string; name: string; role: string }[],
 
@@ -186,7 +205,7 @@ export const site = {
     length: "30 min",
     format: "Google Meet",
     /** Optional answers on the booking card. The one picked goes to Cal.com as the booking's notes. */
-    focuses: ["More bookings or enquiries", "More online sales", "Launch something new", "Save time with AI", "Learn the skills myself"],
+    focuses: ["More bookings or enquiries", "More sales", "Build a project", "Build with AI", "Learn the skills myself"],
   },
 
   /**

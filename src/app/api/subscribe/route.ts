@@ -1,5 +1,5 @@
-import { dropBySlug, dropPrice, kitItems } from "@/content";
-import { button, esc, layout, mailer, saveContact } from "@/lib/server";
+import { dropBySlug, dropPrice, formatMoney, kitItems, site } from "@/content";
+import { accessUrl, button, esc, layout, mailer, saveContact } from "@/lib/server";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -11,6 +11,28 @@ function guideWhen(): string {
   const d = dropBySlug("shot-list-video-guide");
   if (!d) return "";
   return dropPrice(d).preorder ? `, on ${d.day}` : ", and it's out now";
+}
+
+/** The free shot list pack's email: the pack, a print copy, then the video guide while it's on pre-order or out. */
+function shotListPack(): string {
+  const pdf = `${site.url}/packs/shot-list-pack.pdf`;
+  const print = `${site.url}/packs/shot-list-pack-print.pdf`;
+  const d = dropBySlug("shot-list-video-guide");
+  let guide = "";
+  if (d) {
+    const { amount, preorder } = dropPrice(d);
+    const buy = `<a href="${site.url}/buy/${d.slug}" style="color:#d4af5a">`;
+    if (preorder) {
+      guide = `<p>Want to see the shots in a video? My shot list video guide drops on ${d.day}. It's ${formatMoney(d.preorderPrice, d.currency)} to pre-order now, and ${formatMoney(d.fullPrice, d.currency)} from that day. ${buy}Pre-order it here</a>.</p>`;
+    } else if (accessUrl(d.slug)) {
+      guide = `<p>Want to see the shots in a video? My shot list video guide is out now for ${formatMoney(amount, d.currency)}. ${buy}Get it here</a>.</p>`;
+    }
+  }
+  return `<p>Hey,</p><p>Here's my shot list pack: the 50 shots I use on client jobs, each with a picture, plus a real chauffeur job shot by shot.</p>
+${button(pdf, "Open the pack")}
+<p>Want it on paper? <a href="${print}" style="color:#d4af5a">Here's a copy with white pages</a> for printing.</p>
+${guide}
+<p>Every week I'll send you my free newsletter on building, filming, editing and marketing, and you'll hear first when each pack and video drops. Try a shot on your next video and tag me @18kscales. I want to see it.</p><p>Kwame<br>18K Intelligence</p>`;
 }
 
 const SOURCES = {
@@ -39,6 +61,10 @@ ${kitUrl ? button(kitUrl, "Get the kit") : "<p>I'll send your download link in a
 ${kitUrl ? button(kitUrl, "Get the kit") : "<p>I'll send your download link in a separate email shortly.</p>"}
 <p>Every week I'll also send you my free newsletter on building, filming, editing and marketing. Reply any time and tell me what you want to learn first.</p><p>Kwame<br>18K Intelligence</p>`,
   },
+  shotlist: {
+    subject: "Your free shot list pack",
+    body: () => shotListPack(),
+  },
   early: {
     subject: "You're on the list for 18K courses and the Club",
     body: () =>
@@ -47,8 +73,8 @@ ${kitUrl ? button(kitUrl, "Get the kit") : "<p>I'll send your download link in a
 } as const;
 
 /**
- * Email-list signups. The hero and "On the way" forms are the waitlist (alerts when a pack or video drops, the newsletter and
- * the Starter Kit); the footer form is the kit. "courses", "newsletter" and "early" are older forms, kept so a cached page still works.
+ * Email-list signups. The hero and Packs "Shot list pack" forms send the free pack and join the list (the newsletter, and word
+ * when each pack drops). The "On the way" form is the waitlist (the same, with the Starter Kit); the kit form is the kit. "courses", "newsletter" and "early" are older forms, kept so a cached page still works.
  */
 export async function POST(request: Request) {
   const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
@@ -74,7 +100,12 @@ export async function POST(request: Request) {
   });
   if (sent.error) {
     console.error("subscribe: email failed", sent.error);
-    return Response.json({ error: "We couldn't send your email. Check the address and try again." }, { status: 502 });
+    // The free pack also opens on the page, so a send that fails on this end (the day's limit, an outage) still counts.
+    // A bad address is the one thing the visitor can fix.
+    const badAddress = sent.error.name === "validation_error" && /\bto\b/i.test(sent.error.message);
+    if (source !== "shotlist" || badAddress) {
+      return Response.json({ error: "We couldn't send your email. Check the address and try again." }, { status: badAddress ? 422 : 502 });
+    }
   }
 
   await saveContact(email, source);
@@ -88,5 +119,5 @@ export async function POST(request: Request) {
   if (source === "early" && m.ownerTo) {
     await m.resend.emails.send({ from: m.from, to: m.ownerTo, subject: "New 18K early-access signup", html: layout(`<p>${esc(email)} joined the list for courses and the Club.</p>`) });
   }
-  return Response.json({ ok: true });
+  return Response.json({ ok: true, emailed: !sent.error });
 }
