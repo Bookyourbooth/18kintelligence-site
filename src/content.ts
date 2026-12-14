@@ -147,7 +147,26 @@ export const site = {
   /** Looping clips of real posts. Each tile opens the post on Instagram. */
   videos: [
     { title: "How I made my first client £10,000 in less than 30 days", tag: "Client story", src: "/work/reels/ten-k.mp4", poster: "/work/ten-k.jpg", href: "https://www.instagram.com/reel/DgfgvQyIucw/" },
-    { title: "A 7‑second reel that reached the most people", tag: "280,776 views", src: "/work/reels/reach.mp4", poster: "/work/reach.jpg", href: "https://www.instagram.com/reel/DZ5alo8M8sv/" },
+    {
+      title: "A 7‑second reel that reached the most people",
+      tag: "280,776 views",
+      src: "/work/reels/reach.mp4",
+      poster: "/work/reach.jpg",
+      href: "https://www.instagram.com/reel/DZ5alo8M8sv/",
+      // The same Insights numbers as `stats` above, shown under the reel's own tile.
+      stats: [
+        { value: "101,678", label: "in week one" },
+        { value: "396", label: "new followers" },
+        { value: "3,349", label: "saves" },
+        { value: "3,110", label: "reposts" },
+      ],
+      note: "From Instagram Insights, June and Nov 2026",
+      receipts: [
+        { src: "/proof/reel-summary.jpg", alt: "Instagram Insights screenshot: 280,776 views on one 7-second reel and 396 new followers from it" },
+        { src: "/proof/reel-views.jpg", alt: "Instagram Insights screenshot: 101,678 views in the reel's first week" },
+        { src: "/proof/reel-engagement.jpg", alt: "Instagram Insights screenshot: 3,349 saves and 3,110 reposts" },
+      ],
+    },
     // From Kwame's Insights screenshots, 14 Dec 2026 at 17:26-17:28. Views include 238 from Facebook;
     // shares are the reel's own share count (Insights shows "--"). A snapshot: these don't update themselves.
     {

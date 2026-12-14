@@ -55,14 +55,14 @@ export default function Home() {
     return { ...d, amount, preorder, ready: preorder || Boolean(accessUrl(d.slug)) };
   });
   const guide = drops.find((d) => d.slug === "shot-list-video-guide");
-  const [reach, firstWeek, followers, saves] = site.stats;
+  const [reach] = site.stats;
   // In page order. The phone menu also lists the FAQ; the desktop nav leaves it out to stay short.
   const menu = [
     { label: "How I work", href: "#how" },
     ...(site.videos.length > 0 ? [{ label: "Work", href: "#work" }] : []),
-    { label: "FAQ", href: "#faq" },
     { label: "Packs", href: "#learn" },
     { label: "My story", href: "#about" },
+    { label: "FAQ", href: "#faq" },
   ];
   const sections = menu.filter((l) => l.href !== "#faq");
 
@@ -177,38 +177,6 @@ export default function Home() {
                 )}
               </div>
               <Reels videos={site.videos} />
-              {firstWeek && followers && saves && (
-                <div className="proof-more">
-                  <p>
-                    It had{" "}
-                    <a href={firstWeek.proof} target="_blank" rel="noopener noreferrer">
-                      {firstWeek.value}
-                    </a>{" "}
-                    of those views in its first week, and brought{" "}
-                    <a href={followers.proof} target="_blank" rel="noopener noreferrer">
-                      {followers.value} new followers
-                    </a>
-                    ,{" "}
-                    <a href={saves.proof} target="_blank" rel="noopener noreferrer">
-                      {saves.value} {saves.label}
-                    </a>
-                    .
-                  </p>
-                  <small>From Instagram Insights, checked in June and November 2026.</small>
-                  {/* The real screenshots behind the figures, untouched: rounded corners only. Each opens full size. */}
-                  <div className="receipts">
-                    {[
-                      { s: reach, says: `${reach.value} ${reach.label}` },
-                      { s: firstWeek, says: `${firstWeek.value} views in the reel's first week` },
-                      { s: saves, says: `${saves.value} ${saves.label}` },
-                    ].map(({ s, says }) => (
-                      <a key={s.proof} href={s.proof} target="_blank" rel="noopener noreferrer">
-                        <img src={s.proof} width={585} height={1300} loading="lazy" alt={`Instagram Insights screenshot: ${says}`} />
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
               <a className="build-card" href="https://bybhub.io" target="_blank" rel="noopener noreferrer">
                 <span className="bc-pic">
                   <img src="/work/hero-site.jpg" width={960} height={600} alt="" loading="lazy" />
@@ -262,139 +230,6 @@ export default function Home() {
             </div>
           </section>
         )}
-
-        <section id="faq" className="gut band-raise" aria-labelledby="faq-h">
-          <div className="wrap faq-wrap">
-            <div className="sec-head">
-              <h2 id="faq-h">Before you book</h2>
-              <FaqAsk className="faq-ask wide-only" />
-            </div>
-            <div className="faq">
-              <h3>The call and working together</h3>
-              <details>
-                <summary>Is the call really free?</summary>
-                <p>Yes. It&apos;s 30 minutes with me on Google Meet. There&apos;s nothing to pay, and you don&apos;t need a card to book.</p>
-              </details>
-              <details>
-                <summary>What happens on the call?</summary>
-                <p>
-                  If you run a business, tell me about it, who your customers are and what you want more of. I&apos;ll tell you what I&apos;d do
-                  first and why. If you want to learn, tell me which skills and how often, and I&apos;ll tell you the best way to learn them with
-                  me.
-                </p>
-              </details>
-              <details>
-                <summary>Will you try to sell me something?</summary>
-                <p>
-                  If I think I can help, I&apos;ll tell you how working together would look. If I can&apos;t, I&apos;ll say so. You don&apos;t
-                  need to decide anything on the call.
-                </p>
-              </details>
-              <details>
-                <summary>How much does it cost to work with you?</summary>
-                <p>
-                  It depends on what you need. Some clients need marketing, some only need software built, like a website, an app, a system or
-                  an automation, and some need both. If we&apos;re a fit, I tell you what it costs before you agree to
-                  anything.
-                </p>
-              </details>
-              <details>
-                <summary>Do I need to prepare anything?</summary>
-                <p>
-                  Come knowing what you want to achieve or learn, and the problems you&apos;re facing right now. If you have a website or
-                  social accounts, have the links to hand too.
-                </p>
-              </details>
-              <details>
-                <summary>Can I move or cancel the call?</summary>
-                <p>Yes. Your confirmation email from Cal.com has links to reschedule or cancel.</p>
-              </details>
-              <details>
-                <summary>Where are you based?</summary>
-                <p>London. I can plan, build and report for a business anywhere. For filming, tell me where you are on the call.</p>
-              </details>
-              <details>
-                <summary>How do you use AI?</summary>
-                <p>
-                  I build websites, apps, booking systems, business systems and automations with Claude Code. For video I film everything
-                  myself, and use AI tools like Higgsfield and ElevenLabs where they help.
-                </p>
-              </details>
-              <h3>Learning with me</h3>
-              <details>
-                <summary>I want to learn this myself. Where do I start?</summary>
-                <p>
-                  You can learn with me one to one, in my 18K Club community, where I&apos;ll teach in groups, or through my packs.
-                  They&apos;re all paid. One-to-one is built around you. Tell me what you want to learn and how often, on a free call or in a
-                  question below, and I&apos;ll give you a price.{" "}
-                  {guide?.preorder
-                    ? `The first pack drops on ${guide.day} and the Club is on the way, so join the waitlist to hear first.`
-                    : "The Club is on the way, so join the waitlist to hear first."}
-                </p>
-              </details>
-              {guide && (
-                <details>
-                  {guide.preorder ? (
-                    <>
-                      <summary>How does the pre-order work?</summary>
-                      <p>
-                        Press Pre-order and pay {formatMoney(guide.preorderPrice, guide.currency)} by card, securely through Stripe. The shot
-                        list video guide drops on {guide.day} and I&apos;ll email it to you that day. From then on it&apos;s{" "}
-                        {formatMoney(guide.fullPrice, guide.currency)}. Got a question first? Send it to me below, and we can talk it through by
-                        email or on a call.
-                      </p>
-                    </>
-                  ) : (
-                    <>
-                      <summary>How do I get the shot list video guide?</summary>
-                      <p>
-                        {guide.ready
-                          ? `Press Buy and pay ${formatMoney(guide.amount, guide.currency)} by card, securely through Stripe. Your access link comes by email straight away.`
-                          : "It's nearly ready. Join the waitlist and I'll email you the moment it is."}{" "}
-                        Got a question first? Send it to me below, and we can talk it through by email or on a call.
-                      </p>
-                    </>
-                  )}
-                </details>
-              )}
-              {guide && (
-                <details>
-                  <summary>Can I get a refund?</summary>
-                  <p>
-                    {guide.preorder
-                      ? `Yes, in full, any time before it drops on ${guide.day}. Just reply to your confirmation email. Once you have the video it's yours to keep, so there are no refunds after that, unless it doesn't work and I can't fix it.`
-                      : "Once you have the video it's yours to keep, so there are no refunds, unless it doesn't work and I can't fix it."}{" "}
-                    <a href="/refunds">Read the refund policy</a>.
-                  </p>
-                </details>
-              )}
-              {live.length > 0 && (
-                <>
-                  <details>
-                    <summary>Do I need experience?</summary>
-                    <p>No. Each pack and video starts from the basics and builds up to the workflows I use on client work.</p>
-                  </details>
-                  <details>
-                    <summary>How long do I have access?</summary>
-                    <p>For life, including future updates to what you bought.</p>
-                  </details>
-                  <details>
-                    <summary>How do I get my pack after paying?</summary>
-                    <p>Straight after checkout you get an email with your access link. Keep it: it&apos;s yours for life.</p>
-                  </details>
-                </>
-              )}
-              <h3 id="ask-h">Ask me something else</h3>
-              <ContactForm id="ask" />
-            </div>
-            <div className="faq-ask narrow-only">
-              <p>Rather talk it through?</p>
-              <a className="btn au" href={CALL.href} {...ext}>
-                Book a free 30-min call
-              </a>
-            </div>
-          </div>
-        </section>
 
         {/* The second path: people who want to learn it rather than hire it. No gold here. */}
         <section id="learn" className="gut" aria-labelledby="learn-h">
@@ -562,6 +397,139 @@ export default function Home() {
               </a>
             </div>
             <Journey steps={journey} />
+          </div>
+        </section>
+
+        <section id="faq" className="gut band-raise" aria-labelledby="faq-h">
+          <div className="wrap faq-wrap">
+            <div className="sec-head">
+              <h2 id="faq-h">Before you book</h2>
+              <FaqAsk className="faq-ask wide-only" />
+            </div>
+            <div className="faq">
+              <h3>The call and working together</h3>
+              <details>
+                <summary>Is the call really free?</summary>
+                <p>Yes. It&apos;s 30 minutes with me on Google Meet. There&apos;s nothing to pay, and you don&apos;t need a card to book.</p>
+              </details>
+              <details>
+                <summary>What happens on the call?</summary>
+                <p>
+                  If you run a business, tell me about it, who your customers are and what you want more of. I&apos;ll tell you what I&apos;d do
+                  first and why. If you want to learn, tell me which skills and how often, and I&apos;ll tell you the best way to learn them with
+                  me.
+                </p>
+              </details>
+              <details>
+                <summary>Will you try to sell me something?</summary>
+                <p>
+                  If I think I can help, I&apos;ll tell you how working together would look. If I can&apos;t, I&apos;ll say so. You don&apos;t
+                  need to decide anything on the call.
+                </p>
+              </details>
+              <details>
+                <summary>How much does it cost to work with you?</summary>
+                <p>
+                  It depends on what you need. Some clients need marketing, some only need software built, like a website, an app, a system or
+                  an automation, and some need both. If we&apos;re a fit, I tell you what it costs before you agree to
+                  anything.
+                </p>
+              </details>
+              <details>
+                <summary>Do I need to prepare anything?</summary>
+                <p>
+                  Come knowing what you want to achieve or learn, and the problems you&apos;re facing right now. If you have a website or
+                  social accounts, have the links to hand too.
+                </p>
+              </details>
+              <details>
+                <summary>Can I move or cancel the call?</summary>
+                <p>Yes. Your confirmation email from Cal.com has links to reschedule or cancel.</p>
+              </details>
+              <details>
+                <summary>Where are you based?</summary>
+                <p>London. I can plan, build and report for a business anywhere. For filming, tell me where you are on the call.</p>
+              </details>
+              <details>
+                <summary>How do you use AI?</summary>
+                <p>
+                  I build websites, apps, booking systems, business systems and automations with Claude Code. For video I film everything
+                  myself, and use AI tools like Higgsfield and ElevenLabs where they help.
+                </p>
+              </details>
+              <h3>Learning with me</h3>
+              <details>
+                <summary>I want to learn this myself. Where do I start?</summary>
+                <p>
+                  You can learn with me one to one, in my 18K Club community, where I&apos;ll teach in groups, or through my packs.
+                  They&apos;re all paid. One-to-one is built around you. Tell me what you want to learn and how often, on a free call or in a
+                  question below, and I&apos;ll give you a price.{" "}
+                  {guide?.preorder
+                    ? `The first pack drops on ${guide.day} and the Club is on the way, so join the waitlist to hear first.`
+                    : "The Club is on the way, so join the waitlist to hear first."}
+                </p>
+              </details>
+              {guide && (
+                <details>
+                  {guide.preorder ? (
+                    <>
+                      <summary>How does the pre-order work?</summary>
+                      <p>
+                        Press Pre-order and pay {formatMoney(guide.preorderPrice, guide.currency)} by card, securely through Stripe. The shot
+                        list video guide drops on {guide.day} and I&apos;ll email it to you that day. From then on it&apos;s{" "}
+                        {formatMoney(guide.fullPrice, guide.currency)}. Got a question first? Send it to me below, and we can talk it through by
+                        email or on a call.
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <summary>How do I get the shot list video guide?</summary>
+                      <p>
+                        {guide.ready
+                          ? `Press Buy and pay ${formatMoney(guide.amount, guide.currency)} by card, securely through Stripe. Your access link comes by email straight away.`
+                          : "It's nearly ready. Join the waitlist and I'll email you the moment it is."}{" "}
+                        Got a question first? Send it to me below, and we can talk it through by email or on a call.
+                      </p>
+                    </>
+                  )}
+                </details>
+              )}
+              {guide && (
+                <details>
+                  <summary>Can I get a refund?</summary>
+                  <p>
+                    {guide.preorder
+                      ? `Yes, in full, any time before it drops on ${guide.day}. Just reply to your confirmation email. Once you have the video it's yours to keep, so there are no refunds after that, unless it doesn't work and I can't fix it.`
+                      : "Once you have the video it's yours to keep, so there are no refunds, unless it doesn't work and I can't fix it."}{" "}
+                    <a href="/refunds">Read the refund policy</a>.
+                  </p>
+                </details>
+              )}
+              {live.length > 0 && (
+                <>
+                  <details>
+                    <summary>Do I need experience?</summary>
+                    <p>No. Each pack and video starts from the basics and builds up to the workflows I use on client work.</p>
+                  </details>
+                  <details>
+                    <summary>How long do I have access?</summary>
+                    <p>For life, including future updates to what you bought.</p>
+                  </details>
+                  <details>
+                    <summary>How do I get my pack after paying?</summary>
+                    <p>Straight after checkout you get an email with your access link. Keep it: it&apos;s yours for life.</p>
+                  </details>
+                </>
+              )}
+              <h3 id="ask-h">Ask me something else</h3>
+              <ContactForm id="ask" />
+            </div>
+            <div className="faq-ask narrow-only">
+              <p>Rather talk it through?</p>
+              <a className="btn au" href={CALL.href} {...ext}>
+                Book a free 30-min call
+              </a>
+            </div>
           </div>
         </section>
 

@@ -246,21 +246,6 @@ section { padding-block: var(--sec); }
 .reel:focus-visible { outline: none; }
 .reel:focus-visible .reel-frame { outline: 2px solid var(--gold); outline-offset: 3px; }
 @media (max-width: 999px) { .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; } .reel-stats { grid-template-columns: 1fr; } }
-.proof-more { margin-top: 40px; display: grid; gap: 8px; }
-.proof-more p { font-size: var(--step-lead); line-height: 1.45; max-width: 52ch; }
-.proof-more small { color: var(--mute); font-size: var(--step-small); }
-/* The real Insights screenshots, untouched: rounded corners only, no border, no filter. Each opens full size. */
-.receipts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 440px; }
-.receipts a { display: block; aspect-ratio: 9 / 16; overflow: hidden; border-radius: var(--r); background: var(--raise); }
-.receipts img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-@media (min-width: 901px) {
-  .proof-more { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
-  .proof-more > p, .proof-more > small { grid-column: 1 / span 7; }
-  .proof-more > p { grid-row: 1; align-self: end; }
-  .proof-more > small { grid-row: 2; align-self: start; }
-  .receipts { grid-column: 9 / -1; grid-row: 1 / span 2; justify-self: end; width: 100%; }
-}
-@media (max-width: 900px) { .receipts { margin-top: 12px; max-width: 360px; } }
 .build-card { margin-top: clamp(56px, 7vw, 104px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 20px; align-items: end; color: inherit; text-decoration: none; }
 .bc-pic { grid-column: 1 / span 7; display: block; aspect-ratio: 16 / 10; border-radius: var(--r); overflow: hidden; background: var(--raise); }
 .bc-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
