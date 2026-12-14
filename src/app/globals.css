@@ -340,6 +340,10 @@ section { padding-block: var(--sec); }
 /* A drop with a date: its pre-order price in gold, the one lit thing in the list. */
 .ln-list .drop-offer { color: var(--ink); }
 .ln-list .drop-offer b { font: 800 1.15rem/1 var(--display); color: var(--gold); letter-spacing: -.02em; }
+.ln-list > li > .drop-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 8px; }
+@media (min-width: 901px) { .ln-list > li > .drop-buy { grid-column: 7 / -1; } }
+.drop-buy small { color: var(--mute); font-size: var(--step-small); max-width: 32ch; }
+.drop-buy .buy-msg:empty { display: none; }
 @media (max-width: 900px) { .learn-kit, .learn-next { grid-column: 1 / -1; } }
 /* Wide screens: the kit is one full-width band; what's on the way reads as a ledger, names left, descriptions right. */
 @media (min-width: 901px) {
@@ -374,6 +378,19 @@ section { padding-block: var(--sec); }
 .msg.bad { color: #F09A8A; }
 @media (max-width: 480px) { .capture-row { flex-direction: column; } .capture-row .btn { width: 100%; } }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* "Ask me something else": the question form that closes the FAQ. Fields like the email forms', labels above them. */
+.ask-form { display: grid; gap: 14px; max-width: 620px; padding: 4px 20px 0; }
+.ask-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ask-field { display: grid; gap: 6px; }
+.ask-field label { font-size: var(--step-small); color: var(--mute); }
+.ask-field label span { opacity: .8; }
+.ask-field input, .ask-field textarea { width: 100%; min-height: 52px; padding: 14px 16px; background: var(--bg); border: 1px solid var(--edge); border-radius: var(--r); color: var(--ink); font: 400 1rem/1.45 var(--body); }
+.ask-field textarea { resize: vertical; min-height: 120px; }
+.ask-field input:focus, .ask-field textarea:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
+.ask-form .btn { justify-self: start; }
+@media (max-width: 900px) { .ask-form { padding-inline: 0; } }
+@media (max-width: 480px) { .ask-row { grid-template-columns: minmax(0, 1fr); } .ask-form .btn { width: 100%; } }
 
 /* Story intro: the heading on the left, a visible way past the chapters on the right. */
 .story-intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: clamp(32px, 4vw, 56px); }

@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
-import { productBySlug } from "@/content";
+import { dropBySlug, productBySlug } from "@/content";
 import { stripe } from "@/lib/server";
 
 export const metadata: Metadata = { title: "Thank you", robots: { index: false } };
 
-/** Where Stripe Checkout sends a buyer after paying. Delivery itself happens in the webhook. */
+/** Where Stripe Checkout sends a buyer after paying. Delivery, and the pre-order email, happen in the webhook. */
 export default async function Thanks({ searchParams }: { searchParams: Promise<{ session_id?: string }> }) {
   const { session_id } = await searchParams;
   let product = "";
   let email = "";
+  let preorderDay = "";
   if (stripe && session_id?.startsWith("cs_")) {
     try {
       const s = await stripe.checkout.sessions.retrieve(session_id);
       if (s.payment_status === "paid") {
-        product = productBySlug(s.metadata?.slug ?? "")?.name ?? "";
+        const slug = s.metadata?.slug ?? "";
+        const drop = dropBySlug(slug);
+        product = productBySlug(slug)?.name ?? drop?.name ?? "";
+        if (drop && s.metadata?.preorder === "yes") preorderDay = drop.day;
         email = s.customer_details?.email ?? "";
       }
     } catch {
@@ -27,9 +31,15 @@ export default async function Thanks({ searchParams }: { searchParams: Promise<{
         <a className="label g" href="/" style={{ textDecoration: "none" }}>
           ← 18K Intelligence
         </a>
-        <h1>{product ? `You're in. ${product} is yours.` : "Thank you for your order."}</h1>
+        <h1>{preorderDay ? "Your pre-order is in" : product ? `You're in. ${product} is yours.` : "Thank you for your order."}</h1>
         <p className="lede">
-          {email ? (
+          {preorderDay ? (
+            <>
+              Thanks for pre-ordering the {product.toLowerCase()}. It drops on {preorderDay}, and I&apos;ll email it to{" "}
+              {email ? <b style={{ color: "var(--ink)" }}>{email}</b> : "the email you used at checkout"} that day. Your confirmation is on its
+              way now.
+            </>
+          ) : email ? (
             <>
               Your access link is on its way to <b style={{ color: "var(--ink)" }}>{email}</b>. It usually arrives within a minute.
             </>
