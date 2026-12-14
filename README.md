@@ -18,7 +18,7 @@ products sold through Stripe, and the 18K Club waitlist. Next.js 16 (App Router)
 - **Free calls**: the booking card opens the free 30-minute Cal.com event (`site.call.url` in `content.ts`) in a sheet
   on the page, with the chosen answer as notes. Without script it opens Cal.com in a new tab.
 - **Proof sections**: stats, videos and testimonials stay hidden until you add real ones to `content.ts`.
-- **Instagram DM pages** (`/growth`, `/system`, `/edit`, `/prompt`, `/learn`, `/win`, plus `/win/rules`): see below.
+- **Instagram DM pages** (`/growth`, `/system`, `/edit`, `/prompt`, `/learn`, `/win`, `/shotlist`, plus `/win/rules`): see below.
 
 ## Instagram DM pages
 
@@ -28,7 +28,7 @@ competition application with its rules at /win/rules.
 
 - **Content** lives in `src/funnels.ts`. Anything not supplied yet is a dashed "TO ADD" box on the page, and
   `gaps(slug)` lists what a page still needs. Switch a keyword on only when its page has none left.
-- **Who joins what**: learners (system, edit, prompt, learn) join the "18K Intelligence list". Business owners
+- **Who joins what**: learners (system, edit, prompt, learn, shotlist) join the "18K Intelligence list". Business owners
   (growth) don't; you get an email with their details instead. /win applicants are only saved in Resend if they tick
   the box for emails; every application is emailed to you. `source` is the page they first came from.
 - **`OWNER_EMAIL`** must be set: growth leads, applications and "send this by hand" notes go there. If it's missing
