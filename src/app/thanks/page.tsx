@@ -48,6 +48,12 @@ export default async function Thanks({ searchParams }: { searchParams: Promise<{
           )}
         </p>
         <p>Can&apos;t see it? Check your spam folder, or reply to your Stripe receipt and I&apos;ll sort it out.</p>
+        {preorderDay && (
+          <p>
+            Changed your mind? Reply to your confirmation email any time before {preorderDay} for a full refund.{" "}
+            <a href="/refunds">Refund policy</a>
+          </p>
+        )}
         <p>
           <a className="btn au" href="/">
             Back to 18K Intelligence

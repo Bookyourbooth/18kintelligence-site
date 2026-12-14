@@ -357,6 +357,17 @@ export default function Home() {
                   )}
                 </details>
               )}
+              {guide && (
+                <details>
+                  <summary>Can I get a refund?</summary>
+                  <p>
+                    {guide.preorder
+                      ? `Yes, in full, any time before it drops on ${guide.day}. Just reply to your confirmation email. Once you have the video it's yours to keep, so there are no refunds after that, unless it doesn't work and I can't fix it.`
+                      : "Once you have the video it's yours to keep, so there are no refunds, unless it doesn't work and I can't fix it."}{" "}
+                    <a href="/refunds">Read the refund policy</a>.
+                  </p>
+                </details>
+              )}
               {live.length > 0 && (
                 <>
                   <details>
@@ -493,7 +504,10 @@ export default function Home() {
                             currency={d.currency}
                             label={`${d.preorder ? "Pre-order" : "Buy"} for ${formatMoney(d.amount, d.currency)}`}
                           />
-                          <small>{d.preorder ? `Pay by card through Stripe. I'll email it to you on ${d.day}.` : "Pay by card through Stripe."}</small>
+                          <small>
+                            {d.preorder ? `Pay by card through Stripe. I'll email it to you on ${d.day}, and you can get a full refund until then.` : "Pay by card through Stripe."}{" "}
+                            <a href="/refunds">Refunds</a>
+                          </small>
                         </div>
                       )}
                     </li>
@@ -595,7 +609,8 @@ export default function Home() {
               {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
             </div>
             <span>
-              © {new Date().getFullYear()} 18K Intelligence · Run by Kwame Afrifah-Owusu · <a href="/privacy">Privacy</a>
+              © {new Date().getFullYear()} 18K Intelligence · Run by Kwame Afrifah-Owusu · <a href="/privacy">Privacy</a> ·{" "}
+              <a href="/refunds">Refunds</a>
               <CookieSettingsButton before=" · ">Cookie settings</CookieSettingsButton>
             </span>
           </div>
