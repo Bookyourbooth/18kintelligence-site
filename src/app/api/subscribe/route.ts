@@ -25,9 +25,12 @@ ${kitUrl ? button(kitUrl, "Get the kit") : "<p>I'll send your download link in a
       `<p>Hey,</p><p>You're in. Once a week I'll send you what I'm building, filming and learning, with the tools and workflows behind it.</p><p>Reply any time and tell me what you're working on.</p><p>Kwame<br>18K Intelligence</p>`,
   },
   waitlist: {
-    subject: "You're on the 18K Club waitlist",
-    body: () =>
-      `<p>Hey,</p><p>You're on the waitlist for the 18K Club. You'll hear first when doors open, and founding members keep their price for life.</p><p>Kwame<br>18K Intelligence</p>`,
+    subject: "You're on the 18K waitlist",
+    body: (kitUrl: string) =>
+      `<p>Hey,</p><p>You're on the waitlist. You'll hear first when each pack and video drops. The first one is my shot list video guide, on 10 January.</p>
+<p>Here's your free Starter Kit: ${listOf(kitItems().map((k) => k.phrase))}.</p>
+${kitUrl ? button(kitUrl, "Get the kit") : "<p>I'll send your download link in a separate email shortly.</p>"}
+<p>Every week I'll also send you my free newsletter on building, filming and marketing. Reply any time and tell me what you want to learn first.</p><p>Kwame<br>18K Intelligence</p>`,
   },
   early: {
     subject: "You're on the list for 18K courses and the Club",
@@ -37,8 +40,8 @@ ${kitUrl ? button(kitUrl, "Get the kit") : "<p>I'll send your download link in a
 } as const;
 
 /**
- * Email-list signups from the hero (free kit), "On the way" (early: courses and the Club) and footer (newsletter) forms.
- * "courses" and "waitlist" are the older split forms, kept so a cached page still works.
+ * Email-list signups. The hero and "On the way" forms are the waitlist (alerts when a pack or video drops, the newsletter and
+ * the Starter Kit); the footer form is the kit. "courses", "newsletter" and "early" are older forms, kept so a cached page still works.
  */
 export async function POST(request: Request) {
   const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
@@ -69,10 +72,13 @@ export async function POST(request: Request) {
 
   await saveContact(email, source);
   // With no KIT_URL the kit can't go out automatically, so tell the owner rather than leave the promise hanging.
-  if (source === "kit" && !process.env.KIT_URL && m.ownerTo) {
+  if ((source === "kit" || source === "waitlist") && !process.env.KIT_URL && m.ownerTo) {
     await m.resend.emails.send({ from: m.from, to: m.ownerTo, subject: "Send the Starter Kit by hand", html: layout(`<p>${esc(email)} asked for the kit. KIT_URL isn't set, so they haven't got a download link yet.</p>`) });
   }
-  if ((source === "waitlist" || source === "early") && m.ownerTo) {
+  if (source === "waitlist" && m.ownerTo) {
+    await m.resend.emails.send({ from: m.from, to: m.ownerTo, subject: "New 18K waitlist signup", html: layout(`<p>${esc(email)} joined the waitlist for the packs and videos.</p>`) });
+  }
+  if (source === "early" && m.ownerTo) {
     await m.resend.emails.send({ from: m.from, to: m.ownerTo, subject: "New 18K early-access signup", html: layout(`<p>${esc(email)} joined the list for courses and the Club.</p>`) });
   }
   return Response.json({ ok: true });

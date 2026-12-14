@@ -14,15 +14,14 @@ import { CURRENCY, formatPrice, journey, kitItems, site } from "@/content";
 const listOf = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
 
 export default function Home() {
-  const calUrl = process.env.CAL_CONSULT_URL ?? "";
   const live = site.products.filter((p) => p.live);
   const coming = site.products.filter((p) => !p.live);
   const kitList = listOf(kitItems().map((k) => k.phrase));
   const sections = [
     ...(site.videos.length > 0 ? [{ label: "Work", href: "#work" }] : []),
     { label: "My story", href: "#about" },
-    { label: "1:1 calls", href: "#consult" },
-    { label: "Courses", href: live.length > 0 ? "#products" : "#next" },
+    { label: "Free call", href: "#consult" },
+    { label: "Packs", href: live.length > 0 ? "#products" : "#next" },
   ];
 
   return (
@@ -38,7 +37,7 @@ export default function Home() {
                 {l.label}
               </a>
             ))}
-            <KitLink className="btn">Get the free kit</KitLink>
+            <KitLink className="btn">Join the waitlist</KitLink>
             <MobileMenu links={sections} />
           </nav>
         </div>
@@ -48,29 +47,29 @@ export default function Home() {
         <div className="gut">
           <div className="wrap hero">
             <div className="hero-copy">
-              <h1>Build it with AI and take it to market</h1>
+              <h1>Learn the skills to grow a business</h1>
               <p className="lede">
-                I&apos;m Kwame, founder of 4angles. My first app took nearly three years and more than £70,000. I rebuilt it with AI in a
-                few months, and each week I show you how.
+                I&apos;m Kwame, a growth operator. I build the systems with AI, make the content and run the marketing that grows a
+                business. Now I&apos;m teaching you all of it, one pack and video at a time.
               </p>
               <CaptureForm
                 formId="join"
                 id="hero-email"
-                source="kit"
-                label={`Get the free Starter Kit: ${kitList}.`}
-                button="Send me the kit"
+                source="waitlist"
+                label="Join the waitlist. You'll hear first when each pack drops, and get my free Starter Kit today."
+                button="Join the waitlist"
                 note={
                   <>
-                    Plus one email a week on building, filming and marketing. Unsubscribe anytime. <a href="/privacy">Privacy</a>
+                    Plus my free newsletter, one email a week. Unsubscribe anytime. <a href="/privacy">Privacy</a>
                   </>
                 }
               />
               <p className="hero-more">
                 <a className="text-link" href="#about">
-                  Read how it happened
+                  How I got here
                 </a>
                 <a className="text-link" href="#consult">
-                  Book a 1:1 call{site.consult.priceLabel && `, ${site.consult.priceLabel}`}
+                  Book a free 30-min call
                 </a>
               </p>
             </div>
@@ -85,7 +84,7 @@ export default function Home() {
               <div className="sec-head">
                 <h2 id="work-h">Filmed, edited and posted by me</h2>
                 <p className="lede">
-                  These are real posts from @18kintelligence. The same workflow is what I teach on the calls and in the kit.
+                  These are real posts from @18kintelligence. The same workflow is what I teach in the kit and the packs.
                 </p>
               </div>
               <Reels videos={site.videos} />
@@ -120,9 +119,10 @@ export default function Home() {
         <section id="about" className="gut" aria-labelledby="ab-h">
           <div className="wrap">
             <div className="sec-head">
-              <h2 id="ab-h">I learned it the expensive way</h2>
+              <h2 id="ab-h">How I became a growth operator</h2>
               <p className="lede">
-                Five years, two versions of the same app and more than £70,000. Here&apos;s how it happened, and what each part became.
+                Five years, two versions of the same app and more than £70,000. Here&apos;s how it happened, and the skill each part taught
+                me.
               </p>
             </div>
             <Journey steps={journey} />
@@ -134,8 +134,8 @@ export default function Home() {
             <div className="consult-copy">
               <h2 id="con-h">Get my eyes on your business</h2>
               <p className="lede">
-                One focused hour on the thing you&apos;re stuck on. Afterwards I send you a summary pack of everything we covered, with an
-                action plan for what to do next.
+                A free 30-minute call. You tell me about your business and what you want more of, and I tell you what I&apos;d do
+                first.
               </p>
               <ol className="consult-steps">
                 {site.consult.steps.map((st) => (
@@ -147,11 +147,11 @@ export default function Home() {
               </ol>
             </div>
             <div className="consult-card">
-              <h3>1:1 strategy call</h3>
+              <h3>Free 30-minute call</h3>
               <ul className="ticks">
-                <li>{site.consult.length} on {site.consult.format}, recorded</li>
-                <li>A summary pack of everything we covered</li>
-                <li>An action plan with your next steps, in order</li>
+                <li>{site.consult.length} on {site.consult.format}, one to one with me</li>
+                <li>What I&apos;d do first for your business, and why</li>
+                <li>Free, no card needed</li>
               </ul>
               <dl className="consult-meta">
                 {site.consult.priceLabel && (
@@ -169,7 +169,7 @@ export default function Home() {
                   <dd>{site.consult.format}</dd>
                 </div>
               </dl>
-              <BookCall calUrl={calUrl} focuses={site.consult.focuses} price={site.consult.priceLabel} policy={site.consult.policy} />
+              <BookCall calUrl={site.consult.url} focuses={site.consult.focuses} button="Book your free call" policy={site.consult.policy} />
             </div>
           </div>
         </section>
@@ -245,14 +245,40 @@ export default function Home() {
         <section id="next" className="gut" aria-labelledby="next-h" style={{ paddingTop: 0 }}>
           <div className="wrap upcoming">
             <div className="upcoming-head">
-              <h2 id="next-h">On the way</h2>
+              <h2 id="next-h">Packs and videos on the way</h2>
               <p className="lede">
-                {coming.length > 0 ? "Self-paced courses and a members' club. " : "A members' club. "}Join the list to hear first, and
-                founding members keep their price for life.
+                I&apos;m teaching every skill I use: building websites, apps and automations with AI, filmmaking, content creation and
+                editing, marketing, sales, funnels and digital ads.
               </p>
-              <CaptureForm id="early-email" source="early" label="Get first access" button="Join the list" />
+              <CaptureForm
+                id="early-email"
+                source="waitlist"
+                label="Join the waitlist to hear first when each one drops."
+                button="Join the waitlist"
+                note="Plus my free newsletter, one email a week. Unsubscribe anytime."
+              />
             </div>
             <ul className="upcoming-list">
+              {site.drops.map((d) => (
+                <li id={d.slug} key={d.slug} className="drop">
+                  <div>
+                    <b>
+                      {d.name}
+                      <span className="flag">{d.when}</span>
+                    </b>
+                    <span className="kind">{d.kind}</span>
+                  </div>
+                  <p>{d.summary}</p>
+                  <p className="drop-offer">
+                    <b>{d.price}</b> {d.offer}
+                  </p>
+                  <p>
+                    <a className="text-link" href={d.cta.href} target="_blank" rel="noopener noreferrer">
+                      {d.cta.label}
+                    </a>
+                  </p>
+                </li>
+              ))}
               {coming.map((p) => (
                 <li id={p.slug} key={p.slug}>
                   <div>
@@ -277,7 +303,7 @@ export default function Home() {
                   <b>The 18K Club</b>
                   <span className="kind">Community</span>
                 </div>
-                <p>Monthly live build sessions, feedback on your content, sites and apps, and early access to every course.</p>
+                <p>Monthly live build sessions, feedback on your content, sites and apps, and early access to every pack.</p>
               </li>
             </ul>
           </div>
@@ -288,7 +314,7 @@ export default function Home() {
             <div className="faq-wrap">
             <div className="sec-head">
               <h2 id="faq-h">Good to know</h2>
-              <p className="lede">Calls, courses and access, answered.</p>
+              <p className="lede">Calls, packs and access, answered.</p>
             </div>
             <div className="faq">
               <details>
@@ -297,36 +323,37 @@ export default function Home() {
               </details>
               <details>
                 <summary>How often will you email me?</summary>
-                <p>Once a week, on building, filming and marketing. You can unsubscribe anytime.</p>
+                <p>Once a week, on building, filming and marketing, plus an email when a pack or video drops. You can unsubscribe anytime.</p>
               </details>
               <details>
-                <summary>What if I need to move or cancel my call?</summary>
-                <p>{site.consult.policy} After that there&apos;s no refund, but contact me and I&apos;ll try to help if something urgent came up.</p>
-              </details>
-              <details>
-                <summary>What happens after I book a call?</summary>
+                <summary>How does the pre-order work?</summary>
                 <p>
-                  You get a confirmation email, a short questionnaire and the Google Meet link. After the call I send you the recording and
-                  your summary pack.
+                  Message me PREORDER on Instagram and I&apos;ll send you the details to pay £30. The shot list video guide drops on 10
+                  January, and from that day it&apos;s £50.
                 </p>
               </details>
               <details>
-                <summary>What&apos;s in the summary pack?</summary>
-                <p>
-                  Everything we covered on the call, written up in one place: what we looked at, what I&apos;d change and why, and an
-                  action plan with your next steps in order. It&apos;s yours to keep and work through.
-                </p>
+                <summary>Is the call really free?</summary>
+                <p>Yes. It&apos;s 30 minutes with me on Google Meet. There&apos;s nothing to pay, and you don&apos;t need a card to book.</p>
               </details>
               <details>
-                <summary>Do I need experience to take the courses?</summary>
-                <p>No. Each course starts from the basics and builds up to the workflows I use on client work.</p>
+                <summary>What happens on the call?</summary>
+                <p>You tell me about your business, your customers and what you want more of. I tell you what I&apos;d do first and why.</p>
+              </details>
+              <details>
+                <summary>Can I move or cancel the call?</summary>
+                <p>Yes. Your confirmation email from Cal.com has links to reschedule or cancel.</p>
+              </details>
+              <details>
+                <summary>Do I need experience?</summary>
+                <p>No. Each pack and video starts from the basics and builds up to the workflows I use on client work.</p>
               </details>
               <details>
                 <summary>How long do I have access?</summary>
-                <p>For life, including future updates to the course you bought.</p>
+                <p>For life, including future updates to what you bought.</p>
               </details>
               <details>
-                <summary>How do I get my course after paying?</summary>
+                <summary>How do I get my pack after paying?</summary>
                 <p>Straight after checkout you get an email with your access link. Keep it: it&apos;s yours for life.</p>
               </details>
             </div>
