@@ -228,7 +228,14 @@ section { padding-block: var(--sec); }
 @media (max-width: 900px) { .proof-top .sec-head, .figure { grid-column: 1 / -1; } }
 .reels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
 .reel-item, .reel { display: grid; gap: 6px; align-content: start; color: inherit; text-decoration: none; }
-.reel-item { gap: 18px; }
+.reel-item { gap: 10px; }
+.reel-more { display: grid; gap: 14px; }
+.reel-more summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; justify-self: start; font-size: var(--step-small); color: var(--mute); list-style: none; cursor: pointer; transition: color var(--t-fast) var(--ease); }
+.reel-more summary::-webkit-details-marker { display: none; }
+.reel-more summary::after { content: ""; flex: none; width: 7px; height: 7px; margin-top: -4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform var(--t) var(--ease); }
+.reel-more summary:hover, .reel-more[open] summary { color: var(--ink); }
+.reel-more[open] summary::after { transform: translateY(4px) rotate(-135deg); }
+.reel-more summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
 .reel-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; font-size: var(--step-small); line-height: 1.35; color: var(--mute); font-variant-numeric: lining-nums tabular-nums; }
 .reel-stats b { font-weight: 500; color: var(--ink); }
 .reel-receipts { display: grid; gap: 8px; }
@@ -693,7 +700,7 @@ html:has(.book-sheet[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, .btn.au svg, .chip span, .chip span::before, .reel h3, .sc-became, .sl-dot, .faq details, .faq summary::after, .mbar, .mbar.away, .bs-frame iframe, .bs-close { transition: none; }
+  .btn, .btn.au svg, .chip span, .chip span::before, .reel h3, .sc-became, .sl-dot, .faq details, .faq summary::after, .reel-more summary, .reel-more summary::after, .mbar, .mbar.away, .bs-frame iframe, .bs-close { transition: none; }
   .book-sheet[open] { animation: none; }
   .btn.au:hover svg { transform: none; }
 }
