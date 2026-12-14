@@ -38,6 +38,11 @@ export default function Privacy() {
             </>
           )}
         </p>
+        <p>
+          The booking calendar on the home page comes from Cal.com. It only loads when you ask to see available times, and the
+          answer you picked, if any, goes with it as the booking&apos;s note. From then on Cal.com handles your booking under{" "}
+          <a href="https://cal.com/privacy">its own privacy policy</a>.
+        </p>
         {PIXEL_ID && (
           <>
             <h2 id="cookies">Cookies</h2>

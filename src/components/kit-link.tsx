@@ -3,12 +3,12 @@
 import type { MouseEvent, ReactNode } from "react";
 
 /**
- * A link to the kit signup at the top of the page that also puts the cursor in its email field.
+ * A link to the kit signup in the Learn section that also puts the cursor in its email field.
  * Without script, or once the form has been sent, it's a plain #join link.
  */
 export function KitLink({ className, children }: { className?: string; children: ReactNode }) {
   const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
-    const field = document.getElementById("hero-email");
+    const field = document.getElementById("learn-email");
     if (!field) return;
     e.preventDefault();
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

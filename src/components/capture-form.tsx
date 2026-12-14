@@ -20,14 +20,18 @@ type Props = {
   formId?: string;
 };
 
-/** One-field email signup. Posts to /api/subscribe and swaps to a confirmation once sent. */
+/**
+ * One-field email signup. Posts to /api/subscribe and swaps to a confirmation once sent.
+ * Its button is quiet on purpose: gold on this site means "book the call".
+ */
 export function CaptureForm({ id, source, label, button, note, formId }: Props) {
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [msg, setMsg] = useState("");
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const d = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const d = new FormData(form);
     const email = String(d.get("email") ?? "").trim();
     if (!/^\S+@\S+\.\S+$/.test(email)) {
       setMsg("Enter a valid email address, like you@example.com.");
@@ -50,6 +54,8 @@ export function CaptureForm({ id, source, label, button, note, formId }: Props) 
       }
       // The server quietly turns away anything that filled in the hidden field, so that isn't a lead.
       if (!d.get("website")) trackSignUp(source, { email });
+      // The field is about to go: blur it first, since Safari sends no focusout for a removed field.
+      (form.elements.namedItem("email") as HTMLInputElement | null)?.blur();
       setState("done");
       setMsg(DONE[source]);
     } catch {
@@ -66,7 +72,7 @@ export function CaptureForm({ id, source, label, button, note, formId }: Props) 
       {state !== "done" && (
         <div className="capture-row">
           <input id={id} name="email" type="email" autoComplete="email" placeholder="Your email address" required />
-          <button className="btn au" type="submit" disabled={state === "sending"}>
+          <button className="btn quiet" type="submit" disabled={state === "sending"}>
             {state === "sending" ? "Sending…" : button}
           </button>
         </div>

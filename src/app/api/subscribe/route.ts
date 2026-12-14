@@ -1,4 +1,4 @@
-import { kitItems } from "@/content";
+import { dropBySlug, dropPrice, kitItems } from "@/content";
 import { button, esc, layout, mailer, saveContact } from "@/lib/server";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -6,13 +6,20 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /** "a, b and c" */
 const listOf = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
 
+/** ", on 10 January" before the shot list guide's release day, ", and it's out now" from then on. */
+function guideWhen(): string {
+  const d = dropBySlug("shot-list-video-guide");
+  if (!d) return "";
+  return dropPrice(d).preorder ? `, on ${d.day}` : ", and it's out now";
+}
+
 const SOURCES = {
   kit: {
     subject: "Your Creator-Builder Starter Kit",
     body: (kitUrl: string) =>
       `<p>Hey,</p><p>Thanks for joining. Here's your Creator-Builder Starter Kit: ${listOf(kitItems().map((k) => k.phrase))}.</p>
 ${kitUrl ? button(kitUrl, "Get the kit") : "<p>I'll send your download link in a separate email shortly.</p>"}
-<p>Every week I'll send you one email on building, filming and marketing. Reply any time and tell me what you're working on.</p><p>Kwame<br>18K Intelligence</p>`,
+<p>Every week I'll send you one email on building, filming, editing and marketing. Reply any time and tell me what you're working on.</p><p>Kwame<br>18K Intelligence</p>`,
   },
   courses: {
     subject: "You're on the list for the 18K courses",
@@ -27,10 +34,10 @@ ${kitUrl ? button(kitUrl, "Get the kit") : "<p>I'll send your download link in a
   waitlist: {
     subject: "You're on the 18K waitlist",
     body: (kitUrl: string) =>
-      `<p>Hey,</p><p>You're on the waitlist. You'll hear first when each pack and video drops. The first one is my shot list video guide, on 10 January.</p>
+      `<p>Hey,</p><p>You're on the waitlist. You'll hear first when each pack and video drops. The first one is my shot list video guide${guideWhen()}.</p>
 <p>Here's your free Starter Kit: ${listOf(kitItems().map((k) => k.phrase))}.</p>
 ${kitUrl ? button(kitUrl, "Get the kit") : "<p>I'll send your download link in a separate email shortly.</p>"}
-<p>Every week I'll also send you my free newsletter on building, filming and marketing. Reply any time and tell me what you want to learn first.</p><p>Kwame<br>18K Intelligence</p>`,
+<p>Every week I'll also send you my free newsletter on building, filming, editing and marketing. Reply any time and tell me what you want to learn first.</p><p>Kwame<br>18K Intelligence</p>`,
   },
   early: {
     subject: "You're on the list for 18K courses and the Club",

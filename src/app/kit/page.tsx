@@ -97,11 +97,11 @@ export default function Kit() {
         )}
 
         <section aria-labelledby="next-h" className="kit-next">
-          <h2 id="next-h">Want help with your own project?</h2>
-          <p>Book a free 30-minute call. You tell me about your business, and I tell you what I&apos;d do first.</p>
+          <h2 id="next-h">Want help growing your business?</h2>
+          <p>Book a free 30-minute call. Tell me what you want more of, and I&apos;ll tell you what I&apos;d do first.</p>
           <p>
-            <a className="btn au" href="/#consult">
-              Book a free call
+            <a className="btn au" href="/#book">
+              Book a free 30-min call
             </a>
           </p>
         </section>

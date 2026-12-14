@@ -29,6 +29,23 @@ export type Product = {
 
 export const CURRENCY = "usd";
 
+/** A pack or video with a release date, sold as a pre-order until then. Prices are in pence. */
+export type Drop = {
+  slug: string;
+  name: string;
+  kind: string;
+  /** Shown beside the name, e.g. "Drops 10 January". */
+  when: string;
+  /** The day alone, for sentences: "10 January". */
+  day: string;
+  summary: string;
+  preorderPrice: number;
+  fullPrice: number;
+  currency: string;
+  /** ISO time it comes out. Pre-orders close then. */
+  dropsAt: string;
+};
+
 export const site = {
   name: "18K Intelligence",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
@@ -115,7 +132,7 @@ export const site = {
   ] as { value: string; label: string; period: string; proof: string }[],
   /** Looping clips of real posts. Each tile opens the post on Instagram. */
   videos: [
-    { title: "A 7‑second reel that reached the most people", tag: "Reach", src: "/work/reels/reach.mp4", poster: "/work/reach.jpg", href: "https://www.instagram.com/reel/DZ5alo8M8sv/" },
+    { title: "A 7‑second reel that reached the most people", tag: "280,776 views", src: "/work/reels/reach.mp4", poster: "/work/reach.jpg", href: "https://www.instagram.com/reel/DZ5alo8M8sv/" },
     { title: "Losing £70k and starting again", tag: "Story", src: "/work/reels/story.mp4", poster: "/work/story.jpg", href: "https://www.instagram.com/reel/DVLc9KQDDKr/" },
     { title: "Five mistakes I made building bybhub", tag: "Lessons", src: "/work/reels/mistakes.mp4", poster: "/work/mistakes.jpg", href: "https://www.instagram.com/reel/DXMA3zWjNEL/" },
     { title: "My process in five steps, on a real client job", tag: "Tutorial", src: "/work/reels/process.mp4", poster: "/work/process.jpg", href: "https://www.instagram.com/reel/DavWhHGMfwq/" },
@@ -123,31 +140,24 @@ export const site = {
   testimonials: [] as { quote: string; name: string; role: string }[],
 
   /**
-   * The free 30-minute call: Kwame's Cal.com "Discovery call" (checked 14 Dec 2026: 30 min, Google Meet, no price).
-   * It's a public link, also used by 4anglesagency.com. Never put a price on the Cal.com event while the site calls it free.
+   * The free 30-minute call, the main action on the home page. Every booking control opens this
+   * Cal.com event inside the page (components/book-sheet), or in a new tab without script.
+   * It's a public link, also used by 4anglesagency.com: change the event's description in Cal.com
+   * together with the copy here, and never put a price on it while the site calls it free.
    */
-  consult: {
+  call: {
     url: "https://cal.com/kwame-afrifah-owusu-n6tvpg/strategy-call",
     length: "30 min",
     format: "Google Meet",
-    priceLabel: "Free",
-    policy: "Your confirmation email from Cal.com has links to reschedule or cancel.",
-    /** Before, during and after the call, in order. */
-    steps: [
-      { name: "Book", detail: "Pick a time that suits you. It's free, and you don't need a card." },
-      { name: "The call", detail: "30 minutes on Google Meet. You tell me about your business and what you want more of. I tell you what I'd do first." },
-      { name: "After", detail: "If we're a fit, I explain how working together would run and what it costs. You decide in your own time." },
-    ],
-    focuses: [
-      { name: "Brand & content strategy", detail: "What to post, where, and how to turn views into customers." },
-      { name: "Website or app review", detail: "A live teardown of your site or product idea, with fixes ranked by impact." },
-      { name: "Film & production", detail: "Gear, workflow and storytelling for your next shoot or campaign." },
-    ],
+    /** Optional answers on the booking card. The one picked goes to Cal.com as the booking's notes. */
+    focuses: ["More bookings or enquiries", "More online sales", "Launch something new", "Save time with AI", "Learn the skills myself"],
   },
 
   /**
-   * Packs and videos that have a date. Shown first under "On the way". Pre-orders are taken by Instagram DM
-   * (keyword PREORDER) until there's a checkout for them. Matches the closing card of the free shot list pack.
+   * Packs and videos that have a date. Shown first under "On the way", each with a Stripe pre-order button
+   * (api/checkout). Before `dropsAt` a checkout is a pre-order at `preorderPrice` and the buyer gets a
+   * "your pre-order is in" email; from `dropsAt` it costs `fullPrice` and only sells once
+   * ACCESS_URL_<SLUG> is set, like a pack. Matches the closing card of the free shot list pack.
    */
   drops: [
     {
@@ -155,12 +165,16 @@ export const site = {
       name: "Shot list video guide",
       kind: "Video guide",
       when: "Drops 10 January",
+      /** For emails: "It drops on 10 January". */
+      day: "10 January",
       summary: "I explain and show you the shots and how they come out in a video.",
-      price: "£30",
-      offer: "to pre-order. That's a special discounted price. It goes up to £50 on the day it drops.",
-      cta: { label: "Pre-order: message me PREORDER on Instagram", href: "https://ig.me/m/18kintelligence" },
+      preorderPrice: 3000,
+      fullPrice: 5000,
+      currency: "gbp",
+      /** Midnight UK time on 10 January 2027 (GMT, so the same as UTC). */
+      dropsAt: "2027-01-10T00:00:00Z",
     },
-  ] as { slug: string; name: string; kind: string; when: string; summary: string; price: string; offer: string; cta: { label: string; href: string } }[],
+  ] as Drop[],
 
   /** In the order Kwame listed the skills he teaches (14 Dec 2026). */
   products: [
@@ -196,6 +210,18 @@ export const site = {
       ],
       meta: [],
       price: 9700,
+      live: false,
+    },
+    {
+      slug: "edit-it-yourself",
+      name: "Edit It Yourself",
+      kind: "Packs and videos",
+      cover: ["Edit It", "Yourself"],
+      summary: "Edit your own videos the way I edit mine, from the first cut to captions, sound and colour.",
+      points: [],
+      meta: [],
+      /** No price yet: set one before `live` goes on. */
+      price: 0,
       live: false,
     },
     {
@@ -247,6 +273,25 @@ export function formatPrice(minor: number): string {
 
 export function productBySlug(slug: string): Product | undefined {
   return site.products.find((p) => p.slug === slug);
+}
+
+export function dropBySlug(slug: string): Drop | undefined {
+  return site.drops.find((d) => d.slug === slug);
+}
+
+/** What a drop costs right now, and whether buying it now is a pre-order. */
+export function dropPrice(d: Drop, now = Date.now()): { amount: number; preorder: boolean } {
+  const preorder = now < Date.parse(d.dropsAt);
+  return { amount: preorder ? d.preorderPrice : d.fullPrice, preorder };
+}
+
+/** "£30", "£49.50", "$97": pounds in UK style, anything else as formatPrice does. */
+export function formatMoney(minor: number, currency: string): string {
+  return new Intl.NumberFormat(currency.toLowerCase() === "gbp" ? "en-GB" : "en-US", {
+    style: "currency",
+    currency: currency.toUpperCase(),
+    minimumFractionDigits: minor % 100 === 0 ? 0 : 2,
+  }).format(minor / 100);
 }
 
 export type JourneyStep = {
@@ -311,28 +356,29 @@ export const journey: JourneyStep[] = [
     media: { kind: "video", src: "/journey/ch01.mp4", poster: "/journey/ch01.jpg", alt: "", caption: "Showing the app outside VixMix Studios in March 2024, and our first logos and app designs", shots: [{ t: 0.0, caption: "Showing the app outside VixMix Studios, March 2024" }, { t: 5.83, caption: "The app on my phone at our stand, August 2023" }, { t: 8.3, caption: "Browsing studios on the app, March 2024" }, { t: 12.35, caption: "Where it started: our first logos and app designs" }] },
   },
   {
-    when: "March 2022",
+    when: "From March 2022",
     mark: "Mar 22",
     rise: 0.17,
     year: "2022",
-    title: "Paying a developer",
+    title: "Becoming a software project manager",
     body: [
-      "In March 2022 I found a developer in India on LinkedIn and messaged him. That month I made the first payment, and development started.",
-      "It was a struggle from the start, with delay after delay. I paid him every month until the end of 2024.",
+      "In March 2022 I found a developer in India on LinkedIn, and development started. I ran the project every day: prioritising tasks, shipping features, testing, fixing bugs, talking to users and mining the data. We launched in June 2023, 15 months in, with bugs everywhere.",
+      "This was before tools like Claude Code. I paid the developer monthly until the end of 2024, and every fix cost money we didn't have. So we downsized and fixed what mattered most first. Over time I learned more from how people used the app than from what they told me.",
     ],
     media: { kind: "video", src: "/journey/byb-build-2022.mp4", poster: "/journey/byb-build-2022.jpg", ratio: "9:16", alt: "", caption: "An early build of the app on my phone, July 2022" },
   },
   {
-    when: "June 2023",
-    mark: "Jun 23",
+    when: "2022 to 2023",
+    mark: "2023",
     rise: 0.27,
     year: "2023",
-    title: "Launch day, and everything that broke",
+    title: "Selling the app, one studio at a time",
     body: [
-      "We planned to launch the MVP in June 2022. While we waited, I started filming on my iPhone in November 2022 to build our Instagram and a waiting list.",
-      "We didn't launch until June 2023, 15 months after development started. There were bugs and problems everywhere, and every fix cost money we didn't have. So we downsized, fixed what mattered most first, and learned to move slowly and patiently.",
+      "The app needed studios. I emailed over 300 of them and got one reply. So I went to the studios in person, pitched the app and got them to agree to our subscription package. That's how I learned to sell.",
+      "I built the inbound side too. From November 2022 I'd been filming studios on my iPhone to build our Instagram and a waiting list. That content started doing more of the selling for me. It brought in warm leads while I chased the cold ones.",
     ],
     media: { kind: "video", src: "/journey/ch03.mp4", poster: "/journey/ch03.jpg", alt: "", caption: "Filming studio visits for our Instagram from March 2023, and me at a Book Your Booth stand in August 2023", shots: [{ t: 0.0, caption: "Walking into a studio, March 2023" }, { t: 2.47, caption: "Another studio visit, May 2023" }, { t: 5.92, caption: "A studio's page on the app, inside that studio, July 2023" }, { t: 9.63, caption: "SM Studios, July 2023" }, { t: 11.08, caption: "VixMix Studios on the app, inside VixMix, August 2023" }, { t: 12.93, caption: "Heading into a session, September 2023" }, { t: 16.38, caption: "The Book Your Booth hoodie, October 2023" }, { t: 17.53, caption: "Me at a Book Your Booth stand, August 2023" }] },
+    became: { label: "Marketing and Sales", href: "#marketing-and-sales" },
   },
   {
     when: "2023 to January 2024",
@@ -358,7 +404,7 @@ export const journey: JourneyStep[] = [
       "It sharpened my skills and brought in extra cash. That kept me afloat, and every bit of it went back into Book Your Booth.",
     ],
     media: { kind: "video", src: "/journey/ch05.mp4", poster: "/journey/ch05.jpg", ratio: "9:16", alt: "", caption: "On set for a night shoot in July 2024, then shoots from December 2025 and January 2026", shots: [{ t: 0.0, caption: "On set for a night shoot, July 2024" }, { t: 2.47, caption: "A car shoot, December 2025" }, { t: 4.03, caption: "Same night, setting up inside the car" }, { t: 5.18, caption: "A shoot at a boxing gym, January 2026" }, { t: 7.12, caption: "Same day, filming the ring" }] },
-    became: { label: "1:1 calls", href: "#consult" },
+    became: { label: "my client work", href: "#how" },
   },
   {
     when: "February 2025",
@@ -379,8 +425,8 @@ export const journey: JourneyStep[] = [
     year: "2025",
     title: "Putting it on hold",
     body: [
-      "Momentum was picking up, but by then it was too late. The technical problems never stopped, and I couldn't find product-market fit while fighting the app.",
-      "I was burned out and carrying all of it, and the money was running out. In April 2025 I put Book Your Booth on hold. Building the app had cost more than £70,000.",
+      "Momentum was picking up, but the technical problems never stopped. Just as I was finding product-market fit, I burned out and ran out of runway.",
+      "In April 2025 I put Book Your Booth on hold. Building the app had cost more than £70,000.",
     ],
     media: { kind: "video", src: "/journey/ch07.mp4", poster: "/journey/ch07.jpg", alt: "", caption: "Filmed later that year, November 2025" },
   },
@@ -399,14 +445,14 @@ export const journey: JourneyStep[] = [
     links: [{ label: "4angles", href: "https://4anglesagency.com" }],
   },
   {
-    when: "April to November 2026",
+    when: "From April 2026",
     mark: "Apr 26",
     rise: 0.18,
     year: "2026",
-    title: "Rebuilding it with AI",
+    title: "Learning to build with AI",
     body: [
-      "In April 2026 I went back to Book Your Booth and worked out how AI could cut my costs and let me build faster. In September, development on bybhub, the new Book Your Booth, began.",
-      "The first version took nearly three years of paying a developer. Within a few months, bybhub was fully built, bigger and better.",
+      "In April 2026 I went back to Book Your Booth and worked out how AI could cut my costs and let me build faster. In September, development began on bybhub, the new Book Your Booth.",
+      "The first version took nearly three years of paying a developer. Within a few months, bybhub was fully built, bigger and better. So far I've built with AI for myself and for clients: the bybhub website, the Captain's Corner website, a WhatsApp agent, a content system and my own editing automation tool.",
     ],
     media: { kind: "video", src: "/journey/ch09.mp4", poster: "/journey/ch09.jpg", ratio: "16:10", alt: "", caption: "Working on my laptop in LA in January and February 2026", shots: [{ t: 0.0, caption: "On a hill above LA at sunset, January 2026" }, { t: 2.47, caption: "Working on the car in LA, January 2026" }, { t: 4.92, caption: "On the laptop in bed in LA, February 2026" }] },
     became: { label: "Build With AI", href: "#build-with-ai" },
@@ -419,13 +465,13 @@ export const journey: JourneyStep[] = [
     year: "18K",
     title: "Growth operator",
     body: [
-      "Somewhere between January 2026 and now, it all connected. I'm a growth operator now: I build the systems with AI, film the content and run the sales and marketing, for my clients and for my own businesses.",
+      "Somewhere between January 2026 and now, it all connected. I'm a growth operator now: I build the systems with AI, film and edit the content, and run the sales and marketing. Clients get whichever parts they need, and my own businesses get all of it.",
       "18K Intelligence is where I teach all of it, so you can learn every skill without the expensive parts.",
     ],
     media: site.portrait
       ? { kind: "image", src: site.portrait, alt: "Kwame, 18K Intelligence", caption: "Me, now" }
       : { kind: "video", src: "/journey/now.mp4", poster: "/journey/now.jpg", alt: "", caption: "Me, on camera, documenting and spreading what I've learned", shots: [{ t: 0.0, caption: "Me, on camera" }, { t: 5.48, caption: "Documenting and spreading what I've learned" }] },
     kit: true,
-    links: [{ label: "Or book a free 30-min call", href: "#consult" }],
+    links: [{ label: "Or book a free 30-min call", href: site.call.url }],
   },
 ];
