@@ -29,8 +29,9 @@ const DONE: Record<FunnelSlug, string> = {
 };
 
 const WHO = {
-  business: "I'm Kwame, a growth partner for business owners. I plan the marketing and carry it out myself, with a camera and AI.",
-  learner: "I'm Kwame. I teach what I use on client work: filmmaking, marketing strategy and building with AI.",
+  business:
+    "I'm Kwame, a growth operator for business owners. I plan the marketing and carry it out myself: I build websites, apps, systems and automations with AI, and film the content when a business needs it.",
+  learner: "I'm Kwame. I teach what I use on client work: filmmaking, editing, marketing strategy and building with AI.",
 };
 
 /**
