@@ -26,6 +26,7 @@ const DONE: Record<FunnelSlug, string> = {
   prompt: "Here's the prompt pack",
   learn: "Here's your lesson",
   win: "Application sent",
+  shotlist: "Here's the shot list pack",
 };
 
 const WHO = {

@@ -10,7 +10,7 @@
  * Google Drive or YouTube link. Until then the form still works. The email says the pack will follow, and
  * Kwame gets a note to send it by hand.
  *
- * TAGS. Every sign-up is saved in Resend with its page as `source`. Learners (system, edit, prompt, learn) also
+ * TAGS. Every sign-up is saved in Resend with its page as `source`. Learners (system, edit, prompt, learn, shotlist) also
  * join the "18K Intelligence list", the weekly email. Business owners (growth, win) don't: they hear about
  * working together instead. Once the segments below exist, each sign-up also joins its page's segment and its
  * audience's.
@@ -21,7 +21,7 @@ export type Copy = string | Todo;
 export const todo = (what: string): Todo => ({ todo: what });
 export const isTodo = (c: unknown): c is Todo => typeof c === "object" && c !== null && "todo" in c;
 
-export const FUNNEL_SLUGS = ["growth", "system", "edit", "prompt", "learn", "win"] as const;
+export const FUNNEL_SLUGS = ["growth", "system", "edit", "prompt", "learn", "win", "shotlist"] as const;
 export type FunnelSlug = (typeof FUNNEL_SLUGS)[number];
 export const isFunnelSlug = (s: unknown): s is FunnelSlug => typeof s === "string" && (FUNNEL_SLUGS as readonly string[]).includes(s);
 
@@ -253,6 +253,46 @@ export const funnels: Record<FunnelSlug, Funnel> = {
       hrefTodo: todo("Where the challenge series lives. The button opens your Instagram for now."),
     },
   },
+
+  // The pack is the free shot list PDF (18kintelligence/shot-list-pack on Kwame's Mac, the dark phone version).
+  // Its words come from the pack itself. Rebuild the pack there and copy it over this file to update it.
+  shotlist: {
+    slug: "shotlist",
+    audience: "learner",
+    keyword: "SHOTLIST",
+    title: "My free shot list pack",
+    description: "The shots I use on client jobs. It opens straight away, and I'll email you a copy.",
+    stamp: "Free pack",
+    h1: "My free shot list pack",
+    lede: OPENS_HERE,
+    fields: "basic",
+    button: "Send me the pack",
+    inside: {
+      heading: "What's in it",
+      items: [
+        "The shots I use on client jobs: what each one does to the viewer, and when to use it",
+        "50 shots and tips, each with a picture, so you can see it before you film it",
+        "A cheat sheet: pick the feeling, then the shot",
+        "A real chauffeur job, shot by shot",
+        "A blank shot list for your next shoot",
+      ],
+    },
+    pack: {
+      name: "the shot list pack",
+      url: "/packs/shot-list-pack.pdf",
+      open: "Open the shot list pack",
+      missing: todo("The shot list pack PDF."),
+      after: "Try a shot on your next video and tag me @18kscales. I want to see it.",
+      subject: "Your shot list pack",
+    },
+    next: {
+      kind: "link",
+      heading: "Want the full video guide?",
+      text: "This pack is the short version. In the full video guide, I explain and show you the shots and how they come out in a video.",
+      button: "See the video guide",
+      href: "/#next",
+    },
+  },
 };
 
 export const WIN_NEEDS = { video: "Video marketing", software: "A software build", unsure: "Not sure yet" } as const;
@@ -263,7 +303,7 @@ export type WinNeed = keyof typeof WIN_NEEDS;
  * Learners who opt in also join the "18K Intelligence list" (RESEND_SEGMENT_ID). Business owners don't.
  */
 export const SEGMENTS: { page: Record<FunnelSlug, string>; audience: Record<Funnel["audience"], string>; waitlist: string } = {
-  page: { growth: "", system: "", edit: "", prompt: "", learn: "", win: "" },
+  page: { growth: "", system: "", edit: "", prompt: "", learn: "", win: "", shotlist: "" },
   audience: { business: "", learner: "" },
   waitlist: "",
 };
