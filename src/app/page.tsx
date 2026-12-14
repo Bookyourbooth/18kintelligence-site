@@ -49,8 +49,8 @@ export default function Home() {
             <div className="hero-copy">
               <h1>Learn the skills to grow a business</h1>
               <p className="lede">
-                I&apos;m Kwame, a growth operator. I build the systems with AI, make the content and run the marketing that grows a
-                business. Now I&apos;m teaching you all of it, one pack and video at a time.
+                I&apos;m Kwame, a growth operator. I build the systems with AI, make the content and run the sales and marketing that
+                grows a business. Now I&apos;m teaching you all of it, one pack and video at a time.
               </p>
               <CaptureForm
                 formId="join"
