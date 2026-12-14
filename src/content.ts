@@ -520,12 +520,13 @@ export const journey: JourneyStep[] = [
     year: "18K",
     title: "Growth operator",
     body: [
-      "Somewhere between January 2026 and now, it all connected. I'm a growth operator now: I build the systems with AI, film and edit the content, and run the sales and marketing. Clients get whichever parts they need, and my own businesses get all of it.",
+      "Somewhere between January 2026 and now, it all connected. I'm a growth operator now: I build the systems with AI, film and edit the content, and run the sales and marketing.",
+      "This is where I started signing clients. I sit down with each owner, find the bottleneck holding their business back, then fix it with the skills I've picked up over the years, building systems into the business that help it scale. Right now I'm working with a boxing club, a chauffeur service, a men's essentials brand, an aesthetics studio and a family restaurant. Clients get whichever parts they need, and my own businesses get all of it.",
       "18K Intelligence is where I teach all of it, so you can learn every skill without the expensive parts.",
     ],
     media: site.portrait
       ? { kind: "image", src: site.portrait, alt: "Kwame, 18K Intelligence", caption: "Me, now" }
-      : { kind: "video", src: "/journey/now.mp4", poster: "/journey/now.jpg", alt: "", caption: "Me, on camera, documenting and spreading what I've learned", shots: [{ t: 0.0, caption: "Me, on camera" }, { t: 5.48, caption: "Documenting and spreading what I've learned" }] },
+      : { kind: "video", src: "/journey/clients.mp4", poster: "/journey/clients.jpg", ratio: "9:16", alt: "", caption: "Clients I'm working with now, then me on camera, documenting what I've learned", shots: [{ t: 0.0, caption: "Finding what's holding a boxing club back, with its owner" }, { t: 2.8, caption: "His bottleneck: 50 to 60 WhatsApp enquiries a day, by hand" }, { t: 5, caption: "The fix I'm building: a booking site and a WhatsApp agent" }, { t: 6.68, caption: "A cinematic reel for a chauffeur service" }, { t: 8.16, caption: "Inside the van, from the same reel" }, { t: 10.16, caption: "Then a tutorial on how I shot it" }, { t: 12.76, caption: "Social videos for a men's essentials brand" }, { t: 13.76, caption: "A morning routine with their kit" }, { t: 15.52, caption: "Educational content for an aesthetics studio" }, { t: 17.52, caption: "Lip filler, mid-treatment" }, { t: 19.52, caption: "Launch day at a family food truck's first restaurant" }, { t: 22.12, caption: "The food on the counter that day" }, { t: 24.12, caption: "Me, on camera" }, { t: 27.32, caption: "Documenting and spreading what I've learned" }] },
     kit: true,
     links: [{ label: "Or book a free 30-min call", href: site.call.url }],
   },
