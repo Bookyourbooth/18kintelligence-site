@@ -10,8 +10,15 @@ import { ContactForm } from "@/components/contact-form";
 import { CookieSettingsButton } from "@/components/cookie-consent";
 import { Reels } from "@/components/reels";
 import { Journey } from "@/components/journey";
-import { CURRENCY, formatMoney, formatPrice, journey, kitItems, site } from "@/content";
+import { CURRENCY, dropPrice, formatMoney, formatPrice, journey, kitItems, site } from "@/content";
 import { bookingSrc } from "@/lib/booking";
+import { accessUrl } from "@/lib/server";
+
+/**
+ * Rebuilt at most every 10 minutes, so a drop changes from pre-order to "out now" by itself on its release
+ * day (site.drops dropsAt), and shows a Buy button once its access link is set in the environment.
+ */
+export const revalidate = 600;
 
 /** "a, b and c" */
 const listOf = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
@@ -42,6 +49,12 @@ export default function Home() {
   const live = site.products.filter((p) => p.live);
   const coming = site.products.filter((p) => !p.live);
   const kitList = listOf(kitItems().map((k) => k.phrase));
+  // Each drop: on pre-order before its day, then out (when there's an access link to send) or nearly ready.
+  const drops = site.drops.map((d) => {
+    const { amount, preorder } = dropPrice(d);
+    return { ...d, amount, preorder, ready: preorder || Boolean(accessUrl(d.slug)) };
+  });
+  const guide = drops.find((d) => d.slug === "shot-list-video-guide");
   const [reach, firstWeek, followers, saves] = site.stats;
   // In page order. The phone menu also lists the FAQ; the desktop nav leaves it out to stay short.
   const menu = [
@@ -93,7 +106,7 @@ export default function Home() {
               <BookCard
                 id="book"
                 title="Book a free 30-minute call"
-                line="Tell me about your business and where you want it to go. I'll tell you what I'd do first."
+                line="Tell me where you want your business to go, or what you want to learn. I'll tell you where I'd start."
               >
                 {/* Older links to the paid call (#consult) land here. */}
                 <span id="consult" className="anchor" aria-hidden="true"></span>
@@ -264,7 +277,11 @@ export default function Home() {
               </details>
               <details>
                 <summary>What happens on the call?</summary>
-                <p>You tell me about your business, your customers and what you want more of. I tell you what I&apos;d do first and why.</p>
+                <p>
+                  If you run a business, tell me about it, who your customers are and what you want more of. I&apos;ll tell you what I&apos;d do
+                  first and why. If you want to learn, tell me which skills and how often, and I&apos;ll tell you the best way to learn them with
+                  me.
+                </p>
               </details>
               <details>
                 <summary>Will you try to sell me something?</summary>
@@ -276,8 +293,8 @@ export default function Home() {
               <details>
                 <summary>How much does it cost to work with you?</summary>
                 <p>
-                  It depends on what you need. Some clients need videos filmed and posted, some only need software built, like a website, an
-                  app, a system or an automation, and some need both. If we&apos;re a fit, I tell you what it costs before you agree to
+                  It depends on what you need. Some clients need marketing, some only need software built, like a website, an app, a system or
+                  an automation, and some need both. If we&apos;re a fit, I tell you what it costs before you agree to
                   anything.
                 </p>
               </details>
@@ -307,18 +324,39 @@ export default function Home() {
               <details>
                 <summary>I want to learn this myself. Where do I start?</summary>
                 <p>
-                  You can learn with me one to one, in my 18K Club community, or through my packs. They&apos;re all paid. The first pack drops
-                  on 10 January and the Club is on the way, so join the waitlist to hear first. For one-to-one, send me a question below.
+                  You can learn with me one to one, in my 18K Club community, where I&apos;ll teach in groups, or through my packs.
+                  They&apos;re all paid. One-to-one is built around you. Tell me what you want to learn and how often, on a free call or in a
+                  question below, and I&apos;ll give you a price.{" "}
+                  {guide?.preorder
+                    ? `The first pack drops on ${guide.day} and the Club is on the way, so join the waitlist to hear first.`
+                    : "The Club is on the way, so join the waitlist to hear first."}
                 </p>
               </details>
-              <details>
-                <summary>How does the pre-order work?</summary>
-                <p>
-                  Press Pre-order and pay £30 by card, securely through Stripe. The shot list video guide drops on 10 January and I&apos;ll
-                  email it to you that day. From then on it&apos;s £50. Got a question first? Send it to me below, and we can talk it through
-                  by email or on a call.
-                </p>
-              </details>
+              {guide && (
+                <details>
+                  {guide.preorder ? (
+                    <>
+                      <summary>How does the pre-order work?</summary>
+                      <p>
+                        Press Pre-order and pay {formatMoney(guide.preorderPrice, guide.currency)} by card, securely through Stripe. The shot
+                        list video guide drops on {guide.day} and I&apos;ll email it to you that day. From then on it&apos;s{" "}
+                        {formatMoney(guide.fullPrice, guide.currency)}. Got a question first? Send it to me below, and we can talk it through by
+                        email or on a call.
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <summary>How do I get the shot list video guide?</summary>
+                      <p>
+                        {guide.ready
+                          ? `Press Buy and pay ${formatMoney(guide.amount, guide.currency)} by card, securely through Stripe. Your access link comes by email straight away.`
+                          : "It's nearly ready. Join the waitlist and I'll email you the moment it is."}{" "}
+                        Got a question first? Send it to me below, and we can talk it through by email or on a call.
+                      </p>
+                    </>
+                  )}
+                </details>
+              )}
               {live.length > 0 && (
                 <>
                   <details>
@@ -425,29 +463,39 @@ export default function Home() {
                   </p>
                 </div>
                 <ul className="ln-list">
-                  {site.drops.map((d) => (
+                  {drops.map((d) => (
                     <li id={d.slug} key={d.slug} className="drop">
                       <div>
                         <b>{d.name}</b>
                         <span className="kind">
-                          {d.kind}, {d.when}
+                          {d.kind}, {d.preorder ? d.when : d.ready ? "Out now" : "Nearly ready"}
                         </span>
                       </div>
                       <p>{d.summary}</p>
-                      <p className="drop-offer">
-                        <b>{formatMoney(d.preorderPrice, d.currency)}</b> to pre-order. That&apos;s a special discounted price. It goes up to{" "}
-                        {formatMoney(d.fullPrice, d.currency)} on the day it drops.
-                      </p>
-                      <div className="drop-buy">
-                        <BuyButton
-                          slug={d.slug}
-                          name={d.name}
-                          value={d.preorderPrice / 100}
-                          currency={d.currency}
-                          label={`Pre-order for ${formatMoney(d.preorderPrice, d.currency)}`}
-                        />
-                        <small>Pay by card through Stripe. I&apos;ll email it to you on {d.day}.</small>
-                      </div>
+                      {d.preorder ? (
+                        <p className="drop-offer">
+                          <b>{formatMoney(d.preorderPrice, d.currency)}</b> to pre-order. That&apos;s a special discounted price. It goes up to{" "}
+                          {formatMoney(d.fullPrice, d.currency)} on the day it drops.
+                        </p>
+                      ) : d.ready ? (
+                        <p className="drop-offer">
+                          <b>{formatMoney(d.amount, d.currency)}</b>. Your access link comes by email straight after you pay.
+                        </p>
+                      ) : (
+                        <p className="drop-offer">Join the waitlist and I&apos;ll email you the moment it&apos;s ready.</p>
+                      )}
+                      {d.ready && (
+                        <div className="drop-buy">
+                          <BuyButton
+                            slug={d.slug}
+                            name={d.name}
+                            value={d.amount / 100}
+                            currency={d.currency}
+                            label={`${d.preorder ? "Pre-order" : "Buy"} for ${formatMoney(d.amount, d.currency)}`}
+                          />
+                          <small>{d.preorder ? `Pay by card through Stripe. I'll email it to you on ${d.day}.` : "Pay by card through Stripe."}</small>
+                        </div>
+                      )}
                     </li>
                   ))}
                   {coming.map((p) => (
@@ -506,7 +554,7 @@ export default function Home() {
         <section className="gut close-band" aria-labelledby="close-h">
           <div className="wrap close">
             <h2 id="close-h">Start with a free 30-minute call</h2>
-            <p className="lede">Pick a time that suits you. There&apos;s nothing to prepare.</p>
+            <p className="lede">Pick a time that suits you, whether you want to grow your business or learn the skills yourself.</p>
             <BookCard id="close" className="book-band" chips={false} labelledBy="close-h" />
           </div>
         </section>

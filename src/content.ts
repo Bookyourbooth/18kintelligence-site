@@ -150,7 +150,7 @@ export const site = {
     length: "30 min",
     format: "Google Meet",
     /** Optional answers on the booking card. The one picked goes to Cal.com as the booking's notes. */
-    focuses: ["More bookings or enquiries", "More online sales", "Launch something new", "Save time with AI"],
+    focuses: ["More bookings or enquiries", "More online sales", "Launch something new", "Save time with AI", "Learn the skills myself"],
   },
 
   /**
@@ -356,28 +356,29 @@ export const journey: JourneyStep[] = [
     media: { kind: "video", src: "/journey/ch01.mp4", poster: "/journey/ch01.jpg", alt: "", caption: "Showing the app outside VixMix Studios in March 2024, and our first logos and app designs", shots: [{ t: 0.0, caption: "Showing the app outside VixMix Studios, March 2024" }, { t: 5.83, caption: "The app on my phone at our stand, August 2023" }, { t: 8.3, caption: "Browsing studios on the app, March 2024" }, { t: 12.35, caption: "Where it started: our first logos and app designs" }] },
   },
   {
-    when: "March 2022",
+    when: "From March 2022",
     mark: "Mar 22",
     rise: 0.17,
     year: "2022",
-    title: "Paying a developer",
+    title: "Becoming a software project manager",
     body: [
-      "In March 2022 I found a developer in India on LinkedIn and messaged him. That month I made the first payment, and development started.",
-      "It was a struggle from the start, with delay after delay. I paid him every month until the end of 2024.",
+      "In March 2022 I found a developer in India on LinkedIn, and development started. I ran the project every day: prioritising tasks, shipping features, testing, fixing bugs, talking to users and mining the data. We launched in June 2023, 15 months in, with bugs everywhere.",
+      "This was before tools like Claude Code. I paid the developer monthly until the end of 2024, and every fix cost money we didn't have. So we downsized and fixed what mattered most first. Over time I learned more from how people used the app than from what they told me.",
     ],
     media: { kind: "video", src: "/journey/byb-build-2022.mp4", poster: "/journey/byb-build-2022.jpg", ratio: "9:16", alt: "", caption: "An early build of the app on my phone, July 2022" },
   },
   {
-    when: "June 2023",
-    mark: "Jun 23",
+    when: "2022 to 2023",
+    mark: "2023",
     rise: 0.27,
     year: "2023",
-    title: "Launch day, and everything that broke",
+    title: "Selling the app, one studio at a time",
     body: [
-      "We planned to launch the MVP in June 2022. While we waited, I started filming on my iPhone in November 2022 to build our Instagram and a waiting list.",
-      "We didn't launch until June 2023, 15 months after development started. There were bugs and problems everywhere, and every fix cost money we didn't have. So we downsized, fixed what mattered most first, and learned to move slowly and patiently.",
+      "The app needed studios. I emailed over 300 of them and got one reply. So I went to the studios in person, pitched the app and got them to agree to our subscription package. That's how I learned to sell.",
+      "I built the inbound side too. From November 2022 I'd been filming studios on my iPhone to build our Instagram and a waiting list. That content started doing more of the selling for me. It brought in warm leads while I chased the cold ones.",
     ],
     media: { kind: "video", src: "/journey/ch03.mp4", poster: "/journey/ch03.jpg", alt: "", caption: "Filming studio visits for our Instagram from March 2023, and me at a Book Your Booth stand in August 2023", shots: [{ t: 0.0, caption: "Walking into a studio, March 2023" }, { t: 2.47, caption: "Another studio visit, May 2023" }, { t: 5.92, caption: "A studio's page on the app, inside that studio, July 2023" }, { t: 9.63, caption: "SM Studios, July 2023" }, { t: 11.08, caption: "VixMix Studios on the app, inside VixMix, August 2023" }, { t: 12.93, caption: "Heading into a session, September 2023" }, { t: 16.38, caption: "The Book Your Booth hoodie, October 2023" }, { t: 17.53, caption: "Me at a Book Your Booth stand, August 2023" }] },
+    became: { label: "Marketing and Sales", href: "#marketing-and-sales" },
   },
   {
     when: "2023 to January 2024",
@@ -424,8 +425,8 @@ export const journey: JourneyStep[] = [
     year: "2025",
     title: "Putting it on hold",
     body: [
-      "Momentum was picking up, but by then it was too late. The technical problems never stopped, and I couldn't find product-market fit while fighting the app.",
-      "I was burned out and carrying all of it, and the money was running out. In April 2025 I put Book Your Booth on hold. Building the app had cost more than £70,000.",
+      "Momentum was picking up, but the technical problems never stopped. Just as I was finding product-market fit, I burned out and ran out of runway.",
+      "In April 2025 I put Book Your Booth on hold. Building the app had cost more than £70,000.",
     ],
     media: { kind: "video", src: "/journey/ch07.mp4", poster: "/journey/ch07.jpg", alt: "", caption: "Filmed later that year, November 2025" },
   },
@@ -444,14 +445,14 @@ export const journey: JourneyStep[] = [
     links: [{ label: "4angles", href: "https://4anglesagency.com" }],
   },
   {
-    when: "April to November 2026",
+    when: "From April 2026",
     mark: "Apr 26",
     rise: 0.18,
     year: "2026",
-    title: "Rebuilding it with AI",
+    title: "Learning to build with AI",
     body: [
-      "In April 2026 I went back to Book Your Booth and worked out how AI could cut my costs and let me build faster. In September, development on bybhub, the new Book Your Booth, began.",
-      "The first version took nearly three years of paying a developer. Within a few months, bybhub was fully built, bigger and better.",
+      "In April 2026 I went back to Book Your Booth and worked out how AI could cut my costs and let me build faster. In September, development began on bybhub, the new Book Your Booth.",
+      "The first version took nearly three years of paying a developer. Within a few months, bybhub was fully built, bigger and better. So far I've built with AI for myself and for clients: the bybhub website, the Captain's Corner website, a WhatsApp agent, a content system and my own editing automation tool.",
     ],
     media: { kind: "video", src: "/journey/ch09.mp4", poster: "/journey/ch09.jpg", ratio: "16:10", alt: "", caption: "Working on my laptop in LA in January and February 2026", shots: [{ t: 0.0, caption: "On a hill above LA at sunset, January 2026" }, { t: 2.47, caption: "Working on the car in LA, January 2026" }, { t: 4.92, caption: "On the laptop in bed in LA, February 2026" }] },
     became: { label: "Build With AI", href: "#build-with-ai" },
