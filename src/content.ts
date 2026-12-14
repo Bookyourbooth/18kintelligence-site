@@ -411,10 +411,10 @@ export const journey: JourneyStep[] = [
     mark: "Feb 25",
     rise: 0.32,
     year: "2025",
-    title: "Full rooms, running on empty",
+    title: "Becoming a full growth operator",
     body: [
-      "In February 2025 I started Studio Crash. Artists came into studios on Book Your Booth and freestyled on camera, and the only way in was to book through the app. It marketed the studios and brought bookings to the app.",
-      "I was running live events at the same time, and they went really well. But I did all of it myself: directing, hosting, shooting, editing and running the business. By then I was burning out.",
+      "In February 2025 I started Studio Crash. Artists came into studios on Book Your Booth and freestyled on camera. The only way in was to book through the app, so Studio Crash marketed the studios and brought in bookings. I ran live events alongside it, and they went really well.",
+      "This is where I became a full growth operator. I was handling every part of the business at an extremely high level: sales, marketing, ads, software development, funnels, content creation and editing. Demand, retention and revenue went up, and profit rose tenfold. But it was too late, because I was doing it all on my own.",
     ],
     media: { kind: "video", src: "/journey/ch06.mp4", poster: "/journey/ch06.jpg", ratio: "9:16", alt: "", caption: "Directing artists for Studio Crash in February 2025, hosting our live event in March 2025, and the Studio Crash ad I made", shots: [{ t: 0.0, caption: "Directing an artist for Studio Crash, February 2025" }, { t: 3.88, caption: "Cueing the artist from behind my camera" }, { t: 6.53, caption: "Checking a take, February 2025" }, { t: 7.98, caption: "Camera rolling on an artist at SM Studios" }, { t: 9.53, caption: "A singer at the mic, same night" }, { t: 11.08, caption: "Checking the shot, February 2025" }, { t: 12.43, caption: "Our live event in the Orange Room, March 2025" }, { t: 13.78, caption: "Hosting on the mic" }, { t: 15.73, caption: "A full room that night" }, { t: 17.18, caption: "A full room in the Blue Room" }, { t: 20.28, caption: "Filming content on the floor after the show" }, { t: 22.93, caption: "Hyping up the artists from behind the camera" }, { t: 26.28, caption: "Closing the night on the mic" }, { t: 28.33, caption: "The Studio Crash ad I made" }] },
   },
@@ -425,7 +425,7 @@ export const journey: JourneyStep[] = [
     year: "2025",
     title: "Putting it on hold",
     body: [
-      "Momentum was picking up, but the technical problems never stopped. Just as I was finding product-market fit, I burned out and ran out of runway.",
+      "Momentum was picking up, but the technical problems never stopped. Just as I was finding product-market fit, I burned out, ran out of runway and lost the passion.",
       "In April 2025 I put Book Your Booth on hold. Building the app had cost more than £70,000.",
     ],
     media: { kind: "video", src: "/journey/ch07.mp4", poster: "/journey/ch07.jpg", alt: "", caption: "Filmed later that year, November 2025" },
