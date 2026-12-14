@@ -7,14 +7,14 @@ import "./globals.css";
 const sans = Geist({ subsets: ["latin"], variable: "--f-sans", display: "swap" });
 
 const description =
-  "Learn to build websites and apps, make films and market your own business with Kwame, a creative tech entrepreneur and founder. Free Starter Kit, a weekly email and 1:1 strategy calls.";
+  "Learn the skills to grow a business from Kwame, a growth operator: building websites, apps and automations with AI, filmmaking, content, marketing and sales. Join the waitlist, get the free Starter Kit or book a free 30-minute call.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "18K Intelligence · Build, film, teach", template: "%s · 18K Intelligence" },
+  title: { default: "18K Intelligence · Kwame, growth operator", template: "%s · 18K Intelligence" },
   description,
-  openGraph: { title: "18K Intelligence · Build it with AI and take it to market", description, siteName: "18K Intelligence", type: "website" },
-  twitter: { card: "summary_large_image", title: "18K Intelligence · Build it with AI and take it to market", description },
+  openGraph: { title: "18K Intelligence · Learn the skills to grow a business", description, siteName: "18K Intelligence", type: "website" },
+  twitter: { card: "summary_large_image", title: "18K Intelligence · Learn the skills to grow a business", description },
 };
 
 export const viewport: Viewport = { themeColor: "#0E0D0F", viewportFit: "cover" };

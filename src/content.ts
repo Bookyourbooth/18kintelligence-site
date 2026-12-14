@@ -95,7 +95,7 @@ export const site = {
       { name: "Hostinger", use: "Hosting and domain email" },
       { name: "Resend", use: "Emails and the mailing list" },
       { name: "Stripe", use: "Payments" },
-      { name: "Cal.com", use: "Paid call bookings" },
+      { name: "Cal.com", use: "Call bookings" },
     ],
     /** e.g. { name: "Sony FX3", use: "Main camera" } */
     gear: [] as { name: string; use: string }[],
@@ -122,18 +122,21 @@ export const site = {
   ] as { title: string; tag: string; src: string; poster: string; href: string }[],
   testimonials: [] as { quote: string; name: string; role: string }[],
 
+  /**
+   * The free 30-minute call: Kwame's Cal.com "Discovery call" (checked 14 Dec 2026: 30 min, Google Meet, no price).
+   * It's a public link, also used by 4anglesagency.com. Never put a price on the Cal.com event while the site calls it free.
+   */
   consult: {
-    length: "60 min",
+    url: "https://cal.com/kwame-afrifah-owusu-n6tvpg/strategy-call",
+    length: "30 min",
     format: "Google Meet",
-    /** Shown on the card when set. The real price is charged by Cal.com, so change both together. */
-    priceLabel: "£99",
-    /** Short form of the policy on the Cal.com event. Change both together. */
-    policy: "Free to reschedule, or a full refund if you cancel, up to 2 business days before your call.",
-    /** Before, during and after the call, in order. Change the Cal.com event description to match. */
+    priceLabel: "Free",
+    policy: "Your confirmation email from Cal.com has links to reschedule or cancel.",
+    /** Before, during and after the call, in order. */
     steps: [
-      { name: "Before", detail: "Pay when you book, then answer a short questionnaire so we start on your plan, not on background." },
-      { name: "The call", detail: "One focused hour on Google Meet, on the thing you're stuck on. It's recorded." },
-      { name: "After", detail: "Your summary pack: everything we covered, written up in one place, with an action plan of next steps in order. Plus the recording." },
+      { name: "Book", detail: "Pick a time that suits you. It's free, and you don't need a card." },
+      { name: "The call", detail: "30 minutes on Google Meet. You tell me about your business and what you want more of. I tell you what I'd do first." },
+      { name: "After", detail: "If we're a fit, I explain how working together would run and what it costs. You decide in your own time." },
     ],
     focuses: [
       { name: "Brand & content strategy", detail: "What to post, where, and how to turn views into customers." },
@@ -142,26 +145,29 @@ export const site = {
     ],
   },
 
-  products: [
+  /**
+   * Packs and videos that have a date. Shown first under "On the way". Pre-orders are taken by Instagram DM
+   * (keyword PREORDER) until there's a checkout for them. Matches the closing card of the free shot list pack.
+   */
+  drops: [
     {
-      slug: "film-it-yourself",
-      name: "Film It Yourself",
-      kind: "Course",
-      cover: ["Film It", "Yourself"],
-      summary: "Shoot and edit cinematic brand videos on a phone or camera.",
-      points: [
-        "Camera settings and framing that look expensive",
-        "My editing workflow, start to export",
-        "Lighting and audio on a small budget",
-      ],
-      meta: [],
-      price: 9700,
-      live: false,
+      slug: "shot-list-video-guide",
+      name: "Shot list video guide",
+      kind: "Video guide",
+      when: "Drops 10 January",
+      summary: "I explain and show you the shots and how they come out in a video.",
+      price: "£30",
+      offer: "to pre-order. That's a special discounted price. It goes up to £50 on the day it drops.",
+      cta: { label: "Pre-order: message me PREORDER on Instagram", href: "https://ig.me/m/18kintelligence" },
     },
+  ] as { slug: string; name: string; kind: string; when: string; summary: string; price: string; offer: string; cta: { label: string; href: string } }[],
+
+  /** In the order Kwame listed the skills he teaches (14 Dec 2026). */
+  products: [
     {
       slug: "build-with-ai",
       name: "Build With AI",
-      kind: "Course",
+      kind: "Packs and videos",
       cover: ["Build With", "AI"],
       flagship: true,
       summary:
@@ -178,6 +184,21 @@ export const site = {
       live: false,
     },
     {
+      slug: "film-it-yourself",
+      name: "Film It Yourself",
+      kind: "Packs and videos",
+      cover: ["Film It", "Yourself"],
+      summary: "Shoot and edit cinematic brand videos on a phone or camera.",
+      points: [
+        "Camera settings and framing that look expensive",
+        "My editing workflow, start to export",
+        "Lighting and audio on a small budget",
+      ],
+      meta: [],
+      price: 9700,
+      live: false,
+    },
+    {
       slug: "content-os",
       name: "Content OS",
       kind: "Template pack",
@@ -186,6 +207,18 @@ export const site = {
       points: ["Content calendar and idea bank", "Shot lists and script templates", "A weekly routine for one-person teams"],
       meta: ["Notion + Sheets"],
       price: 3700,
+      live: false,
+    },
+    {
+      slug: "marketing-and-sales",
+      name: "Marketing and Sales",
+      kind: "Packs and videos",
+      cover: ["Marketing", "and Sales"],
+      summary: "Marketing, sales, funnels and digital ads: how I turn viewers into paying customers.",
+      points: [],
+      meta: [],
+      /** No price yet: set one before `live` goes on. */
+      price: 0,
       live: false,
     },
   ] as Product[],
@@ -384,15 +417,15 @@ export const journey: JourneyStep[] = [
     mark: "Now",
     rise: 1,
     year: "18K",
-    title: "18K Intelligence",
+    title: "Growth operator",
     body: [
-      "Somewhere between January 2026 and now, it all connected. Everything from the last five years is what I teach here: the slow build, the bugs, the camera, the money I lost and the rebuild.",
-      "18K Intelligence is that whole journey, laid out so you can learn it without the expensive parts.",
+      "Somewhere between January 2026 and now, it all connected. I'm a growth operator now: I build the systems with AI, film the content and run the marketing, for my clients and for my own businesses.",
+      "18K Intelligence is where I teach all of it, so you can learn every skill without the expensive parts.",
     ],
     media: site.portrait
       ? { kind: "image", src: site.portrait, alt: "Kwame, 18K Intelligence", caption: "Me, now" }
       : { kind: "video", src: "/journey/now.mp4", poster: "/journey/now.jpg", alt: "", caption: "Me, on camera, documenting and spreading what I've learned", shots: [{ t: 0.0, caption: "Me, on camera" }, { t: 5.48, caption: "Documenting and spreading what I've learned" }] },
     kit: true,
-    links: [{ label: `Or book a 1:1 call${site.consult.priceLabel ? `, ${site.consult.priceLabel}` : ""}`, href: "#consult" }],
+    links: [{ label: "Or book a free 30-min call", href: "#consult" }],
   },
 ];

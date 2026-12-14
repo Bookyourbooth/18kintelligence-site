@@ -227,6 +227,7 @@ section { padding-block: clamp(72px, 9vw, 120px); }
 .upcoming-list p { color: var(--ink); font-size: 0.95rem; }
 .upcoming-list .ticks { margin-top: 8px; color: var(--ink); font-size: 0.92rem; }
 .flag { font: 600 0.875rem/1 var(--body); color: var(--on-gold); background: var(--gold-metal); border-radius: 4px; padding: 5px 8px; }
+.upcoming-list .drop-offer b { display: inline; font: 800 1.15rem/1 var(--display); color: var(--gold); letter-spacing: -0.02em; }
 @media (max-width: 880px) { .upcoming { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
 
 /* About: the story. A gold line shaped like the story itself (up with the idea and the launch, down to the

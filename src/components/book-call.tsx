@@ -3,11 +3,10 @@
 import { useState } from "react";
 
 /**
- * Focus picker plus the link to the paid Cal.com booking page. Cal.com
- * takes the payment through the connected Stripe account; the chosen focus
- * rides along as the booking's notes.
+ * Focus picker plus the link to the free Cal.com booking page. The chosen
+ * focus rides along as the booking's notes.
  */
-export function BookCall({ calUrl, focuses, price, policy }: { calUrl: string; focuses: { name: string; detail: string }[]; price: string; policy: string }) {
+export function BookCall({ calUrl, focuses, button, policy }: { calUrl: string; focuses: { name: string; detail: string }[]; button: string; policy: string }) {
   const [focus, setFocus] = useState(focuses[0].name);
   const href = calUrl ? `${calUrl}${calUrl.includes("?") ? "&" : "?"}notes=${encodeURIComponent(`Focus: ${focus}`)}` : "";
 
@@ -30,7 +29,7 @@ export function BookCall({ calUrl, focuses, price, policy }: { calUrl: string; f
       {href ? (
         <>
         <a className="btn au" href={href} target="_blank" rel="noopener noreferrer">
-          Book your call{price && `, ${price}`}
+          {button}
         </a>
         <p className="policy">{policy}</p>
         </>
