@@ -147,7 +147,7 @@ export const site = {
   /** Looping clips of real posts. Each tile opens the post on Instagram. */
   videos: [
     { title: "A 7‑second reel that reached the most people", tag: "280,776 views", src: "/work/reels/reach.mp4", poster: "/work/reach.jpg", href: "https://www.instagram.com/reel/DZ5alo8M8sv/" },
-    { title: "Losing £70k and starting again", tag: "Story", src: "/work/reels/story.mp4", poster: "/work/story.jpg", href: "https://www.instagram.com/reel/DVLc9KQDDKr/" },
+    { title: "How I made my first client £10,000 in less than 30 days", tag: "Client story", src: "/work/reels/ten-k.mp4", poster: "/work/ten-k.jpg", href: "https://www.instagram.com/reel/DgfgvQyIucw/" },
     // From Kwame's Insights screenshots, 14 Dec 2026 at 17:26-17:28. Views include 238 from Facebook;
     // shares are the reel's own share count (Insights shows "--"). A snapshot: these don't update themselves.
     {
@@ -171,7 +171,7 @@ export const site = {
         { src: "/proof/web-app-views.jpg", alt: "Instagram Insights views for the reel: 5,201 on Instagram and 238 on Facebook, a 41.8% skip rate and a 1.5% share rate" },
       ],
     },
-    { title: "How I made my first client £10,000 in less than 30 days", tag: "Client story", src: "/work/reels/ten-k.mp4", poster: "/work/ten-k.jpg", href: "https://www.instagram.com/reel/DgfgvQyIucw/" },
+    { title: "Losing £70k and starting again", tag: "Story", src: "/work/reels/story.mp4", poster: "/work/story.jpg", href: "https://www.instagram.com/reel/DVLc9KQDDKr/" },
   ] as Video[],
   testimonials: [] as { quote: string; name: string; role: string }[],
 
