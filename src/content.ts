@@ -205,7 +205,7 @@ export const site = {
     length: "30 min",
     format: "Google Meet",
     /** Optional answers on the booking card. The one picked goes to Cal.com as the booking's notes. */
-    focuses: ["More bookings or enquiries", "More online sales", "Launch something new", "Save time with AI", "Learn the skills myself"],
+    focuses: ["More bookings or enquiries", "More sales", "Build a project", "Build with AI", "Learn the skills myself"],
   },
 
   /**
