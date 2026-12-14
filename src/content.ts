@@ -134,7 +134,8 @@ export const site = {
   videos: [
     { title: "A 7‑second reel that reached the most people", tag: "280,776 views", src: "/work/reels/reach.mp4", poster: "/work/reach.jpg", href: "https://www.instagram.com/reel/DZ5alo8M8sv/" },
     { title: "Losing £70k and starting again", tag: "Story", src: "/work/reels/story.mp4", poster: "/work/story.jpg", href: "https://www.instagram.com/reel/DVLc9KQDDKr/" },
-    { title: "Five mistakes I made building bybhub", tag: "Lessons", src: "/work/reels/mistakes.mp4", poster: "/work/mistakes.jpg", href: "https://www.instagram.com/reel/DXMA3zWjNEL/" },
+    // Figures from the reel's Instagram Insights, read 14 Dec 2026 (views include Facebook's 238).
+    { title: "What it cost me to launch my web app", tag: "5,436 views · 166 saves · 60 new followers", src: "/work/reels/web-app-cost.mp4", poster: "/work/web-app-cost.jpg", href: "https://www.instagram.com/reel/Dg0sGmoA4NJ/" },
     { title: "My process in five steps, on a real client job", tag: "Tutorial", src: "/work/reels/process.mp4", poster: "/work/process.jpg", href: "https://www.instagram.com/reel/DavWhHGMfwq/" },
   ] as { title: string; tag: string; src: string; poster: string; href: string }[],
   testimonials: [] as { quote: string; name: string; role: string }[],
