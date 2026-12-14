@@ -46,16 +46,30 @@ export type Drop = {
   dropsAt: string;
 };
 
+export type Video = {
+  title: string;
+  tag: string;
+  src: string;
+  poster: string;
+  href: string;
+  /** Extra numbers shown under the title, read from the post's Insights. */
+  stats?: { value: string; label: string }[];
+  /** Where and when the numbers were read. */
+  note?: string;
+  /** The Insights screenshots behind the numbers. */
+  receipts?: { src: string; alt: string }[];
+};
+
 export const site = {
   name: "18K Intelligence",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   /** Shown in the footer and privacy page when set. */
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
-  instagram: "https://instagram.com/18kintelligence",
+  instagram: "https://instagram.com/18kscales",
   /** Path to a portrait in /public, e.g. "/portrait.jpg". Shown as the "Now" chapter of the journey when set. */
   portrait: "",
   socials: [
-    { label: "Instagram", href: "https://instagram.com/18kintelligence" },
+    { label: "Instagram", href: "https://instagram.com/18kscales" },
     { label: "YouTube", href: "https://www.youtube.com/@18kintelligence" },
   ] as { label: string; href: string }[],
 
@@ -134,9 +148,31 @@ export const site = {
   videos: [
     { title: "A 7‑second reel that reached the most people", tag: "280,776 views", src: "/work/reels/reach.mp4", poster: "/work/reach.jpg", href: "https://www.instagram.com/reel/DZ5alo8M8sv/" },
     { title: "Losing £70k and starting again", tag: "Story", src: "/work/reels/story.mp4", poster: "/work/story.jpg", href: "https://www.instagram.com/reel/DVLc9KQDDKr/" },
-    { title: "Five mistakes I made building bybhub", tag: "Lessons", src: "/work/reels/mistakes.mp4", poster: "/work/mistakes.jpg", href: "https://www.instagram.com/reel/DXMA3zWjNEL/" },
-    { title: "My process in five steps, on a real client job", tag: "Tutorial", src: "/work/reels/process.mp4", poster: "/work/process.jpg", href: "https://www.instagram.com/reel/DavWhHGMfwq/" },
-  ] as { title: string; tag: string; src: string; poster: string; href: string }[],
+    // From Kwame's Insights screenshots, 14 Dec 2026 at 17:26-17:28. Views include 238 from Facebook;
+    // shares are the reel's own share count (Insights shows "--"). A snapshot: these don't update themselves.
+    {
+      title: "What it cost me to launch my web app",
+      tag: "5,439 views",
+      src: "/work/reels/web-app-cost.mp4",
+      poster: "/work/web-app-cost.jpg",
+      href: "https://www.instagram.com/reel/Dg0sGmoA4NJ/",
+      stats: [
+        { value: "168", label: "saves" },
+        { value: "63", label: "shares" },
+        { value: "60", label: "follows" },
+        { value: "285", label: "profile visits" },
+        { value: "38", label: "bio link clicks" },
+        { value: "22s", label: "average watch" },
+      ],
+      note: "From Instagram Insights, 14 Dec 2026",
+      receipts: [
+        { src: "/proof/web-app-summary.jpg", alt: "Instagram Insights summary for the web app cost reel: 5,439 views, 3,973 viewers, 22 seconds average watch time, 60 follows" },
+        { src: "/proof/web-app-engagement.jpg", alt: "Instagram Insights engagement for the reel: 285 profile visits, 60 follows, 38 bio link clicks, 168 saves" },
+        { src: "/proof/web-app-views.jpg", alt: "Instagram Insights views for the reel: 5,201 on Instagram and 238 on Facebook, a 41.8% skip rate and a 1.5% share rate" },
+      ],
+    },
+    { title: "How I made my first client £10,000 in less than 30 days", tag: "Client story", src: "/work/reels/ten-k.mp4", poster: "/work/ten-k.jpg", href: "https://www.instagram.com/reel/DgfgvQyIucw/" },
+  ] as Video[],
   testimonials: [] as { quote: string; name: string; role: string }[],
 
   /**

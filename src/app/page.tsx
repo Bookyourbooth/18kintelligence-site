@@ -162,7 +162,7 @@ export default function Home() {
                 <div className="sec-head">
                   <h2 id="work-h">I do it for my own business first</h2>
                   <p className="lede">
-                    Real posts from @18kintelligence, and bybhub.io, the studio booking platform I rebuilt with AI. I use the same process on
+                    Real posts from @18kscales, and bybhub.io, the studio booking platform I rebuilt with AI. I use the same process on
                     client work.
                   </p>
                 </div>
@@ -226,7 +226,7 @@ export default function Home() {
                 <p>
                   New videos every week.{" "}
                   <a className="text-link" href={site.instagram} target="_blank" rel="noopener noreferrer">
-                    Follow @18kintelligence
+                    Follow @18kscales
                   </a>
                 </p>
                 <a className="btn au" href={CALL.href} {...ext}>

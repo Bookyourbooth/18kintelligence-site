@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-
-type Video = { title: string; tag: string; src: string; poster: string; href: string };
+import type { Video } from "@/content";
 
 /**
  * Real posts as muted loops, titled underneath like gallery labels (no words over the footage).
  * They play only while on screen; people who prefer reduced motion get the still posters.
- * Each tile opens the post on Instagram.
+ * Each tile opens the post on Instagram. A tile can also list numbers from the post's Insights,
+ * with the screenshots behind them (outside the tile's link, so each opens on its own).
  */
 export function Reels({ videos }: { videos: Video[] }) {
   const box = useRef<HTMLDivElement>(null);
@@ -31,13 +31,36 @@ export function Reels({ videos }: { videos: Video[] }) {
   return (
     <div className="reels" ref={box}>
       {videos.map((v) => (
-        <a className="reel" key={v.href} href={v.href} target="_blank" rel="noopener noreferrer">
-          <span className="reel-frame">
-            <video src={v.src} poster={v.poster} muted loop playsInline preload="none" aria-hidden="true"></video>
-          </span>
-          <span className="reel-meta">{v.tag}</span>
-          <h3>{v.title}</h3>
-        </a>
+        <div className="reel-item" key={v.href}>
+          <a className="reel" href={v.href} target="_blank" rel="noopener noreferrer">
+            <span className="reel-frame">
+              <video src={v.src} poster={v.poster} muted loop playsInline preload="none" aria-hidden="true"></video>
+            </span>
+            <span className="reel-meta">{v.tag}</span>
+            <h3>{v.title}</h3>
+          </a>
+          {v.stats?.length ? (
+            <ul className="reel-stats">
+              {v.stats.map((s) => (
+                <li key={s.label}>
+                  <b>{s.value}</b> {s.label}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {v.receipts?.length ? (
+            <div className="reel-receipts">
+              {v.note ? <small>{v.note}</small> : null}
+              <div>
+                {v.receipts.map((r) => (
+                  <a key={r.src} href={r.src} target="_blank" rel="noopener noreferrer">
+                    <img src={r.src} alt={r.alt} width={585} height={1268} loading="lazy" decoding="async" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          ) : null}
+        </div>
       ))}
     </div>
   );
