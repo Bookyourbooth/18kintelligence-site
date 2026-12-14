@@ -419,7 +419,7 @@ export const journey: JourneyStep[] = [
     year: "18K",
     title: "Growth operator",
     body: [
-      "Somewhere between January 2026 and now, it all connected. I'm a growth operator now: I build the systems with AI, film the content and run the marketing, for my clients and for my own businesses.",
+      "Somewhere between January 2026 and now, it all connected. I'm a growth operator now: I build the systems with AI, film the content and run the sales and marketing, for my clients and for my own businesses.",
       "18K Intelligence is where I teach all of it, so you can learn every skill without the expensive parts.",
     ],
     media: site.portrait
