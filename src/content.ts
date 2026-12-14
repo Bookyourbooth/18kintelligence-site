@@ -143,26 +143,29 @@ export const site = {
     ],
   },
 
-  products: [
+  /**
+   * Packs and videos that have a date. Shown first under "On the way". Pre-orders are taken by Instagram DM
+   * (keyword PREORDER) until there's a checkout for them. Matches the closing card of the free shot list pack.
+   */
+  drops: [
     {
-      slug: "film-it-yourself",
-      name: "Film It Yourself",
-      kind: "Course",
-      cover: ["Film It", "Yourself"],
-      summary: "Shoot and edit cinematic brand videos on a phone or camera.",
-      points: [
-        "Camera settings and framing that look expensive",
-        "My editing workflow, start to export",
-        "Lighting and audio on a small budget",
-      ],
-      meta: [],
-      price: 9700,
-      live: false,
+      slug: "shot-list-video-guide",
+      name: "Shot list video guide",
+      kind: "Video guide",
+      when: "Drops 10 January",
+      summary: "I explain and show you the shots and how they come out in a video.",
+      price: "£30",
+      offer: "to pre-order. That's a special discounted price. It goes up to £50 on the day it drops.",
+      cta: { label: "Pre-order: message me PREORDER on Instagram", href: "https://ig.me/m/18kintelligence" },
     },
+  ] as { slug: string; name: string; kind: string; when: string; summary: string; price: string; offer: string; cta: { label: string; href: string } }[],
+
+  /** In the order Kwame listed the skills he teaches (14 Dec 2026). */
+  products: [
     {
       slug: "build-with-ai",
       name: "Build With AI",
-      kind: "Course",
+      kind: "Packs and videos",
       cover: ["Build With", "AI"],
       flagship: true,
       summary:
@@ -179,6 +182,21 @@ export const site = {
       live: false,
     },
     {
+      slug: "film-it-yourself",
+      name: "Film It Yourself",
+      kind: "Packs and videos",
+      cover: ["Film It", "Yourself"],
+      summary: "Shoot and edit cinematic brand videos on a phone or camera.",
+      points: [
+        "Camera settings and framing that look expensive",
+        "My editing workflow, start to export",
+        "Lighting and audio on a small budget",
+      ],
+      meta: [],
+      price: 9700,
+      live: false,
+    },
+    {
       slug: "content-os",
       name: "Content OS",
       kind: "Template pack",
@@ -187,6 +205,18 @@ export const site = {
       points: ["Content calendar and idea bank", "Shot lists and script templates", "A weekly routine for one-person teams"],
       meta: ["Notion + Sheets"],
       price: 3700,
+      live: false,
+    },
+    {
+      slug: "marketing-and-sales",
+      name: "Marketing and Sales",
+      kind: "Packs and videos",
+      cover: ["Marketing", "and Sales"],
+      summary: "Marketing, sales, funnels and digital ads: how I turn viewers into paying customers.",
+      points: [],
+      meta: [],
+      /** No price yet: set one before `live` goes on. */
+      price: 0,
       live: false,
     },
   ] as Product[],
@@ -385,10 +415,10 @@ export const journey: JourneyStep[] = [
     mark: "Now",
     rise: 1,
     year: "18K",
-    title: "18K Intelligence",
+    title: "Growth operator",
     body: [
-      "Somewhere between January 2026 and now, it all connected. Today I work with business owners as their growth partner: I plan their marketing and carry it out with a camera and AI.",
-      "I also teach what those five years taught me about filmmaking, marketing and building with AI, so you can learn it without the expensive parts.",
+      "Somewhere between January 2026 and now, it all connected. I'm a growth operator now: I build the systems with AI, film the content and run the sales and marketing, for my clients and for my own businesses.",
+      "18K Intelligence is where I teach all of it, so you can learn every skill without the expensive parts.",
     ],
     media: site.portrait
       ? { kind: "image", src: site.portrait, alt: "Kwame, 18K Intelligence", caption: "Me, now" }

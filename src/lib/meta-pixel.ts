@@ -384,7 +384,7 @@ const LISTS = {
   kit: "Starter Kit",
   courses: "Courses list",
   newsletter: "Weekly email",
-  waitlist: "18K Club waitlist",
+  waitlist: "Waitlist",
   early: "Courses and Club list",
 } as const;
 

@@ -342,6 +342,9 @@ section { padding-block: var(--sec); }
 .ln-list .hallmark { align-self: center; }
 .ln-list .kind { margin-left: auto; }
 .ln-list p { color: var(--mute); max-width: 56ch; }
+/* A drop with a date: its pre-order price in gold, the one lit thing in the list. */
+.ln-list .drop-offer { color: var(--ink); }
+.ln-list .drop-offer b { font: 800 1.15rem/1 var(--display); color: var(--gold); letter-spacing: -.02em; }
 @media (max-width: 900px) { .learn-kit, .learn-next { grid-column: 1 / -1; } }
 /* Wide screens: the kit is one full-width band; what's on the way reads as a ledger, names left, descriptions right. */
 @media (min-width: 901px) {

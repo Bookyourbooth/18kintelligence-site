@@ -43,7 +43,7 @@ export default function Home() {
     { label: "How I work", href: "#how" },
     ...(site.videos.length > 0 ? [{ label: "Work", href: "#work" }] : []),
     { label: "FAQ", href: "#faq" },
-    { label: "Learn", href: "#learn" },
+    { label: "Packs", href: "#learn" },
     { label: "My story", href: "#about" },
   ];
   const sections = menu.filter((l) => l.href !== "#faq");
@@ -77,10 +77,11 @@ export default function Home() {
         <div className="gut hero-band">
           <div className="wrap hero">
             <div className="hero-copy">
-              <h1>I plan your marketing and carry it out myself</h1>
+              <h1>Learn the skills to grow a business</h1>
               <p className="hero-sub">
                 <span className="k-face hs-face" aria-hidden="true"></span>
-                I&apos;m Kwame, a growth partner for business owners. <span className="hs-more">I film the videos and build what your plan needs with AI.</span>
+                I&apos;m Kwame, a growth operator. I build the systems with AI, make the content and run the sales and marketing that grows
+                a business. <span className="hs-more">Now I&apos;m teaching you all of it, one pack and video at a time.</span>
               </p>
             </div>
             <div className="hero-book">
@@ -93,7 +94,7 @@ export default function Home() {
                 <span id="consult" className="anchor" aria-hidden="true"></span>
               </BookCard>
               <p className="hero-learn">
-                <KitLink className="text-link">Want to learn it yourself? Get the free Starter Kit</KitLink>
+                <KitLink className="text-link">Want to learn it yourself? Join the waitlist</KitLink>
               </p>
             </div>
             <HeroMedia />
@@ -305,25 +306,28 @@ export default function Home() {
                 </p>
               </details>
               <details>
-                <summary>When do the courses open?</summary>
-                <p>There are no dates yet. Everyone on the list hears first, and founding members keep their price for life.</p>
+                <summary>How does the pre-order work?</summary>
+                <p>
+                  Message me PREORDER on Instagram and I&apos;ll send you the details to pay £30. The shot list video guide drops on 10
+                  January, and from that day it&apos;s £50.
+                </p>
               </details>
               <details>
                 <summary>How often will you email me?</summary>
-                <p>Once a week, on building, filming and marketing. You can unsubscribe anytime.</p>
+                <p>Once a week, on building, filming and marketing, plus an email when a pack or video drops. You can unsubscribe anytime.</p>
               </details>
               {live.length > 0 && (
                 <>
                   <details>
-                    <summary>Do I need experience to take the courses?</summary>
-                    <p>No. Each course starts from the basics and builds up to the workflows I use on client work.</p>
+                    <summary>Do I need experience?</summary>
+                    <p>No. Each pack and video starts from the basics and builds up to the workflows I use on client work.</p>
                   </details>
                   <details>
                     <summary>How long do I have access?</summary>
-                    <p>For life, including future updates to the course you bought.</p>
+                    <p>For life, including future updates to what you bought.</p>
                   </details>
                   <details>
-                    <summary>How do I get my course after paying?</summary>
+                    <summary>How do I get my pack after paying?</summary>
                     <p>Straight after checkout you get an email with your access link. Keep it: it&apos;s yours for life.</p>
                   </details>
                 </>
@@ -339,7 +343,8 @@ export default function Home() {
             <div className="sec-head">
               <h2 id="learn-h">Learn to do it yourself</h2>
               <p className="lede">
-                I teach what I use on client work: filmmaking, marketing strategy and building with AI. Start with the free Starter Kit.
+                I&apos;m teaching every skill I use: building websites, apps and automations with AI, filmmaking, content creation and
+                editing, marketing, sales, funnels and digital ads. Start with the free Starter Kit.
               </p>
             </div>
 
@@ -391,25 +396,44 @@ export default function Home() {
                 <CaptureForm
                   formId="join"
                   id="learn-email"
-                  source="kit"
-                  label="Get the free Starter Kit"
-                  button="Send me the kit"
+                  source="waitlist"
+                  label="Join the waitlist. You'll hear first when each pack drops, and get my free Starter Kit today."
+                  button="Join the waitlist"
                   note={
                     <>
-                      Plus one email a week on building, filming and marketing. Unsubscribe anytime. <a href="/privacy">Privacy</a>
+                      Plus my free newsletter, one email a week. Unsubscribe anytime. <a href="/privacy">Privacy</a>
                     </>
                   }
                 />
               </div>
               <div id="next" className="learn-next">
                 <div className="ln-head">
-                  <h3>On the way</h3>
+                  <h3>Packs and videos on the way</h3>
                   <p>
-                    {coming.length > 0 ? "Courses and a members' club. " : "A members' club. "}Everyone on the list hears first, and founding
-                    members keep their price for life.
+                    {coming.length > 0 ? "Packs, videos and a members' club. " : "A members' club. "}Join the waitlist to hear first when each one
+                    drops.
                   </p>
                 </div>
                 <ul className="ln-list">
+                  {site.drops.map((d) => (
+                    <li id={d.slug} key={d.slug} className="drop">
+                      <div>
+                        <b>{d.name}</b>
+                        <span className="kind">
+                          {d.kind}, {d.when}
+                        </span>
+                      </div>
+                      <p>{d.summary}</p>
+                      <p className="drop-offer">
+                        <b>{d.price}</b> {d.offer}
+                      </p>
+                      <p>
+                        <a className="text-link" href={d.cta.href} target="_blank" rel="noopener noreferrer">
+                          {d.cta.label}
+                        </a>
+                      </p>
+                    </li>
+                  ))}
                   {coming.map((p) => (
                     <li id={p.slug} key={p.slug}>
                       <div>
@@ -430,10 +454,16 @@ export default function Home() {
                       <b>The 18K Club</b>
                       <span className="kind">Community</span>
                     </div>
-                    <p>Monthly live build sessions, feedback on your content, sites and apps, and early access to every course.</p>
+                    <p>Monthly live build sessions, feedback on your content, sites and apps, and early access to every pack.</p>
                   </li>
                 </ul>
-                <CaptureForm id="early-email" source="early" label="Get first access" button="Join the list" />
+                <CaptureForm
+                  id="early-email"
+                  source="waitlist"
+                  label="Join the waitlist to hear first when each one drops."
+                  button="Join the waitlist"
+                  note="Plus my free newsletter, one email a week. Unsubscribe anytime."
+                />
               </div>
             </div>
           </div>
@@ -443,8 +473,11 @@ export default function Home() {
           <div className="wrap">
             <div className="story-intro">
               <div className="sec-head">
-                <h2 id="ab-h">I learned it the expensive way</h2>
-                <p className="lede">Five years, two versions of the same app and more than £70,000. It&apos;s why I do the work myself now.</p>
+                <h2 id="ab-h">How I became a growth operator</h2>
+                <p className="lede">
+                  Five years, two versions of the same app and more than £70,000. Here&apos;s how it happened, and the skill each part taught
+                  me.
+                </p>
               </div>
               <a className="btn quiet" href="#close">
                 Skip the story
@@ -471,7 +504,7 @@ export default function Home() {
                 <span>750</span>
                 <span>18K</span>
               </span>
-              <p>Growth partner for business owners. I also teach what I know.</p>
+              <p>Growth operator. I teach every skill I use, one pack and video at a time.</p>
             </div>
             <CaptureForm
               id="ft-email"
@@ -498,7 +531,7 @@ export default function Home() {
               {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
             </div>
             <span>
-              © {new Date().getFullYear()} 18K Intelligence · <a href="/privacy">Privacy</a>
+              © {new Date().getFullYear()} 18K Intelligence · Run by Kwame Afrifah-Owusu · <a href="/privacy">Privacy</a>
               <CookieSettingsButton before=" · ">Cookie settings</CookieSettingsButton>
             </span>
           </div>
