@@ -135,7 +135,6 @@ export default function Home() {
                     <div className="hj-head">
                       <h2 id="join-h">The shot list pack</h2>
                       <span className="hallmark">
-                        <span>750</span>
                         <span>Free</span>
                       </span>
                     </div>
