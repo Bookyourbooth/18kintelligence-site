@@ -193,28 +193,23 @@ section { padding-block: var(--sec); }
 .sec-head { display: grid; gap: 16px; margin-bottom: clamp(36px, 4.5vw, 64px); max-width: 720px; }
 .sec-head .lede { max-width: 46ch; }
 
-/* How I work: the face and the ask docked on the left, who it's for and the steps on the right. No cards, no rules. */
+/* How I work: the story on the left; who it's for and the ask on the right. No cards, no rules. */
 .how { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 48px; }
-.how-intro { grid-column: 1 / span 5; grid-row: 1; display: grid; gap: 16px; align-content: start; justify-items: start; }
+.how-intro { grid-column: 1 / span 5; grid-row: 1 / span 2; display: grid; gap: 16px; align-content: start; justify-items: start; }
 .how-intro .lede { max-width: 42ch; }
-.how-ask { grid-column: 1 / span 5; grid-row: 2; align-self: end; display: grid; gap: 20px; justify-items: start; }
+.how-ask { grid-column: 7 / -1; grid-row: 2; align-self: start; display: grid; gap: 20px; justify-items: start; }
 .face { display: flex; align-items: center; gap: 14px; color: var(--mute); max-width: 36ch; }
-.how-body { grid-column: 7 / -1; grid-row: 1 / span 2; display: grid; gap: 48px; align-content: start; }
+.how-body { grid-column: 7 / -1; grid-row: 1; display: grid; gap: 48px; align-content: start; }
 .how-who { display: grid; gap: 10px; }
 .how-who h3 { font: 500 var(--step-body)/1.3 var(--body); letter-spacing: 0; color: var(--mute); }
 .how-who p { font-size: var(--step-lead); line-height: 1.42; max-width: 40ch; }
-.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 36px; counter-reset: step; }
-.steps li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: 12px; row-gap: 8px; align-content: start; counter-increment: step; }
-.steps li::before { content: counter(step); grid-row: 1 / span 2; font: 300 var(--step-lead)/1.25 var(--serif); color: var(--mute); font-variant-numeric: lining-nums tabular-nums; }
-.steps p { color: var(--mute); max-width: 52ch; }
-/* Wide screens: the intro and who it's for share the top line, the steps run across as one row, the ask closes it. */
+/* Wide screens: the intro and who it's for share the top line, and the ask sits under who it's for. */
 @media (min-width: 1240px) {
   .how { row-gap: clamp(56px, 6vw, 88px); }
-  .how-intro { grid-column: 1 / span 6; grid-row: 1; }
+  .how-intro { grid-column: 1 / span 6; grid-row: 1 / span 2; }
   .how-body { display: contents; }
   .how-who { grid-column: 8 / -1; grid-row: 1; align-self: start; padding-top: .5rem; }
-  .steps { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gutter); }
-  .how-ask { grid-column: 1 / -1; grid-row: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px; }
+  .how-ask { grid-column: 8 / -1; grid-row: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px; }
 }
 @media (max-width: 900px) {
   .how-intro, .how-body, .how-ask { grid-column: 1 / -1; grid-row: auto; }
