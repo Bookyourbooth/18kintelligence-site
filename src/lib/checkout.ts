@@ -1,3 +1,4 @@
+import type Stripe from "stripe";
 import { CURRENCY, dropBySlug, dropPrice, productBySlug } from "@/content";
 import { saleMetadata } from "@/lib/meta-server";
 import { accessUrl, stripe } from "@/lib/server";
@@ -14,6 +15,12 @@ export type CheckoutResult = { url: string } | { error: string; status: number }
  *
  * For a buyer who said yes to advertising cookies, the checkout also keeps what the webhook needs to report
  * the sale to Meta (lib/meta-server).
+ *
+ * Refunds (the /refunds page): a pre-order can be refunded in full until it comes out, and nothing once the buyer
+ * has it. That only holds under UK law if the buyer agrees, before paying, that access starts on delivery and
+ * their 14-day right to cancel ends then. So checkout asks for that with Stripe's terms tick box. Stripe refuses
+ * the tick box until a terms of service URL is saved in the Dashboard's public details; until then checkout still
+ * works and shows the policy beside the pay button instead.
  */
 export async function startCheckout(slug: string, request: Request): Promise<CheckoutResult> {
   const product = productBySlug(slug);
@@ -35,7 +42,7 @@ export async function startCheckout(slug: string, request: Request): Promise<Che
     item = {
       slug: d.slug,
       name: preorder ? `${d.name} (pre-order)` : d.name,
-      description: preorder ? `${d.summary} It drops on ${d.day}, and I'll email it to you that day.` : d.summary,
+      description: preorder ? `${d.summary} It drops on ${d.day}, and I'll email it to you that day. Full refund any time before then.` : d.summary,
       amount,
       currency: d.currency,
       preorder,
@@ -49,25 +56,45 @@ export async function startCheckout(slug: string, request: Request): Promise<Che
   }
 
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? new URL(request.url).origin;
-  try {
-    const session = await stripe.checkout.sessions.create({
-      mode: "payment",
-      line_items: [
-        {
-          quantity: 1,
-          price_data: {
-            currency: item.currency,
-            unit_amount: item.amount,
-            product_data: { name: item.name, description: item.description },
-          },
+  const policy = `${base}/refunds`;
+  const agree = item.preorder
+    ? `I agree to the [refund policy](${policy}): a full refund any time before it comes out, and no refunds once I have it, because my 14-day right to cancel ends when it's delivered.`
+    : `I want access straight away. I agree to the [refund policy](${policy}): no refunds once I have it, because my 14-day right to cancel ends when it's delivered.`;
+  const params: Stripe.Checkout.SessionCreateParams = {
+    mode: "payment",
+    line_items: [
+      {
+        quantity: 1,
+        price_data: {
+          currency: item.currency,
+          unit_amount: item.amount,
+          product_data: { name: item.name, description: item.description },
         },
-      ],
-      metadata: { slug: item.slug, preorder: item.preorder ? "yes" : "no", ...saleMetadata(request) },
-      customer_creation: "always",
-      allow_promotion_codes: true,
-      success_url: `${base}/thanks?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${base}/${item.back}`,
-    });
+      },
+    ],
+    metadata: { slug: item.slug, preorder: item.preorder ? "yes" : "no", ...saleMetadata(request) },
+    customer_creation: "always",
+    allow_promotion_codes: true,
+    success_url: `${base}/thanks?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${base}/${item.back}`,
+  };
+  try {
+    let session: Stripe.Checkout.Session;
+    try {
+      session = await stripe.checkout.sessions.create({
+        ...params,
+        consent_collection: { terms_of_service: "required" },
+        custom_text: { terms_of_service_acceptance: { message: agree } },
+      });
+    } catch (err) {
+      const e = err as { type?: string; message?: string };
+      if (e.type !== "StripeInvalidRequestError" || !/terms of service/i.test(e.message ?? "")) throw err;
+      console.error(`checkout: no tick box, because Stripe has no terms of service URL. Save ${policy} in Dashboard > Settings > Public details.`);
+      session = await stripe.checkout.sessions.create({
+        ...params,
+        custom_text: { submit: { message: `By paying, you agree to the refund policy at ${policy}` } },
+      });
+    }
     if (!session.url) throw new Error("Stripe returned no checkout URL");
     return { url: session.url };
   } catch (err) {

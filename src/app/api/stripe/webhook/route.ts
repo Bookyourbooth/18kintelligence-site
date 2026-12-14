@@ -58,6 +58,9 @@ export async function POST(request: Request) {
   }
 
   const hey = `<p>Hey${name ? ` ${esc(name.split(/\s+/)[0])}` : ""},</p>`;
+  // The buyer ticked Stripe's terms box (lib/checkout): confirm what they agreed to, as UK law asks for digital content.
+  const agreed = session.consent?.terms_of_service === "accepted";
+  const policy = `<a href="${site.url}/refunds">refund policy</a>`;
   const link = accessUrl(item.slug);
   const sent = await m.resend.emails.send(
     preorder && drop
@@ -67,6 +70,7 @@ export async function POST(request: Request) {
           subject: `Your pre-order: ${drop.name}`,
           html: layout(
             `${hey}<p>Thanks for pre-ordering <b>${esc(drop.name)}</b>. You're all set. It drops on ${esc(drop.day)}, and I'll email it to you that day.</p>
+<p>Changed your mind? Reply to this email any time before ${esc(drop.day)} and I'll refund you in full.${agreed ? ` When you paid, you agreed that once you have the video, your 14-day right to cancel ends, so there are no refunds after that (see the ${policy}).` : ""}</p>
 <p>Your receipt from Stripe comes separately. Keep this email so you know where your pre-order came from.</p>
 <p>Questions before then? Just reply to this email.</p><p>Kwame<br>18K Intelligence</p>`,
           ),
@@ -78,7 +82,7 @@ export async function POST(request: Request) {
           html: layout(
             `${hey}<p>Thanks for buying <b>${esc(item.name)}</b>. Here's your access. Keep this email: the link is yours for life, including future updates.</p>
 ${link ? button(link, `Open ${item.name}`) : "<p>Your access link is on its way in a separate email.</p>"}
-<p>Questions or stuck on something? Just reply to this email.</p><p>Kwame<br>18K Intelligence</p>`,
+${agreed ? `<p>When you paid, you agreed that access starts now and your 14-day right to cancel ends. If it doesn't work and I can't fix it, you still get a full refund (see the ${policy}).</p>\n` : ""}<p>Questions or stuck on something? Just reply to this email.</p><p>Kwame<br>18K Intelligence</p>`,
           ),
         },
   );
