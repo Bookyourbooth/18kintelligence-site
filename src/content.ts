@@ -146,8 +146,8 @@ export const site = {
   ] as { value: string; label: string; period: string; proof: string }[],
   /** Looping clips of real posts. Each tile opens the post on Instagram. */
   videos: [
-    { title: "A 7‑second reel that reached the most people", tag: "280,776 views", src: "/work/reels/reach.mp4", poster: "/work/reach.jpg", href: "https://www.instagram.com/reel/DZ5alo8M8sv/" },
     { title: "How I made my first client £10,000 in less than 30 days", tag: "Client story", src: "/work/reels/ten-k.mp4", poster: "/work/ten-k.jpg", href: "https://www.instagram.com/reel/DgfgvQyIucw/" },
+    { title: "A 7‑second reel that reached the most people", tag: "280,776 views", src: "/work/reels/reach.mp4", poster: "/work/reach.jpg", href: "https://www.instagram.com/reel/DZ5alo8M8sv/" },
     // From Kwame's Insights screenshots, 14 Dec 2026 at 17:26-17:28. Views include 238 from Facebook;
     // shares are the reel's own share count (Insights shows "--"). A snapshot: these don't update themselves.
     {
