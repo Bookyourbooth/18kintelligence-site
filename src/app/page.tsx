@@ -10,6 +10,7 @@ import { ContactForm } from "@/components/contact-form";
 import { CookieSettingsButton } from "@/components/cookie-consent";
 import { Reels } from "@/components/reels";
 import { Journey } from "@/components/journey";
+import { OpenOnHash } from "@/components/open-on-hash";
 import { CURRENCY, dropPrice, formatMoney, formatPrice, journey, kitItems, site } from "@/content";
 import { bookingSrc } from "@/lib/booking";
 import { accessUrl } from "@/lib/server";
@@ -308,66 +309,90 @@ export default function Home() {
                     drops.
                   </p>
                 </div>
+                {/* Each pack is one closed row: its name and where it stands; tap it to read what it is (and, for the guide, to pre-order). */}
                 <ul className="ln-list">
                   {drops.map((d) => (
-                    <li id={d.slug} key={d.slug} className="drop">
-                      <div>
-                        <b>{d.name}</b>
-                        <span className="kind">
-                          {d.kind}, {d.preorder ? d.when : d.ready ? "Out now" : "Nearly ready"}
-                        </span>
-                      </div>
-                      <p>{d.summary}</p>
-                      {d.preorder ? (
-                        <p className="drop-offer">
-                          <b>{formatMoney(d.preorderPrice, d.currency)}</b> to pre-order. That&apos;s a special discounted price. It goes up to{" "}
-                          {formatMoney(d.fullPrice, d.currency)} on the day it drops.
-                        </p>
-                      ) : d.ready ? (
-                        <p className="drop-offer">
-                          <b>{formatMoney(d.amount, d.currency)}</b>. Your access link comes by email straight after you pay.
-                        </p>
-                      ) : (
-                        <p className="drop-offer">Join the waitlist and I&apos;ll email you the moment it&apos;s ready.</p>
-                      )}
-                      {d.ready && (
-                        <div className="drop-buy">
-                          <BuyButton
-                            slug={d.slug}
-                            name={d.name}
-                            value={d.amount / 100}
-                            currency={d.currency}
-                            label={`${d.preorder ? "Pre-order" : "Buy"} for ${formatMoney(d.amount, d.currency)}`}
-                          />
-                          <small>
-                            {d.preorder ? `Pay by card through Stripe. I'll email it to you on ${d.day}, and you can get a full refund until then.` : "Pay by card through Stripe."}{" "}
-                            <a href="/refunds">Refunds</a>
-                          </small>
+                    <li id={d.slug} key={d.slug}>
+                      <details className="pack">
+                        <summary>
+                          <span className="pack-name">
+                            <b>{d.name}</b>
+                          </span>
+                          <span className={d.ready ? "pack-status on" : "pack-status"}>
+                            {d.preorder ? `Pre-order ${formatMoney(d.amount, d.currency)}` : d.ready ? "Out now" : "Nearly ready"}
+                          </span>
+                        </summary>
+                        <div className="pack-body">
+                          <span className="kind">
+                            {d.kind}, {d.preorder ? d.when : d.ready ? "Out now" : "Nearly ready"}
+                          </span>
+                          <p>{d.summary}</p>
+                          {d.preorder ? (
+                            <p className="drop-offer">
+                              <b>{formatMoney(d.preorderPrice, d.currency)}</b> to pre-order. That&apos;s a special discounted price. It goes up to{" "}
+                              {formatMoney(d.fullPrice, d.currency)} on the day it drops.
+                            </p>
+                          ) : d.ready ? (
+                            <p className="drop-offer">
+                              <b>{formatMoney(d.amount, d.currency)}</b>. Your access link comes by email straight after you pay.
+                            </p>
+                          ) : (
+                            <p className="drop-offer">Join the waitlist and I&apos;ll email you the moment it&apos;s ready.</p>
+                          )}
+                          {d.ready && (
+                            <div className="drop-buy">
+                              <BuyButton
+                                slug={d.slug}
+                                name={d.name}
+                                value={d.amount / 100}
+                                currency={d.currency}
+                                label={`${d.preorder ? "Pre-order" : "Buy"} for ${formatMoney(d.amount, d.currency)}`}
+                              />
+                              <small>
+                                {d.preorder ? `Pay by card through Stripe. I'll email it to you on ${d.day}, and you can get a full refund until then.` : "Pay by card through Stripe."}{" "}
+                                <a href="/refunds">Refunds</a>
+                              </small>
+                            </div>
+                          )}
                         </div>
-                      )}
+                      </details>
                     </li>
                   ))}
                   {coming.map((p) => (
                     <li id={p.slug} key={p.slug}>
-                      <div>
-                        <b>{p.name}</b>
-                        {p.flagship && (
-                          <span className="hallmark">
-                            <span>750</span>
-                            <span>Flagship</span>
+                      <details className="pack">
+                        <summary>
+                          <span className="pack-name">
+                            <b>{p.name}</b>
+                            {p.flagship && (
+                              <span className="hallmark">
+                                <span>750</span>
+                                <span>Flagship</span>
+                              </span>
+                            )}
                           </span>
-                        )}
-                        <span className="kind">{[p.kind, ...p.meta].join(", ")}</span>
-                      </div>
-                      <p>{p.summary}</p>
+                          <span className="pack-status">Coming soon</span>
+                        </summary>
+                        <div className="pack-body">
+                          <span className="kind">{[p.kind, ...p.meta].join(", ")}</span>
+                          <p>{p.summary}</p>
+                        </div>
+                      </details>
                     </li>
                   ))}
                   <li id="community">
-                    <div>
-                      <b>The 18K Club</b>
-                      <span className="kind">Community</span>
-                    </div>
-                    <p>Monthly live build sessions, feedback on your content, sites and apps, and early access to every pack.</p>
+                    <details className="pack">
+                      <summary>
+                        <span className="pack-name">
+                          <b>The 18K Club</b>
+                        </span>
+                        <span className="pack-status">Coming soon</span>
+                      </summary>
+                      <div className="pack-body">
+                        <span className="kind">Community</span>
+                        <p>Monthly live build sessions, feedback on your content, sites and apps, and early access to every pack.</p>
+                      </div>
+                    </details>
                   </li>
                 </ul>
                 <CaptureForm
@@ -590,6 +615,7 @@ export default function Home() {
       </footer>
 
       <BookSheet />
+      <OpenOnHash />
       <MobileBar />
     </>
   );

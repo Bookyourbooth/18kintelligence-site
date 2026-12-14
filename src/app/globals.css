@@ -334,30 +334,39 @@ section { padding-block: var(--sec); }
 .ln-head { display: grid; gap: 8px; }
 .ln-head h3 { font: 500 var(--step-body)/1.3 var(--body); letter-spacing: 0; color: var(--mute); }
 .ln-head p { color: var(--mute); max-width: 52ch; }
-.ln-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
-.ln-list > li { display: grid; gap: 4px; scroll-margin-top: 96px; }
-.ln-list > li > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
-.ln-list b { font: 500 var(--step-lead)/1.25 var(--body); letter-spacing: -.012em; }
-.ln-list .hallmark { align-self: center; }
-.ln-list .kind { margin-left: auto; }
-.ln-list p { color: var(--mute); max-width: 56ch; }
-/* A drop with a date: its pre-order price in gold, the one lit thing in the list. */
-.ln-list .drop-offer { color: var(--ink); }
-.ln-list .drop-offer b { font: 800 1.15rem/1 var(--display); color: var(--gold); letter-spacing: -.02em; }
-.ln-list > li > .drop-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 8px; }
-@media (min-width: 901px) { .ln-list > li > .drop-buy { grid-column: 7 / -1; } }
+.ln-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ln-list > li { scroll-margin-top: 96px; }
+/* Each pack: one closed row on its own raised tone, opened in place like the FAQ. */
+.pack { border-radius: var(--r); background: var(--raise); transition: background-color var(--t-fast) var(--ease); }
+.pack:hover, .pack[open] { background: var(--raise-2); }
+.pack summary { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 14px 18px; list-style: none; cursor: pointer; border-radius: var(--r); }
+.pack summary::-webkit-details-marker { display: none; }
+.pack summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-top: -4px; border-right: 1.5px solid var(--mute); border-bottom: 1.5px solid var(--mute); transform: rotate(45deg); transition: transform var(--t) var(--ease); }
+.pack[open] summary::after { transform: translateY(5px) rotate(-135deg); }
+.pack summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.pack-name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-width: 0; }
+.pack-name b { font: 500 var(--step-lead)/1.25 var(--body); letter-spacing: -.012em; }
+.pack-status { margin-left: auto; flex: none; font-size: var(--step-small); color: var(--mute); text-align: right; }
+/* The one thing in the list you can buy now: its status in gold. */
+.pack-status.on { color: var(--gold); font-weight: 600; }
+.pack-body { display: grid; gap: 10px; padding: 0 18px 20px; }
+.pack-body p { color: var(--mute); max-width: 56ch; }
+.pack-body .drop-offer { color: var(--ink); }
+.pack-body .drop-offer b { font: 800 1.15rem/1 var(--display); color: var(--gold); letter-spacing: -.02em; }
+.pack-body .drop-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 4px; }
 .drop-buy small { color: var(--mute); font-size: var(--step-small); max-width: 32ch; }
 .drop-buy .buy-msg:empty { display: none; }
 @media (max-width: 900px) { .learn-kit, .learn-next { grid-column: 1 / -1; } }
-/* Wide screens: the kit is one full-width band; what's on the way reads as a ledger, names left, descriptions right. */
+/* Wide screens: the kit is one full-width band; what's on the way is two columns of closed rows. */
 @media (min-width: 901px) {
   .learn { row-gap: clamp(48px, 5vw, 72px); }
   .learn-kit { grid-column: 1 / -1; }
   .learn-next { grid-column: 1 / -1; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 28px; }
   .ln-head, .ln-list { grid-column: 1 / -1; }
-  .ln-head, .ln-list > li { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; }
-  .ln-head > h3, .ln-list > li > div { grid-column: 1 / span 5; }
-  .ln-head > p, .ln-list > li > p { grid-column: 7 / -1; }
+  .ln-head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; }
+  .ln-head > h3 { grid-column: 1 / span 5; }
+  .ln-head > p { grid-column: 7 / -1; }
+  .ln-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .learn-next > .capture { grid-column: 7 / -1; }
 }
 /* The kit's text and form sit side by side only once the form's column can hold the field and the button on one line. */
@@ -700,7 +709,7 @@ html:has(.book-sheet[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, .btn.au svg, .chip span, .chip span::before, .reel h3, .sc-became, .sl-dot, .faq details, .faq summary::after, .reel-more summary, .reel-more summary::after, .mbar, .mbar.away, .bs-frame iframe, .bs-close { transition: none; }
+  .btn, .btn.au svg, .chip span, .chip span::before, .reel h3, .sc-became, .sl-dot, .faq details, .faq summary::after, .pack, .pack summary::after, .reel-more summary, .reel-more summary::after, .mbar, .mbar.away, .bs-frame iframe, .bs-close { transition: none; }
   .book-sheet[open] { animation: none; }
   .btn.au:hover svg { transform: none; }
 }
