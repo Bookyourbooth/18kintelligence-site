@@ -227,7 +227,17 @@ section { padding-block: var(--sec); }
 .figure .text-link { font-size: var(--step-small); color: var(--mute); }
 @media (max-width: 900px) { .proof-top .sec-head, .figure { grid-column: 1 / -1; } }
 .reels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
-.reel { display: grid; gap: 6px; align-content: start; color: inherit; text-decoration: none; }
+.reel-item, .reel { display: grid; gap: 6px; align-content: start; color: inherit; text-decoration: none; }
+.reel-item { gap: 18px; }
+.reel-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; font-size: var(--step-small); line-height: 1.35; color: var(--mute); font-variant-numeric: lining-nums tabular-nums; }
+.reel-stats b { font-weight: 500; color: var(--ink); }
+.reel-receipts { display: grid; gap: 8px; }
+.reel-receipts small { font-size: var(--step-small); color: var(--mute); }
+.reel-receipts > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.reel-receipts a { display: block; aspect-ratio: 9 / 16; overflow: hidden; border-radius: var(--r); background: var(--raise); }
+.reel-receipts img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: opacity var(--t-fast) var(--ease); }
+.reel-receipts a:hover img { opacity: .82; }
+.reel-receipts a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .reel-frame { display: block; aspect-ratio: 9 / 16; border-radius: var(--r); overflow: hidden; background: var(--raise); margin-bottom: 8px; }
 .reel video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .reel-meta { font-size: var(--step-small); color: var(--mute); font-variant-numeric: lining-nums tabular-nums; }
@@ -235,7 +245,7 @@ section { padding-block: var(--sec); }
 .reel:hover h3 { text-decoration-color: var(--ink); }
 .reel:focus-visible { outline: none; }
 .reel:focus-visible .reel-frame { outline: 2px solid var(--gold); outline-offset: 3px; }
-@media (max-width: 999px) { .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; } }
+@media (max-width: 999px) { .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; } .reel-stats { grid-template-columns: 1fr; } }
 .proof-more { margin-top: 40px; display: grid; gap: 8px; }
 .proof-more p { font-size: var(--step-lead); line-height: 1.45; max-width: 52ch; }
 .proof-more small { color: var(--mute); font-size: var(--step-small); }
