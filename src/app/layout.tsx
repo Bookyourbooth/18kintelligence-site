@@ -9,14 +9,14 @@ const sans = Geist({ subsets: ["latin"], variable: "--f-sans", display: "swap" }
 const serif = Source_Serif_4({ subsets: ["latin"], variable: "--f-serif", display: "swap", axes: ["opsz"], style: ["normal"] });
 
 const description =
-  "I'm Kwame, a growth partner for business owners. I plan your marketing and carry it out myself: I film it and build it with AI. Book a free 30-minute call, or learn it yourself with my free Starter Kit.";
+  "Learn the skills to grow a business from Kwame, a growth operator: building websites, apps and automations with AI, filmmaking, content, marketing and sales. Join the waitlist, get the free Starter Kit or book a free 30-minute call.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "Kwame, growth partner for business owners · 18K Intelligence", template: "%s · 18K Intelligence" },
+  title: { default: "18K Intelligence · Kwame, growth operator", template: "%s · 18K Intelligence" },
   description,
-  openGraph: { title: "I plan your marketing and carry it out myself", description, siteName: "18K Intelligence", type: "website" },
-  twitter: { card: "summary_large_image", title: "I plan your marketing and carry it out myself", description },
+  openGraph: { title: "18K Intelligence · Learn the skills to grow a business", description, siteName: "18K Intelligence", type: "website" },
+  twitter: { card: "summary_large_image", title: "18K Intelligence · Learn the skills to grow a business", description },
 };
 
 export const viewport: Viewport = { themeColor: "#0C0B0A", viewportFit: "cover" };
