@@ -407,6 +407,7 @@ const LISTS = {
   learn: "Free lesson",
   win: "Win application",
   shotlist: "Shot list pack",
+  roadmap: "AI roadmap pack",
 } as const;
 
 /**

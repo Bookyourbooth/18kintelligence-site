@@ -10,7 +10,7 @@
  * Google Drive or YouTube link. Until then the form still works. The email says the pack will follow, and
  * Kwame gets a note to send it by hand.
  *
- * TAGS. Every sign-up is saved in Resend with its page as `source`. Learners (system, edit, prompt, learn, shotlist) also
+ * TAGS. Every sign-up is saved in Resend with its page as `source`. Learners (system, edit, prompt, learn, shotlist, roadmap) also
  * join the "18K Intelligence list", the weekly email. Business owners (growth, win) don't: they hear about
  * working together instead. Once the segments below exist, each sign-up also joins its page's segment and its
  * audience's.
@@ -21,7 +21,7 @@ export type Copy = string | Todo;
 export const todo = (what: string): Todo => ({ todo: what });
 export const isTodo = (c: unknown): c is Todo => typeof c === "object" && c !== null && "todo" in c;
 
-export const FUNNEL_SLUGS = ["growth", "system", "edit", "prompt", "learn", "win", "shotlist"] as const;
+export const FUNNEL_SLUGS = ["growth", "system", "edit", "prompt", "learn", "win", "shotlist", "roadmap"] as const;
 export type FunnelSlug = (typeof FUNNEL_SLUGS)[number];
 export const isFunnelSlug = (s: unknown): s is FunnelSlug => typeof s === "string" && (FUNNEL_SLUGS as readonly string[]).includes(s);
 
@@ -293,6 +293,43 @@ export const funnels: Record<FunnelSlug, Funnel> = {
       href: "/#next",
     },
   },
+  // The pack is the free one-page AI roadmap (18kintelligence/roadmap-pack on Kwame's Mac, the dark phone version),
+  // for the ROADMAP comment on his AI basics video. Rebuild it there and copy it over public/packs/ai-roadmap.pdf.
+  roadmap: {
+    slug: "roadmap",
+    audience: "learner",
+    keyword: "ROADMAP",
+    title: "My free AI roadmap",
+    description: "Everything you need to know about building with AI, on one page. It opens straight away, and I'll email you a copy.",
+    stamp: "Free pack",
+    h1: "My free AI roadmap",
+    lede: OPENS_HERE,
+    fields: "basic",
+    button: "Send me the roadmap",
+    inside: {
+      heading: "What's in it",
+      items: [
+        "LLMs, skills, MCP servers, automation and agents, in the order to learn them",
+        "What each one is, in plain words, with an example",
+        "One thing to try first for each part",
+      ],
+    },
+    pack: {
+      name: "the AI roadmap",
+      url: "/packs/ai-roadmap.pdf",
+      open: "Open the AI roadmap",
+      missing: todo("The AI roadmap PDF."),
+      after: "Pick one part and try it this week. Tag me @18kscales when you build something. I want to see it.",
+      subject: "Your AI roadmap",
+    },
+    next: {
+      kind: "link",
+      heading: "Want to learn it properly?",
+      text: "I'm making packs and videos that teach every part of this. Join the waitlist and you'll hear first.",
+      button: "Join the waitlist",
+      href: "/#next",
+    },
+  },
 };
 
 export const WIN_NEEDS = { video: "Video marketing", software: "A software build", unsure: "Not sure yet" } as const;
@@ -303,7 +340,7 @@ export type WinNeed = keyof typeof WIN_NEEDS;
  * Learners who opt in also join the "18K Intelligence list" (RESEND_SEGMENT_ID). Business owners don't.
  */
 export const SEGMENTS: { page: Record<FunnelSlug, string>; audience: Record<Funnel["audience"], string>; waitlist: string } = {
-  page: { growth: "", system: "", edit: "", prompt: "", learn: "", win: "", shotlist: "" },
+  page: { growth: "", system: "", edit: "", prompt: "", learn: "", win: "", shotlist: "", roadmap: "" },
   audience: { business: "", learner: "" },
   waitlist: "",
 };
