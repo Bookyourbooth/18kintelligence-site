@@ -293,14 +293,14 @@ export const funnels: Record<FunnelSlug, Funnel> = {
       href: "/#next",
     },
   },
-  // The pack is the free one-page AI roadmap (18kintelligence/roadmap-pack on Kwame's Mac, the dark phone version),
+  // The pack is the free three-page AI roadmap (18kintelligence/roadmap-pack on Kwame's Mac, the dark phone version),
   // for the ROADMAP comment on his AI basics video. Rebuild it there and copy it over public/packs/ai-roadmap.pdf.
   roadmap: {
     slug: "roadmap",
     audience: "learner",
     keyword: "ROADMAP",
     title: "My free AI roadmap",
-    description: "Everything you need to know about building with AI, on one page. It opens straight away, and I'll email you a copy.",
+    description: "Everything you need to know to start building with AI, with how I use each part. It opens straight away, and I'll email you a copy.",
     stamp: "Free pack",
     h1: "My free AI roadmap",
     lede: OPENS_HERE,
@@ -310,8 +310,9 @@ export const funnels: Record<FunnelSlug, Funnel> = {
       heading: "What's in it",
       items: [
         "LLMs, skills, MCP servers, automation and agents, in the order to learn them",
-        "What each one is, in plain words, with an example",
-        "One thing to try first for each part",
+        "What each one is in plain words, and how I use it",
+        "Three steps to start, what to watch out for, and the tools with what they cost",
+        "A simple plan for your first five weeks",
       ],
     },
     pack: {
