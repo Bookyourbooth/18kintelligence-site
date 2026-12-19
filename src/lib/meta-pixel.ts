@@ -408,6 +408,7 @@ const LISTS = {
   win: "Win application",
   shotlist: "Shot list pack",
   roadmap: "AI roadmap pack",
+  content: "$39 content stack pack",
 } as const;
 
 /**
