@@ -28,6 +28,7 @@ const DONE: Record<FunnelSlug, string> = {
   win: "Application sent",
   shotlist: "Here's the shot list pack",
   roadmap: "Here's the AI roadmap",
+  content: "Here's the content stack",
 };
 
 const WHO = {
