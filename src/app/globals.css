@@ -143,8 +143,6 @@ html[data-book-away] .nav-book:hover { filter: brightness(1.06); }
   .hero-book { align-self: start; padding-bottom: clamp(32px, 6vh, 72px); }
   .hero-side { grid-column: 8 / -1; grid-row: 1 / span 2; display: flex; flex-direction: column; --bleed: calc(max(var(--margin), env(safe-area-inset-right, 0px)) + max(0px, (100vw - 2 * var(--margin) - var(--wrap)) / 2)); margin-right: calc(-1 * var(--bleed)); }
   .hero-media { position: relative; flex: 1 1 auto; min-height: 0; }
-  /* Docked to the bottom of the first screen until it reaches its place under the film, so the field shows on arrival. */
-  .hero-join { position: sticky; bottom: 0; z-index: 1; border-radius: 0; padding: clamp(20px, 2vw, 30px) calc(var(--bleed) + clamp(20px, 2vw, 32px)) clamp(22px, 2.2vw, 32px) clamp(20px, 2vw, 32px); }
   .hero-media video { position: absolute; inset: 0; }
 }
 @media (min-width: 901px) and (max-width: 1199px) {
@@ -156,45 +154,10 @@ html[data-book-away] .nav-book:hover { filter: brightness(1.06); }
   .hero-media { order: 4; grid-column: 1 / -1; justify-self: stretch; margin-inline: calc(-1 * max(var(--margin), env(safe-area-inset-left, 0px))); height: min(125vw, 78svh); }
   .hero-side { display: contents; }
   .hero-copy { order: 1; }
-  .hero-join { order: 2; grid-column: 1 / -1; margin-top: 24px; }
   .hero-book { order: 3; }
 }
 /* Short phones keep the button on the first screen. */
 @media (max-width: 600px) and (max-height: 700px) { .hs-more { display: none; } }
-
-/* The free pack in the hero: its pages, what it is, and one field. A raised panel, no lines. */
-.hero-join { background: var(--raise); border-radius: var(--r); padding: clamp(18px, 2vw, 26px); container-type: inline-size; }
-.hj-in { display: grid; grid-template-columns: clamp(80px, 24cqi, 136px) minmax(0, 1fr); gap: 16px clamp(16px, 4.5cqi, 26px); align-items: center; }
-.hj-pics { position: relative; aspect-ratio: 1 / 1.336; }
-.hj-pics img { position: absolute; width: 86%; height: auto; border-radius: 4px; transition: transform var(--t) var(--ease); }
-.hj-pics img:first-child { top: 0; right: 0; }
-/* The cover in front, cut out of the page behind by a gap in the panel's own tone. */
-.hj-pics img:last-child { bottom: 0; left: 0; outline: 3px solid var(--raise); }
-.hero-join:hover .hj-pics img:first-child { transform: translate(3px, -3px); }
-.hj-copy { display: grid; gap: 8px; }
-.hj-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-.hj-head h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.05; }
-.hj-copy p { color: var(--mute); max-width: 44ch; }
-.hj-in > .ps-form, .hj-in > .ps-done { grid-column: 1 / -1; }
-/* Wide enough: the pages stand beside both the words and the field. */
-@container (min-width: 470px) {
-  .hj-pics { grid-row: span 2; align-self: start; }
-  .hj-in > .ps-form, .hj-in > .ps-done { grid-column: 2; }
-}
-.ps-form { max-width: none; }
-.ps-form .capture-row input { background: var(--bg); }
-.ps-form .msg:empty { display: none; }
-.ps-done { display: grid; gap: 12px; }
-.ps-done p { color: var(--ink); }
-.ps-done p:focus { outline: none; }
-.ps-done b { font-weight: 500; overflow-wrap: anywhere; }
-.ps-open { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
-/* Narrow phones: the field, then the button, each the full width. */
-@media (max-width: 420px) {
-  .ps-form .capture-row { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .ps-open .btn { width: 100%; }
-}
-.pack-body .ps-form { margin-top: 6px; }
 
 /* The booking card: the one lit object on the first screen. */
 .book { position: relative; width: 100%; max-width: 720px; display: grid; gap: 20px; padding: clamp(20px, 2.2vw, 32px); background: var(--au); border-radius: var(--r); scroll-margin-top: calc(var(--nav) + 16px); }
@@ -750,7 +713,7 @@ html:has(.book-sheet[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, .btn.au svg, .chip span, .chip span::before, .reel h3, .sc-became, .sl-dot, .faq details, .faq summary::after, .pack, .pack summary::after, .hj-pics img, .reel-more summary, .reel-more summary::after, .mbar, .mbar.away, .bs-frame iframe, .bs-close { transition: none; }
+  .btn, .btn.au svg, .chip span, .chip span::before, .reel h3, .sc-became, .sl-dot, .faq details, .faq summary::after, .pack, .pack summary::after, .reel-more summary, .reel-more summary::after, .mbar, .mbar.away, .bs-frame iframe, .bs-close { transition: none; }
   .book-sheet[open] { animation: none; }
   .btn.au:hover svg { transform: none; }
 }

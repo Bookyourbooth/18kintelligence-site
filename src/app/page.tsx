@@ -11,7 +11,6 @@ import { CookieSettingsButton } from "@/components/cookie-consent";
 import { Reels } from "@/components/reels";
 import { Journey } from "@/components/journey";
 import { OpenOnHash } from "@/components/open-on-hash";
-import { PackSignup } from "@/components/pack-signup";
 import { CURRENCY, dropPrice, formatMoney, formatPrice, journey, kitItems, site } from "@/content";
 import { bookingSrc } from "@/lib/booking";
 import { accessUrl } from "@/lib/server";
@@ -67,11 +66,6 @@ export default function Home() {
     { label: "FAQ", href: "#faq" },
   ];
   const sections = menu.filter((l) => l.href !== "#faq");
-  const packNote = (
-    <>
-      You&apos;ll also hear first when each pack and video drops. Unsubscribe anytime. <a href="/privacy">Privacy</a>
-    </>
-  );
 
   return (
     <>
@@ -122,27 +116,9 @@ export default function Home() {
                 <KitLink className="text-link">Want to learn it yourself? Join the waitlist</KitLink>
               </p>
             </div>
-            {/* Wide screens: the film with the free pack under it. Phones: the pack comes before the call, the film after. */}
+            {/* Wide screens: the film beside the call. Phones: the film comes after it. */}
             <div className="hero-side">
               <HeroMedia />
-              <section className="hero-join" aria-labelledby="join-h">
-                <div className="hj-in">
-                  <div className="hj-pics" aria-hidden="true">
-                    <img src="/packs/shot-list-pack-p3.jpg" alt="" width={320} height={453} decoding="async" />
-                    <img src="/packs/shot-list-pack-cover.jpg" alt="" width={320} height={453} decoding="async" />
-                  </div>
-                  <div className="hj-copy">
-                    <div className="hj-head">
-                      <h2 id="join-h">The shot list pack</h2>
-                      <span className="hallmark">
-                        <span>Free</span>
-                      </span>
-                    </div>
-                    <p>The 50 shots I use on client jobs, each with a picture. Join my newsletter and I&apos;ll send it straight over.</p>
-                  </div>
-                  <PackSignup id="hero-email" note={packNote} />
-                </div>
-              </section>
             </div>
           </div>
         </div>
@@ -338,24 +314,6 @@ export default function Home() {
                 </div>
                 {/* Each pack is one closed row: its name and where it stands; tap it to read what it is (and, for the guide, to pre-order). */}
                 <ul className="ln-list">
-                  <li id="shot-list-pack">
-                    <details className="pack">
-                      <summary>
-                        <span className="pack-name">
-                          <b>Shot list pack</b>
-                        </span>
-                        <span className="pack-status on">Free</span>
-                      </summary>
-                      <div className="pack-body">
-                        <span className="kind">PDF, 12 pages</span>
-                        <p>
-                          The 50 shots I use on client jobs, each with a picture, plus a real chauffeur job shot by shot. Use it with your phone or a
-                          camera.
-                        </p>
-                        <PackSignup id="pack-email" note={packNote} />
-                      </div>
-                    </details>
-                  </li>
                   {drops.map((d) => (
                     <li id={d.slug} key={d.slug}>
                       <details className="pack">

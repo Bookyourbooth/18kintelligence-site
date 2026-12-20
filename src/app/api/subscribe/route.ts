@@ -73,8 +73,7 @@ ${kitUrl ? button(kitUrl, "Get the kit") : "<p>I'll send your download link in a
 } as const;
 
 /**
- * Email-list signups. The hero and Packs "Shot list pack" forms send the free pack and join the list (the newsletter, and word
- * when each pack drops). The "On the way" form is the waitlist (the same, with the Starter Kit); the kit form is the kit. "courses", "newsletter" and "early" are older forms, kept so a cached page still works.
+ * Email-list signups. "shotlist" was the home page's free pack form, taken off in December 2026 and kept so a cached page still works. The "On the way" form is the waitlist (the same, with the Starter Kit); the kit form is the kit. "courses", "newsletter" and "early" are older forms, kept so a cached page still works.
  */
 export async function POST(request: Request) {
   const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
