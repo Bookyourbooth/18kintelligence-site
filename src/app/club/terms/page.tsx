@@ -12,6 +12,8 @@ const money = (pence: number) => formatMoney(pence, club.currency);
 /** Stripe Checkout links here from the box people tick before paying (lib/club). Keep it in step with src/club.ts. */
 export default function ClubTerms() {
   const [main, oneToOne] = club.plans;
+  /** UK sellers have to give customers a business address. Set by Kwame in Hostinger, never written in the code. */
+  const address = (process.env.BUSINESS_ADDRESS ?? "").trim();
   return (
     <main className="gut">
       <div className="wrap page">
@@ -21,7 +23,7 @@ export default function ClubTerms() {
         <h1>Club terms</h1>
         <p>
           The 18K Club is run by Kwame Afrifah-Owusu, trading as 18K Intelligence. These terms are between you and me. They apply from the
-          day you join. Last updated 23 December 2026.
+          day you join.{address ? ` You can write to me at ${address}.` : ""} Last updated 23 December 2026.
         </p>
         <h2>What you get</h2>
         <p>

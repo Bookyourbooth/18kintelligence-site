@@ -78,6 +78,7 @@ child processes it would otherwise spawn. Don't remove it.
 
 - **Opening it:** set `ACCESS_URL_18K_CLUB` to the Telegram invite link (one that needs admin approval). Until it's set,
   the page shows the waitlist and checkout refuses. Remove it to stop new sign-ups; members aren't affected.
+- **Address:** set `BUSINESS_ADDRESS` at the same time. UK sellers have to give one, and the terms show it.
 - **Prices** are made in Stripe the first time each one is used, so there's nothing to set up there. Changing a price in
   `src/club.ts` makes a new one and leaves existing members on theirs.
 - **Places:** the first 30 who pay get the founding price, counted in Stripe. People who leave still count. One-to-one
