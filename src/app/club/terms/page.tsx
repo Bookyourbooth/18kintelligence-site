@@ -96,8 +96,8 @@ export default function ClubTerms() {
         </p>
         <h2>Results</h2>
         <p>
-          I teach the tools and systems I use in my own work. What you get out of them comes down to you putting in the work and following
-          my teaching. Nothing in the Club is legal, tax or investment advice.
+          I can show you the right tools and systems to make money and scale. Ultimately it comes down to you, though. You have to put in the
+          work and follow my teaching to make it work. Nothing in the Club is legal, tax or investment advice.
         </p>
         <h2>If I change something</h2>
         <p>
