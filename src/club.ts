@@ -13,8 +13,6 @@ export type ClubPlan = {
   name: string;
   /** Pence a month. */
   price: number;
-  /** Days free before the first payment. 0 means they pay when they join. */
-  freeDays: number;
   summary: string;
 };
 
@@ -25,23 +23,19 @@ export const club = {
   standardPrice: 7900,
   /** One-to-one members at any one time. Each gets an hour of Kwame's month. */
   oneToOnePlaces: 5,
-  /** Full refund within this many days of the first payment. Covers the UK's 14-day right to cancel. */
+  /** Full refund within this many days of joining. Covers the UK's 14-day right to cancel. */
   refundDays: 14,
-  /** How long before a free month ends the reminder email goes. The page and the terms promise it. */
-  reminderDays: 7,
   plans: [
     {
       slug: "18k-club",
       name: "The 18K Club",
       price: 4900,
-      freeDays: 30,
       summary: "Three live sessions a month, a London meetup, and the private group where you get my feedback.",
     },
     {
       slug: "18k-club-one-to-one",
       name: "The 18K Club + one to one",
       price: 19900,
-      freeDays: 0,
       summary: "Everything in the Club, plus one 60-minute call a month with me, just on what you're working on.",
     },
   ] as ClubPlan[],

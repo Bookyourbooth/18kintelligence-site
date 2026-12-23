@@ -7,7 +7,7 @@ import { formatMoney } from "@/content";
 import { clubOffer, clubOpen } from "@/lib/club";
 
 const description =
-  "Learn to build with AI, film, edit, market and sell with Kwame: three live sessions a month, a London meetup and a private group for feedback on your work. Your first month is free.";
+  "Learn to build with AI, film, edit, market and sell with Kwame: three live sessions a month, a London meetup and a private group for feedback on your work.";
 
 export const metadata: Metadata = {
   title: "The 18K Club",
@@ -42,8 +42,7 @@ export default async function Club() {
               <p className="lede">Learn to build with AI, film, edit, market and sell with me, live, every month.</p>
               <div className="club-offer">
                 <p className="club-price">
-                  <b>First month free</b>
-                  <span>Then {money(offer.amount)} a month</span>
+                  <b>{money(offer.amount)}</b> a month
                 </p>
                 <p>
                   {offer.founding
@@ -53,11 +52,10 @@ export default async function Club() {
                 {open ? (
                   <>
                     <div className="club-buy">
-                      <BuyButton slug={main.slug} name={main.name} value={offer.amount / 100} currency={club.currency} label="Start your free month" />
+                      <BuyButton slug={main.slug} name={main.name} value={offer.amount / 100} currency={club.currency} label={`Join for ${money(offer.amount)} a month`} />
                     </div>
                     <small>
-                      You add a card, and nothing is taken for {main.freeDays} days. I&apos;ll email you {club.reminderDays} days before the first
-                      payment. Cancel online before that payment and you pay nothing. <a href="/club/terms">Terms</a>
+                      Cancel online any time. Full refund within {club.refundDays} days. <a href="/club/terms">Terms</a>
                     </small>
                   </>
                 ) : (
@@ -145,8 +143,7 @@ export default async function Club() {
             <div>
               <h2 id="club-1">Want me one to one?</h2>
               <p>
-                {oneToOne.summary} We pick the time together. I keep this to {club.oneToOnePlaces} people so I can do it properly. The free
-                month is for the Club on its own, so this one starts with your first payment.
+                {oneToOne.summary} We pick the time together. I keep this to {club.oneToOnePlaces} people so I can do it properly.
               </p>
             </div>
             <div className="club-one-buy">
@@ -169,13 +166,6 @@ export default async function Club() {
                 <p>Yes. You don&apos;t need to have written code or edited a video before. You&apos;ll want a laptop for the build sessions, and your phone is fine for filming.</p>
               </details>
               <details>
-                <summary>Do I pay anything when I join?</summary>
-                <p>
-                  Not for the Club. You add a card, and the first {money(offer.amount)} comes out {main.freeDays} days later. I&apos;ll email you{" "}
-                  {club.reminderDays} days before that. Cancel online before it&apos;s due and you pay nothing. It&apos;s one free month each.
-                </p>
-              </details>
-              <details>
                 <summary>Do I need to pay for any tools?</summary>
                 <p>For building with AI I use Claude Code, which needs a paid Claude plan. You can watch the first build and decide after. You don&apos;t have to buy anything else to take part.</p>
               </details>
@@ -191,12 +181,12 @@ export default async function Club() {
                 <summary>How do I cancel?</summary>
                 <p>
                   <a href="/club/manage">Go to your membership page</a>, sign in with your email and press cancel. You keep access until the end
-                  of your free month, or of the month you&apos;ve paid for. If you get stuck, reply to your welcome email and I&apos;ll do it for you.
+                  of the month you&apos;ve paid for. If you get stuck, reply to your welcome email and I&apos;ll do it for you.
                 </p>
               </details>
               <details>
                 <summary>What if it isn&apos;t for me?</summary>
-                <p>Cancel in your free month and you pay nothing. If you&apos;ve paid, reply to your welcome email within {club.refundDays} days of your first payment and I&apos;ll refund you in full. You don&apos;t need to give a reason.</p>
+                <p>Reply to your welcome email within {club.refundDays} days of joining and I&apos;ll refund you in full. You don&apos;t need to give a reason.</p>
               </details>
               <details>
                 <summary>Will I make money from this?</summary>

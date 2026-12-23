@@ -730,8 +730,6 @@ html:has(.book-sheet[open]) { overflow: hidden; }
 .club-offer small { color: var(--mute); font-size: var(--step-small); }
 .club-price { color: var(--mute); }
 .club-price b { font: 400 var(--step-head)/1 var(--serif); letter-spacing: -.015em; color: var(--ink); }
-.club-offer .club-price { display: grid; gap: 6px; }
-.club-price span { font-size: var(--step-lead); color: var(--ink); }
 .club-buy { display: grid; gap: 8px; justify-items: start; }
 .club .buy-msg:empty { display: none; }
 .club-list { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
