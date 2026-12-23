@@ -53,7 +53,7 @@ export default async function Club() {
                     </p>
                   </>
                 ) : (
-                  <p>It&apos;s a paid monthly membership. I&apos;ll tell you the price before you pay anything.</p>
+                  <p>{club.feeNote}</p>
                 )}
                 {cards ? (
                   <>
@@ -196,7 +196,11 @@ export default async function Club() {
               {!club.payments && (
                 <details>
                   <summary>How do I pay?</summary>
-                  <p>Not on this page. I&apos;ll message you about payment myself once you&apos;ve joined.</p>
+                  <p>
+                    {showsPrice()
+                      ? "Not on this page. I'll message you about payment myself once you've joined."
+                      : "Not on this page. Once I've announced the monthly fee, I'll message you about how to pay."}
+                  </p>
                 </details>
               )}
               <details id="cancel">

@@ -43,11 +43,11 @@ export default function ClubTerms() {
         <p>
           {showsPrice()
             ? `The Club is ${money(main.price)} a month for the first ${club.foundingPlaces} members and ${money(club.standardPrice)} a month for people who join after that. The Club with one to one is ${money(oneToOne.price)} a month.`
-            : "The Club is a paid monthly membership, and so is the Club with one to one. I'll tell you the price before you pay anything."}{" "}
+            : `${club.feeNote} That goes for the Club with one to one too.`}{" "}
           {club.payments
             ? "You pay by card through Stripe when you join, then on the same date every month until you cancel."
             : "You don't pay on this site. I'll message you myself about when and how to pay, and nothing is taken without you paying it."}{" "}
-          The price you join at stays the same for as long as your membership runs without a break.
+          The price you {showsPrice() ? "join" : "start"} at stays the same for as long as your membership runs without a break.
         </p>
         <h2>Cancelling</h2>
         <p>

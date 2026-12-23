@@ -22,10 +22,11 @@ export const club = {
    */
   payments: false as boolean,
   /**
-   * Whether the site says what the Club costs. Off for now: Kwame tells each person the price himself. Read it through
-   * `showsPrice()`, because prices always show once people can pay by card.
+   * Whether the site says what the Club costs. Off for now: the pages and the welcome email say `feeNote` instead, and
+   * Kwame announces the fee himself. Read it through `showsPrice()`, because prices always show once people can pay by card.
    */
   showPrices: false as boolean,
+  feeNote: "There will be a monthly fee to be part of the group. I'll announce it when the time is right.",
   currency: "gbp",
   /** The first members pay the founding price for as long as they stay. After that, new members pay `standardPrice`. */
   foundingPlaces: 30,
