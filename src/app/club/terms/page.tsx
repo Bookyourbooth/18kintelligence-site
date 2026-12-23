@@ -34,8 +34,11 @@ export default function ClubTerms() {
         <h2>What you get</h2>
         <p>
           Each month: three live online sessions of about an hour, recordings of them, a meetup in London, and a place in the private Telegram
-          group, where I give feedback every Tuesday and Friday. You also get new packs before they go on the site. Paid packs aren&apos;t
-          included.
+          group, where I give feedback every Tuesday and Friday.
+        </p>
+        <p>
+          While you&apos;re a member you also get all my courses and packs for free, including the ones I sell. New packs come to you before they go
+          on the site.
         </p>
         <p>
           One to one is everything in the Club, plus {club.oneToOne.calls} with me each month on video, at times we agree. Calls you don&apos;t
