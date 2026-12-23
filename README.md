@@ -82,6 +82,8 @@ next dates, and the first link in the menu. All three send people to `/club`.
 - **Joining is by email for now** (`payments: false` in `src/club.ts`). The form sends the person what happens next and the
   January dates, tells Kwame, and saves them to the list. Nothing on the page asks for a card, and Kwame sorts payment with
   each member himself. Founding places aren't counted while it's off, so keep count by hand.
+- **Prices are off the site for now** (`showPrices: false` in `src/club.ts`). Kwame tells each person the price himself. Set
+  it to `true` to show them again on the home page, `/club` and the terms. They always show when `payments` is on.
 - **Telegram link:** set `ACCESS_URL_18K_CLUB` to the group's invite link (one that needs admin approval) and the welcome
   email carries it. Until then the email says Kwame will send the link himself.
 - **Taking cards on the page:** set `payments: true`, `ACCESS_URL_18K_CLUB` and `BUSINESS_ADDRESS` (UK sellers have to give

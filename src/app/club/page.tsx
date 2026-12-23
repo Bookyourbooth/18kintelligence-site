@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { club } from "@/club";
+import { club, showsPrice } from "@/club";
 import { BuyButton } from "@/components/buy-button";
 import { CaptureForm } from "@/components/capture-form";
 import { CookieSettingsButton } from "@/components/cookie-consent";
@@ -41,14 +41,20 @@ export default async function Club() {
               <h1 id="club-h">The 18K Club</h1>
               <p className="lede">Learn to build with AI, film, edit, market and sell with me, live, every month.</p>
               <div className="club-offer">
-                <p className="club-price">
-                  <b>{money(offer.amount)}</b> a month
-                </p>
-                <p>
-                  {offer.founding
-                    ? `That's the price for the first ${club.foundingPlaces} members, and it stays ${money(offer.amount)} for as long as you're in. After that it's ${money(club.standardPrice)}.`
-                    : "Your price stays the same for as long as you're a member."}
-                </p>
+                {showsPrice() ? (
+                  <>
+                    <p className="club-price">
+                      <b>{money(offer.amount)}</b> a month
+                    </p>
+                    <p>
+                      {offer.founding
+                        ? `That's the price for the first ${club.foundingPlaces} members, and it stays ${money(offer.amount)} for as long as you're in. After that it's ${money(club.standardPrice)}.`
+                        : "Your price stays the same for as long as you're a member."}
+                    </p>
+                  </>
+                ) : (
+                  <p>It&apos;s a paid monthly membership. I&apos;ll tell you the price before you pay anything.</p>
+                )}
                 {cards ? (
                   <>
                     <div className="club-buy">
@@ -155,9 +161,11 @@ export default async function Club() {
               </p>
             </div>
             <div className="club-one-buy">
-              <p className="club-price">
-                <b>{money(oneToOne.price)}</b> a month
-              </p>
+              {showsPrice() && (
+                <p className="club-price">
+                  <b>{money(oneToOne.price)}</b> a month
+                </p>
+              )}
               {cards && offer.oneToOneOpen ? (
                 <BuyButton slug={oneToOne.slug} name={oneToOne.name} value={oneToOne.price / 100} currency={club.currency} label="Join with one to one" />
               ) : (

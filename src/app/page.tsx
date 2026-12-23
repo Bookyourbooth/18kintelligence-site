@@ -11,7 +11,7 @@ import { CookieSettingsButton } from "@/components/cookie-consent";
 import { Reels } from "@/components/reels";
 import { Journey } from "@/components/journey";
 import { OpenOnHash } from "@/components/open-on-hash";
-import { club } from "@/club";
+import { club, showsPrice } from "@/club";
 import { CURRENCY, dropPrice, formatMoney, formatPrice, journey, kitItems, site } from "@/content";
 import { bookingSrc } from "@/lib/booking";
 import { clubOffer, clubOpen, comingUp } from "@/lib/club";
@@ -52,7 +52,7 @@ export default async function Home() {
   const live = site.products.filter((p) => p.live);
   const clubIsOpen = clubOpen();
   const { amount: clubAmount, founding } = await clubOffer();
-  const clubPrice = formatMoney(clubAmount, club.currency);
+  const clubPrice = showsPrice() ? formatMoney(clubAmount, club.currency) : null;
   const sessions = comingUp();
   const coming = site.products.filter((p) => !p.live);
   const kitList = listOf(kitItems().map((k) => k.phrase));
@@ -115,7 +115,7 @@ export default async function Home() {
               {clubIsOpen && (
                 <a className="club-row" href="/club">
                   <span>
-                    <b>The 18K Club is open</b> <span className="cr-line">Learn live with me for {clubPrice} a month.</span>
+                    <b>The 18K Club is open</b> <span className="cr-line">Learn live with me {clubPrice ? `for ${clubPrice} a month` : "every month"}.</span>
                   </span>
                   <span className="btn ink">Join</span>
                 </a>
@@ -139,21 +139,25 @@ export default async function Home() {
           </div>
         </div>
 
-        {/* The Club in full: what it is, what it costs and the next dates. Joining happens on /club. */}
+        {/* The Club in full: what it is, the price when it's shown, and the next dates. Joining happens on /club. */}
         {clubIsOpen && (
           <section id="club" className="gut" aria-labelledby="club-h">
             <div className="wrap club-band">
               <div className="cb-say">
                 <h2 id="club-h">Learn it live with me in the 18K Club</h2>
                 <p className="lede">Three live sessions a month, a London meetup, and a private group where I give you feedback on your work.</p>
-                <p className="club-price">
-                  <b>{clubPrice}</b> a month
-                </p>
-                <p className="cb-terms">
-                  {founding
-                    ? `That's the price for the first ${club.foundingPlaces} members, and it stays ${clubPrice} for as long as you're in. After that it's ${formatMoney(club.standardPrice, club.currency)}.`
-                    : "Your price stays the same for as long as you're a member."}
-                </p>
+                {clubPrice && (
+                  <>
+                    <p className="club-price">
+                      <b>{clubPrice}</b> a month
+                    </p>
+                    <p className="cb-terms">
+                      {founding
+                        ? `That's the price for the first ${club.foundingPlaces} members, and it stays ${clubPrice} for as long as you're in. After that it's ${formatMoney(club.standardPrice, club.currency)}.`
+                        : "Your price stays the same for as long as you're a member."}
+                    </p>
+                  </>
+                )}
                 <a className="btn ink" href="/club">
                   Join the Club
                 </a>

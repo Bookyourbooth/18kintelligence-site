@@ -21,6 +21,11 @@ export const club = {
    * To open it: set this to true and check the terms, the webhook's events in Stripe and BUSINESS_ADDRESS (README).
    */
   payments: false as boolean,
+  /**
+   * Whether the site says what the Club costs. Off for now: Kwame tells each person the price himself. Read it through
+   * `showsPrice()`, because prices always show once people can pay by card.
+   */
+  showPrices: false as boolean,
   currency: "gbp",
   /** The first members pay the founding price for as long as they stay. After that, new members pay `standardPrice`. */
   foundingPlaces: 30,
@@ -91,5 +96,8 @@ export const club = {
     { month: "March", topic: "Marketing and sales", text: "Getting seen, turning viewers into customers, and closing them." },
   ],
 };
+
+/** Whether the pages say what the Club costs. */
+export const showsPrice = () => club.showPrices || club.payments;
 
 export const clubPlan = (slug: string): ClubPlan | undefined => club.plans.find((p) => p.slug === slug);
