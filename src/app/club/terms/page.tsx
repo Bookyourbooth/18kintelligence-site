@@ -96,7 +96,7 @@ export default function ClubTerms() {
         </p>
         <h2>Results</h2>
         <p>
-          I can show you the right tools and systems to make money and scale. Ultimately it comes down to you, though. You have to put in the
+          I can show you the right tools and systems to make money and scale. Ultimately it comes down to you, though. You have to be committed and consistent, put in the
           work and follow my teaching to make it work. Nothing in the Club is legal, tax or investment advice.
         </p>
         <h2>If I change something</h2>

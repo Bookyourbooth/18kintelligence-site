@@ -255,7 +255,7 @@ export default async function Club() {
               </details>
               <details>
                 <summary>Will I make money from this?</summary>
-                <p>I can show you the right tools and systems to make money and scale. Ultimately it comes down to you, though. You have to put in the work and follow my teaching to make it work.</p>
+                <p>I can show you the right tools and systems to make money and scale. Ultimately it comes down to you, though. You have to be committed and consistent, put in the work and follow my teaching to make it work.</p>
               </details>
             </div>
           </section>
