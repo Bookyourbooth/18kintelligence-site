@@ -81,11 +81,14 @@ child processes it would otherwise spawn. Don't remove it.
 - **Address:** set `BUSINESS_ADDRESS` at the same time. UK sellers have to give one, and the terms show it.
 - **Prices** are made in Stripe the first time each one is used, so there's nothing to set up there. Changing a price in
   `src/club.ts` makes a new one and leaves existing members on theirs.
-- **Places:** the first 30 who pay get the founding price, counted in Stripe. People who leave still count. One-to-one
-  places free up when someone leaves.
+- **Free month:** the Club's first 30 days are free (`freeDays` in `src/club.ts`; 0 turns it off). They add a card when
+  they join. The reminder 7 days before the first payment is scheduled in Resend as they join. One to one has none.
+- **Places:** the first 30 members get the founding price, counted in Stripe. Someone who leaves after a month they paid
+  for still counts; someone who leaves in the free month gives the place back. One-to-one places free up on leaving.
 - **Cancelling:** `/club/manage` sends members to Stripe's own page, set up on first use.
-- **Leavers:** add `customer.subscription.deleted` to the webhook's events in Stripe to get the "take them out of the
-  group" email. Without it, check Stripe for cancelled members by hand.
+- **Webhook:** in Stripe, add `invoice.paid` and `customer.subscription.deleted` to the endpoint's events. The first sends
+  the "14 days to change your mind" email when a free month turns into a payment, which UK rules ask for from 1 January
+  2027. The second sends the "take them out of the group" email. Add both before opening the Club.
 - **Dates:** each session leaves the page when it ends. Add the next month's before the last one goes.
 
 ## Cal.com

@@ -395,7 +395,7 @@ export default function Home() {
                       </summary>
                       <div className="pack-body">
                         <span className="kind">Community</span>
-                        <p>Three live sessions a month, a London meetup, a private group for feedback on your work, and early access to every pack.</p>
+                        <p>Three live sessions a month, a London meetup, a private group for feedback on your work, and early access to every pack. Your first month is free.</p>
                         <p>
                           <a href="/club">{clubIsOpen ? "See the Club and join" : "See what's in the Club"}</a>
                         </p>

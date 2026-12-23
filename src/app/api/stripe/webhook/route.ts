@@ -2,7 +2,7 @@ import { after } from "next/server";
 import type Stripe from "stripe";
 import { clubPlan } from "@/club";
 import { dropBySlug, formatMoney, productBySlug, site } from "@/content";
-import { clubJoined, clubLeft } from "@/lib/club";
+import { clubFirstPayment, clubJoined, clubLeft } from "@/lib/club";
 import { postToMeta, purchaseEvent } from "@/lib/meta-server";
 import { accessUrl, button, esc, layout, mailer, saveContact, stripe } from "@/lib/server";
 
@@ -33,10 +33,14 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid signature" }, { status: 400 });
   }
 
-  // Sent only if the endpoint in Stripe listens for it (README, "The 18K Club").
+  // These two are sent only if the endpoint in Stripe listens for them (README, "The 18K Club").
   if (event.type === "customer.subscription.deleted") {
     await clubLeft(event.data.object);
     return Response.json({ received: true });
+  }
+
+  if (event.type === "invoice.paid") {
+    return (await clubFirstPayment(event.data.object)) ? Response.json({ received: true }) : Response.json({ error: "First payment email failed" }, { status: 500 });
   }
 
   if (event.type !== "checkout.session.completed" && event.type !== "checkout.session.async_payment_succeeded") {
@@ -44,9 +48,11 @@ export async function POST(request: Request) {
   }
 
   const session = event.data.object as Stripe.Checkout.Session;
-  if (session.payment_status !== "paid") return Response.json({ received: true });
-
   const slug = session.metadata?.slug ?? "";
+  // A free month has nothing to pay today, which Stripe can report either way.
+  const settled = session.payment_status === "paid" || (Boolean(clubPlan(slug)) && session.payment_status === "no_payment_required");
+  if (!settled) return Response.json({ received: true });
+
   if (clubPlan(slug)) {
     // 500 so Stripe tries again, instead of a paying member never getting in.
     return (await clubJoined(session)) ? Response.json({ received: true }) : Response.json({ error: "Welcome email failed" }, { status: 500 });
