@@ -1,7 +1,7 @@
 import "server-only";
 import { revalidatePath } from "next/cache";
 import type Stripe from "stripe";
-import { club, clubPlan, type ClubPlan } from "@/club";
+import { club, clubPlan, showsPrice, type ClubPlan } from "@/club";
 import { formatMoney, site } from "@/content";
 import type { CheckoutResult } from "@/lib/checkout";
 import { postToMeta, purchaseEvent, saleMetadata } from "@/lib/meta-server";
@@ -31,7 +31,7 @@ export function clubEmail(): string {
   }<li>${link ? "Once you're in" : "When you're in"}, say hello in Introductions: who you are and the one thing you want to build or learn first. I'll reply with where I'd start.</li></ol>
 ${link ? button(link, "Ask to join the group") : ""}
 ${dates ? `<p>Put these in your diary (UK time):</p><ul style="padding-left:20px">${dates}</ul>` : ""}
-<p>You don't pay on the website. I'll message you about payment myself.</p>
+<p>${showsPrice() ? "You don't pay on the website. I'll message you about payment myself." : `${club.feeNote} You don't pay on the website. I'll message you about how to pay.`}</p>
 <p>Got a question? Reply to this email.</p><p>Kwame<br>18K Intelligence</p>`;
 }
 

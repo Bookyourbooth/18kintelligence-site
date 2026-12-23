@@ -11,9 +11,10 @@ import { CookieSettingsButton } from "@/components/cookie-consent";
 import { Reels } from "@/components/reels";
 import { Journey } from "@/components/journey";
 import { OpenOnHash } from "@/components/open-on-hash";
+import { club, showsPrice } from "@/club";
 import { CURRENCY, dropPrice, formatMoney, formatPrice, journey, kitItems, site } from "@/content";
 import { bookingSrc } from "@/lib/booking";
-import { clubOpen } from "@/lib/club";
+import { clubOffer, clubOpen, comingUp } from "@/lib/club";
 import { accessUrl } from "@/lib/server";
 
 /**
@@ -47,9 +48,12 @@ function FaqAsk({ className }: { className: string }) {
   );
 }
 
-export default function Home() {
+export default async function Home() {
   const live = site.products.filter((p) => p.live);
   const clubIsOpen = clubOpen();
+  const { amount: clubAmount, founding } = await clubOffer();
+  const clubPrice = showsPrice() ? formatMoney(clubAmount, club.currency) : null;
+  const sessions = comingUp();
   const coming = site.products.filter((p) => !p.live);
   const kitList = listOf(kitItems().map((k) => k.phrase));
   // Each drop: on pre-order before its day, then out (when there's an access link to send) or nearly ready.
@@ -59,8 +63,9 @@ export default function Home() {
   });
   const guide = drops.find((d) => d.slug === "shot-list-video-guide");
   const [reach] = site.stats;
-  // In page order. The phone menu also lists the FAQ; the desktop nav leaves it out to stay short.
+  // In page order, led by the Club while people can join it. The phone menu also lists the FAQ; the desktop nav leaves it out to stay short.
   const menu = [
+    ...(clubIsOpen ? [{ label: "18K Club", href: "/club" }] : []),
     { label: "How I work", href: "#how" },
     ...(site.videos.length > 0 ? [{ label: "Work", href: "#work" }] : []),
     { label: "Packs", href: "#learn" },
@@ -106,6 +111,15 @@ export default function Home() {
               </p>
             </div>
             <div className="hero-book">
+              {/* What most people come for right now, so it's the first thing to press. White, because gold is only for the call. */}
+              {clubIsOpen && (
+                <a className="club-row" href="/club">
+                  <span>
+                    <b>The 18K Club is open</b> <span className="cr-line">Learn live with me {clubPrice ? `for ${clubPrice} a month` : "every month"}.</span>
+                  </span>
+                  <span className="btn ink">Join</span>
+                </a>
+              )}
               <BookCard
                 id="book"
                 title="Book a free 30-minute call"
@@ -124,6 +138,49 @@ export default function Home() {
             </div>
           </div>
         </div>
+
+        {/* The Club in full: what it is, the price when it's shown, and the next dates. Joining happens on /club. */}
+        {clubIsOpen && (
+          <section id="club" className="gut" aria-labelledby="club-h">
+            <div className="wrap club-band">
+              <div className="cb-say">
+                <h2 id="club-h">Learn it live with me in the 18K Club</h2>
+                <p className="lede">Three live sessions a month, a London meetup, and a private group where I give you feedback on your work.</p>
+                {clubPrice && (
+                  <>
+                    <p className="club-price">
+                      <b>{clubPrice}</b> a month
+                    </p>
+                    <p className="cb-terms">
+                      {founding
+                        ? `That's the price for the first ${club.foundingPlaces} members, and it stays ${clubPrice} for as long as you're in. After that it's ${formatMoney(club.standardPrice, club.currency)}.`
+                        : "Your price stays the same for as long as you're a member."}
+                    </p>
+                  </>
+                )}
+                <a className="btn ink" href="/club">
+                  Join the Club
+                </a>
+              </div>
+              {sessions.length > 0 && (
+                <div className="cb-next">
+                  <h3>Coming up</h3>
+                  <ul>
+                    {sessions.map((s) => (
+                      <li key={s.when}>
+                        <span>{s.when}</span>
+                        <b>{s.title}</b>
+                        <span>
+                          {s.kind}. {s.where}.
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
 
         <section id="how" className="gut band-raise" aria-labelledby="how-h">
           <div className="wrap how">
@@ -316,6 +373,23 @@ export default function Home() {
                 </div>
                 {/* Each pack is one closed row: its name and where it stands; tap it to read what it is (and, for the guide, to pre-order). */}
                 <ul className="ln-list">
+                  <li id="community">
+                    <details className="pack">
+                      <summary>
+                        <span className="pack-name">
+                          <b>The 18K Club</b>
+                        </span>
+                        <span className={clubIsOpen ? "pack-status on" : "pack-status"}>{clubIsOpen ? "Open now" : "Coming soon"}</span>
+                      </summary>
+                      <div className="pack-body">
+                        <span className="kind">Community</span>
+                        <p>Three live sessions a month, a London meetup, a private group for feedback on your work, and early access to every pack.</p>
+                        <p>
+                          <a href="/club">{clubIsOpen ? "See the Club and join" : "See what's in the Club"}</a>
+                        </p>
+                      </div>
+                    </details>
+                  </li>
                   {drops.map((d) => (
                     <li id={d.slug} key={d.slug}>
                       <details className="pack">
@@ -385,23 +459,6 @@ export default function Home() {
                       </details>
                     </li>
                   ))}
-                  <li id="community">
-                    <details className="pack">
-                      <summary>
-                        <span className="pack-name">
-                          <b>The 18K Club</b>
-                        </span>
-                        <span className={clubIsOpen ? "pack-status on" : "pack-status"}>{clubIsOpen ? "Open now" : "Coming soon"}</span>
-                      </summary>
-                      <div className="pack-body">
-                        <span className="kind">Community</span>
-                        <p>Three live sessions a month, a London meetup, a private group for feedback on your work, and early access to every pack.</p>
-                        <p>
-                          <a href="/club">{clubIsOpen ? "See the Club and join" : "See what's in the Club"}</a>
-                        </p>
-                      </div>
-                    </details>
-                  </li>
                 </ul>
                 <CaptureForm
                   id="early-email"

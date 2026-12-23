@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { club } from "@/club";
+import { club, showsPrice } from "@/club";
 import { formatMoney, site } from "@/content";
 
 export const metadata: Metadata = {
@@ -41,12 +41,13 @@ export default function ClubTerms() {
         </p>
         <h2>What you pay</h2>
         <p>
-          The Club is {money(main.price)} a month for the first {club.foundingPlaces} members and {money(club.standardPrice)} a month for people
-          who join after that. The Club with one to one is {money(oneToOne.price)} a month.{" "}
+          {showsPrice()
+            ? `The Club is ${money(main.price)} a month for the first ${club.foundingPlaces} members and ${money(club.standardPrice)} a month for people who join after that. The Club with one to one is ${money(oneToOne.price)} a month.`
+            : `${club.feeNote} That goes for the Club with one to one too.`}{" "}
           {club.payments
             ? "You pay by card through Stripe when you join, then on the same date every month until you cancel."
             : "You don't pay on this site. I'll message you myself about when and how to pay, and nothing is taken without you paying it."}{" "}
-          The price you join at stays the same for as long as your membership runs without a break.
+          The price you {showsPrice() ? "join" : "start"} at stays the same for as long as your membership runs without a break.
         </p>
         <h2>Cancelling</h2>
         <p>

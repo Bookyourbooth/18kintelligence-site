@@ -76,9 +76,14 @@ child processes it would otherwise spawn. Don't remove it.
 `/club` is where people join the monthly membership. Prices, places and session dates are in `src/club.ts`; payments and
 emails are in `src/lib/club.ts`; the terms are `/club/terms`.
 
+While people can join (`clubOpen()`), the home page leads with it: a row above the booking card, its own section with the
+next dates, and the first link in the menu. All three send people to `/club`.
+
 - **Joining is by email for now** (`payments: false` in `src/club.ts`). The form sends the person what happens next and the
   January dates, tells Kwame, and saves them to the list. Nothing on the page asks for a card, and Kwame sorts payment with
   each member himself. Founding places aren't counted while it's off, so keep count by hand.
+- **Prices are off the site for now** (`showPrices: false` in `src/club.ts`). The pages and the welcome email
+  say `feeNote` instead. Set it to `true` to show prices again on the home page, `/club` and the terms. They always show when `payments` is on.
 - **Telegram link:** set `ACCESS_URL_18K_CLUB` to the group's invite link (one that needs admin approval) and the welcome
   email carries it. Until then the email says Kwame will send the link himself.
 - **Taking cards on the page:** set `payments: true`, `ACCESS_URL_18K_CLUB` and `BUSINESS_ADDRESS` (UK sellers have to give
