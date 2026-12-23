@@ -76,6 +76,9 @@ child processes it would otherwise spawn. Don't remove it.
 `/club` is where people join the monthly membership. Prices, places and session dates are in `src/club.ts`; payments and
 emails are in `src/lib/club.ts`; the terms are `/club/terms`.
 
+While people can join (`clubOpen()`), the home page leads with it: a row above the booking card, its own section with the
+next dates, and the first link in the menu. All three send people to `/club`.
+
 - **Joining is by email for now** (`payments: false` in `src/club.ts`). The form sends the person what happens next and the
   January dates, tells Kwame, and saves them to the list. Nothing on the page asks for a card, and Kwame sorts payment with
   each member himself. Founding places aren't counted while it's off, so keep count by hand.
