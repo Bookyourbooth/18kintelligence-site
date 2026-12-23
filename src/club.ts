@@ -5,7 +5,7 @@
  * Card payments are off (`payments`): people join with their email and Kwame sorts payment with them himself.
  */
 
-export type ClubSlug = "18k-club" | "18k-club-one-to-one";
+export type ClubSlug = "18k-club";
 
 export type ClubPlan = {
   slug: ClubSlug;
@@ -22,17 +22,17 @@ export const club = {
    */
   payments: false as boolean,
   /**
-   * Whether the site says what the Club costs. Off for now: the pages and the welcome email say `feeNote` instead, and
-   * Kwame announces the fee himself. Read it through `showsPrice()`, because prices always show once people can pay by card.
+   * Whether the site says what the Club costs. Off while it's free: the pages and the welcome email say `freeNote` and
+   * `feeNote` instead, and Kwame announces the fee himself. Read it through `showsPrice()`, because prices always show once
+   * people can pay by card.
    */
   showPrices: false as boolean,
+  freeNote: "It's free for now.",
   feeNote: "There will be a monthly fee to be part of the group. I'll announce it when the time is right.",
   currency: "gbp",
   /** The first members pay the founding price for as long as they stay. After that, new members pay `standardPrice`. */
   foundingPlaces: 30,
   standardPrice: 7900,
-  /** One-to-one members at any one time. Each gets an hour of Kwame's month. */
-  oneToOnePlaces: 5,
   /** Full refund within this many days of joining. Covers the UK's 14-day right to cancel. */
   refundDays: 14,
   plans: [
@@ -42,19 +42,27 @@ export const club = {
       price: 4900,
       summary: "Three live sessions a month, a London meetup, and the private group where you get my feedback.",
     },
-    {
-      slug: "18k-club-one-to-one",
-      name: "The 18K Club + one to one",
-      price: 19900,
-      summary: "Everything in the Club, plus one 60-minute call a month with me, just on what you're working on.",
-    },
   ] as ClubPlan[],
+
+  /**
+   * One to one: a free call first, then Kwame sends a payment link. It's never sold on the site, and its price stays out of
+   * this file on purpose: he gives it on the call, and this code is public.
+   */
+  oneToOne: {
+    calls: "two 60-minute calls",
+    /** People at any one time. Two calls each is 20 hours of Kwame's month when it's full. */
+    places: 10,
+    /** What the booking says they want, so he can tell these calls from the others in Cal.com. */
+    focus: "One to one teaching",
+  },
+  /** Said wherever the Club mentions his courses. Change it once one has a name, a date and a page. */
+  coursesWhen: "in the new year",
 
   /** Dated sessions. Each one leaves the page once it has ended; add the next month before the last one goes. */
   sessions: [
     {
-      when: "Wednesday 6 January, 7pm to 8pm",
-      ends: "2027-01-06T20:00:00Z",
+      when: "Monday 4 January, 7pm to 8pm",
+      ends: "2027-01-04T20:00:00Z",
       kind: "Seminar",
       where: "Online, in the Telegram group",
       title: "Turn your idea into a plan AI can build from",
@@ -67,7 +75,7 @@ export const club = {
       kind: "Live build",
       where: "Online, in the Telegram group",
       title: "Build a one-page website with me",
-      text: "I build one from scratch in Claude Code while you build yours alongside me. Use the plan you made on the 6th if you have one.",
+      text: "I build one from scratch in Claude Code while you build yours alongside me. Use the plan you made on the 4th if you have one.",
       bring: "A laptop. To build along you need Claude Code, which comes with a paid Claude plan. You can watch without it.",
     },
     {

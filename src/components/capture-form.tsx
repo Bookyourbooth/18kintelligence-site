@@ -8,9 +8,12 @@ const DONE = {
   courses: "You're on the list. I'll email you when a course opens.",
   newsletter: "You're in. Check your inbox for a welcome email.",
   waitlist: "You're on the waitlist. Check your inbox for the Starter Kit.",
-  club: "You're in. Check your inbox for how to get into the group.",
+  club: "Got it. Check your inbox for how to get into the group.",
   early: "You're on the list. You'll hear first when a course or the Club opens.",
 } as const;
+
+/** A text field besides the email address. It has to be filled in when it has an `error`. */
+type Extra = { name: string; label: string; hint?: string; error?: string };
 
 type Props = {
   id: string;
@@ -19,13 +22,15 @@ type Props = {
   button: string;
   note?: ReactNode;
   formId?: string;
+  /** More fields to ask for. With these, every field gets its own label and the button sits underneath. */
+  extras?: Extra[];
 };
 
 /**
- * One-field email signup. Posts to /api/subscribe and swaps to a confirmation once sent.
+ * Email signup, one field unless it's given `extras`. Posts to /api/subscribe and swaps to a confirmation once sent.
  * Its button is quiet on purpose: gold on this site means "book the call".
  */
-export function CaptureForm({ id, source, label, button, note, formId }: Props) {
+export function CaptureForm({ id, source, label, button, note, formId, extras = [] }: Props) {
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [msg, setMsg] = useState("");
 
@@ -39,13 +44,20 @@ export function CaptureForm({ id, source, label, button, note, formId }: Props) 
       (e.currentTarget.elements.namedItem("email") as HTMLInputElement | null)?.focus();
       return;
     }
+    const more = Object.fromEntries(extras.map((x) => [x.name, String(d.get(x.name) ?? "").trim()]));
+    const missing = extras.find((x) => x.error && !more[x.name]);
+    if (missing) {
+      setMsg(missing.error!);
+      (form.elements.namedItem(missing.name) as HTMLInputElement | null)?.focus();
+      return;
+    }
     setState("sending");
     setMsg("");
     try {
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, source, website: d.get("website") }),
+        body: JSON.stringify({ ...more, email, source, website: d.get("website") }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -67,10 +79,40 @@ export function CaptureForm({ id, source, label, button, note, formId }: Props) 
 
   return (
     <form className="capture" id={formId} method="post" onSubmit={onSubmit} noValidate>
-      <label className="label g" htmlFor={id}>
-        {label}
-      </label>
-      {state !== "done" && (
+      {extras.length > 0 ? (
+        <p className="label g">{label}</p>
+      ) : (
+        <label className="label g" htmlFor={id}>
+          {label}
+        </label>
+      )}
+      {state !== "done" && extras.length > 0 && (
+        <>
+          <div className="cap-field">
+            <label htmlFor={id}>Your email address</label>
+            <input id={id} name="email" type="email" autoComplete="email" required />
+          </div>
+          {extras.map((x) => (
+            <div className="cap-field" key={x.name}>
+              <label htmlFor={`${id}-${x.name}`}>{x.label}</label>
+              {x.hint && <small id={`${id}-${x.name}-hint`}>{x.hint}</small>}
+              <input
+                id={`${id}-${x.name}`}
+                name={x.name}
+                type="text"
+                autoComplete="off"
+                maxLength={80}
+                required={Boolean(x.error)}
+                aria-describedby={x.hint ? `${id}-${x.name}-hint` : undefined}
+              />
+            </div>
+          ))}
+          <button className="btn quiet" type="submit" disabled={state === "sending"}>
+            {state === "sending" ? "Sending…" : button}
+          </button>
+        </>
+      )}
+      {state !== "done" && extras.length === 0 && (
         <div className="capture-row">
           <input id={id} name="email" type="email" autoComplete="email" placeholder="Your email address" required />
           <button className="btn quiet" type="submit" disabled={state === "sending"}>

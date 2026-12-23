@@ -2,6 +2,7 @@ import "server-only";
 import { revalidatePath } from "next/cache";
 import type Stripe from "stripe";
 import { club, clubPlan, showsPrice, type ClubPlan } from "@/club";
+import { bookingSrc } from "@/lib/booking";
 import { formatMoney, site } from "@/content";
 import type { CheckoutResult } from "@/lib/checkout";
 import { postToMeta, purchaseEvent, saleMetadata } from "@/lib/meta-server";
@@ -25,21 +26,27 @@ export function clubEmail(): string {
   const dates = comingUp()
     .map((s) => `<li style="margin-bottom:14px"><b>${esc(s.when)}</b><br>${esc(s.kind)}: ${esc(s.title)}<br><span style="color:#aba79f">${esc(s.where)}. Bring: ${esc(s.bring)}</span></li>`)
     .join("");
-  return `<p>Hey,</p><p>Welcome to the 18K Club. ${link ? "Here's how to get in:" : "I let people into the Telegram group by hand, so I'll send you your link myself. While you wait:"}</p>
+  return `<p>Hey,</p><p>Thanks for asking to join the 18K Club. ${link ? "Here's how to get in:" : "I let people into the Telegram group by hand, so I'll send you your link myself. While you wait:"}</p>
 <ol style="padding-left:20px"><li>Get Telegram on your phone if you don't have it. It's free.</li>${
-    link ? "<li>Press the button below and ask to join. I check each name by hand, so it can take a few hours.</li>" : ""
+    link ? "<li>Press the button below and ask to join, with the Telegram name you gave me. I check everyone myself, so it can take a few hours.</li>" : ""
   }<li>${link ? "Once you're in" : "When you're in"}, say hello in Introductions: who you are and the one thing you want to build or learn first. I'll reply with where I'd start.</li></ol>
 ${link ? button(link, "Ask to join the group") : ""}
 ${dates ? `<p>Put these in your diary (UK time):</p><ul style="padding-left:20px">${dates}</ul>` : ""}
-<p>${showsPrice() ? "You don't pay on the website. I'll message you about payment myself." : `${club.feeNote} You don't pay on the website. I'll message you about how to pay.`}</p>
+<p>${showsPrice() ? "You don't pay on the website. I'll message you about payment myself." : `${club.freeNote} ${club.feeNote} Nothing gets charged without you paying it.`}</p>
+<p><b>Want more of my time?</b> I teach one to one as well: ${club.oneToOne.calls} a month, just on what you're working on. It's paid, and I take ${club.oneToOne.places} people at a time. <a href="${esc(bookingSrc(club.oneToOne.focus, "/club"))}" style="color:#d4af5a">Book a free call</a> and we'll see if it's right for you. My courses come out ${club.coursesWhen} too, and I'll email you when they do.</p>
+<p>Know someone who'd like it? Send them <a href="${site.url}/club" style="color:#d4af5a">the Club page</a>. I check everyone before they join.</p>
 <p>Got a question? Reply to this email.</p><p>Kwame<br>18K Intelligence</p>`;
 }
 
-/** The note to Kwame about someone who joined with their email address. */
-export const clubOwnerEmail = (email: string) =>
-  `<p>${esc(email)} wants to join the 18K Club.</p><p>${
-    groupUrl() ? "They've been sent the group link, so look out for their name in the group's join requests." : "The site doesn't have your group link yet, so send it to them yourself."
-  }</p>`;
+/** The note to Kwame about someone who asked to join: what he needs to vet them and spot them in the group's join requests. */
+export const clubOwnerEmail = ({ email, telegram, invitedBy }: { email: string; telegram: string; invitedBy: string }) =>
+  `<p><b>${esc(telegram || email)}</b> wants to join the 18K Club.</p>
+<p>Telegram: <b>${esc(telegram || "not given")}</b><br>Email: ${esc(email)}<br>Invited by: ${esc(invitedBy || "nobody named")}</p>
+<p>${
+    groupUrl()
+      ? "They've been sent the group link. When that name shows up in the group's join requests, approve it or turn it down there."
+      : "The site doesn't have your group link yet, so send it to them yourself."
+  }</p><p>Want to ask them something first? Reply to this email.</p>`;
 
 /** A Stripe price's name for this plan at this amount. The amount is part of it, so a new price never edits an old member's. */
 const lookupKey = (plan: ClubPlan, amount: number) => `${plan.slug}-${club.currency}-${amount}-month`;
@@ -70,35 +77,31 @@ async function priceId(plan: ClubPlan, amount: number): Promise<string> {
   }
 }
 
-/** Everyone who has ever paid the founding price counts, so a place isn't resold. One-to-one places free up when someone leaves. */
+/** Everyone who has ever paid the founding price counts, so a place isn't resold. */
 const EVER = new Set(["active", "trialing", "past_due", "canceled", "unpaid", "paused"]);
-const NOW = new Set(["active", "trialing", "past_due"]);
 
-async function countMembers(plan: ClubPlan, amount: number, statuses: Set<string>): Promise<number> {
+async function countMembers(plan: ClubPlan, amount: number): Promise<number> {
   const price = await findPrice(plan, amount);
   if (!price) return 0;
   let n = 0;
-  for await (const sub of stripe!.subscriptions.list({ price, status: "all", limit: 100 })) if (statuses.has(sub.status)) n++;
+  for await (const sub of stripe!.subscriptions.list({ price, status: "all", limit: 100 })) if (EVER.has(sub.status)) n++;
   return n;
 }
 
-export type ClubOffer = { founding: boolean; amount: number; oneToOneOpen: boolean };
+export type ClubOffer = { founding: boolean; amount: number };
 
-/** Today's Club price, and whether a one-to-one place is free. If Stripe can't be read, it shows the founding offer. */
+/** Today's Club price. If Stripe can't be read, it shows the founding offer. */
 export async function clubOffer(): Promise<ClubOffer> {
-  const [main, oneToOne] = club.plans;
+  const [main] = club.plans;
   let founding = true;
-  let oneToOneOpen = true;
   if (stripe && club.payments) {
     try {
-      const [first, seats] = await Promise.all([countMembers(main, main.price, EVER), countMembers(oneToOne, oneToOne.price, NOW)]);
-      founding = first < club.foundingPlaces;
-      oneToOneOpen = seats < club.oneToOnePlaces;
+      founding = (await countMembers(main, main.price)) < club.foundingPlaces;
     } catch (err) {
       console.error("club: couldn't count members", err);
     }
   }
-  return { founding, amount: founding ? main.price : club.standardPrice, oneToOneOpen };
+  return { founding, amount: founding ? main.price : club.standardPrice };
 }
 
 /**
@@ -114,12 +117,7 @@ export async function startClubCheckout(slug: string, request: Request, shown?: 
 
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? new URL(request.url).origin;
   try {
-    const offer = await clubOffer();
-    const oneToOne = plan.slug === "18k-club-one-to-one";
-    if (oneToOne && !offer.oneToOneOpen) {
-      return { error: "The one-to-one places are full right now. You can still join the Club, and I'll tell members first when one opens.", status: 409 };
-    }
-    const amount = oneToOne ? plan.price : offer.amount;
+    const { amount } = await clubOffer();
     if (shown !== undefined && Math.round(shown * 100) !== amount) {
       revalidatePath("/club");
       return { error: `The founding places have just filled up, so the Club is now ${formatMoney(amount, club.currency)} a month. Refresh the page to join at that price.`, status: 409 };
@@ -177,7 +175,6 @@ export async function clubJoined(session: Stripe.Checkout.Session): Promise<bool
   const m = mailer();
   if (!m) return false;
   const name = session.customer_details?.name ?? "";
-  const oneToOne = plan.slug === "18k-club-one-to-one";
   const paid = formatMoney(session.amount_total ?? 0, session.currency ?? club.currency);
   const next = comingUp()[0];
   const link = groupUrl();
@@ -193,7 +190,6 @@ export async function clubJoined(session: Stripe.Checkout.Session): Promise<bool
 <ol style="padding-left:20px"><li>Get Telegram on your phone if you don't have it. It's free.</li><li>Press the button below and ask to join. I check each name by hand, so it can take a few hours.</li><li>Once you're in, say hello in Introductions: who you are and the one thing you want to build or learn first. I'll reply with where I'd start.</li></ol>
 ${link ? button(link, "Ask to join the group") : "<p>Your invite link is on its way in a separate email.</p>"}
 ${next ? `<p><b>Next up:</b> ${esc(next.kind)}, ${esc(next.when)}. ${esc(next.title)}. The link to join is pinned in the group.</p>` : ""}
-${oneToOne ? "<p><b>Your one to one:</b> reply to this email with two or three times that suit you for our first call, and what you want to work on.</p>" : ""}
 <p><b>Your membership:</b> ${esc(plan.name)}, ${paid} a month. It renews every month on the date you joined until you cancel, and your price stays the same for as long as you're a member. <a href="${site.url}/club/manage">Cancel or change your card online</a> any time and you keep access until the end of the month you've paid for.</p>
 <p>Changed your mind? Reply to this email within ${club.refundDays} days of joining and I'll refund you in full. The <a href="${site.url}/club/terms">Club terms</a> are here.</p>
 <p>Kwame<br>18K Intelligence</p>`,
@@ -222,7 +218,7 @@ ${oneToOne ? "<p><b>Your one to one:</b> reply to this email with two or three t
           html: layout(
             `<p><b>${esc(name || "No name given")}</b> (${esc(email)}) joined <b>${esc(plan.name)}</b> at ${paid} a month.</p>
 <p>Telegram: <b>${esc(field(session, "telegram") || "not given")}</b>. Approve this name in the group's join requests.</p>
-${goal ? `<p>Wants to build or learn first: ${esc(goal)}</p>` : ""}${oneToOne ? "<p>They have a one to one each month. The welcome email asked them to reply with times.</p>" : ""}`,
+${goal ? `<p>Wants to build or learn first: ${esc(goal)}</p>` : ""}`,
           ),
         },
         { idempotencyKey: `club-owner-${session.id}` },

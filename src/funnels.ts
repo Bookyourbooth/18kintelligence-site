@@ -88,7 +88,7 @@ export const winRules = {
 const WAITLIST: Next = {
   kind: "waitlist",
   heading: "Want to go further?",
-  text: "My courses and the 18K Club open soon. Join the waitlist to hear first. Founding members keep their price for life.",
+  text: "My courses open soon. Join the waitlist to hear first. The 18K Club is open, and it's free for now: 18kintelligence.com/club.",
   button: "Join the waitlist",
   done: "You're on the waitlist. I'll email you when doors open.",
 };
@@ -217,7 +217,7 @@ export const funnels: Record<FunnelSlug, Funnel> = {
     next: {
       kind: "waitlist",
       heading: "If it clicked, join the waitlist",
-      text: "The course and the 18K Club open soon. People on the waitlist hear first, and founding members keep their price for life.",
+      text: "The course opens soon, and people on the waitlist hear first. The 18K Club is open, and it's free for now: 18kintelligence.com/club.",
       button: "Join the waitlist",
       done: "You're on the waitlist. I'll email you when doors open.",
     },

@@ -79,19 +79,22 @@ emails are in `src/lib/club.ts`; the terms are `/club/terms`.
 While people can join (`clubOpen()`), the home page leads with it: a row above the booking card, its own section with the
 next dates, and the first link in the menu. All three send people to `/club`.
 
-- **Joining is by email for now** (`payments: false` in `src/club.ts`). The form sends the person what happens next and the
-  January dates, tells Kwame, and saves them to the list. Nothing on the page asks for a card, and Kwame sorts payment with
+- **Joining is by request for now** (`payments: false` in `src/club.ts`). The form asks for an email, a Telegram name and who
+  invited them, sends the person what happens next and the January dates, tells Kwame, and saves the email to the list. He
+  matches the Telegram name to the group's join requests and lets people in by hand. The Telegram name is only in his email. Nothing on the page asks for a card, and Kwame sorts payment with
   each member himself. Founding places aren't counted while it's off, so keep count by hand.
-- **Prices are off the site for now** (`showPrices: false` in `src/club.ts`). The pages and the welcome email
-  say `feeNote` instead. Set it to `true` to show prices again on the home page, `/club` and the terms. They always show when `payments` is on.
+- **It's free for now, with prices off the site** (`showPrices: false` in `src/club.ts`). The pages and the welcome email
+  say `freeNote` and `feeNote` instead. The older DM pages (`src/funnels.ts`) and their email say "free for now" in their own
+  words, so change those by hand when that ends. Set it to `true` to show prices again on the home page, `/club` and the terms. They always show when `payments` is on.
 - **Telegram link:** set `ACCESS_URL_18K_CLUB` to the group's invite link (one that needs admin approval) and the welcome
   email carries it. Until then the email says Kwame will send the link himself.
 - **Taking cards on the page:** set `payments: true`, `ACCESS_URL_18K_CLUB` and `BUSINESS_ADDRESS` (UK sellers have to give
   one, and the terms show it), then do the webhook step under Leavers. The rest of this list is about that mode.
 - **Prices** are made in Stripe the first time each one is used, so there's nothing to set up there. Changing a price in
   `src/club.ts` makes a new one and leaves existing members on theirs.
-- **Places:** the first 30 who pay get the founding price, counted in Stripe. People who leave still count. One-to-one
-  places free up when someone leaves.
+- **Places:** the first 30 who pay get the founding price, counted in Stripe. People who leave still count.
+- **One to one:** not sold on the site. `/club` sends people to the free call, and Kwame gives the price there and sends a
+  payment link. What it is and how many places are in `club.oneToOne`. Keep its price out of this repo: the repo is public.
 - **Cancelling:** `/club/manage` sends members to Stripe's own page, set up on first use.
 - **Leavers:** add `customer.subscription.deleted` to the webhook's events in Stripe to get the "take them out of the
   group" email. Without it, check Stripe for cancelled members by hand.

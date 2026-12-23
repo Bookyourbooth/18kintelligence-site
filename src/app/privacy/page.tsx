@@ -18,6 +18,7 @@ export default function Privacy() {
         <h2>What I collect</h2>
         <ul>
           <li>Your email address when you get the free kit, join the weekly email or join the community waitlist.</li>
+          <li>Your email address and Telegram name when you ask to join the 18K Club, and who invited you if you say.</li>
           <li>
             Your name and email address when you ask for one of my free guides or lessons. For the growth playbook, also your
             business name and, if you give it, your Instagram handle.

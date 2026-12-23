@@ -45,8 +45,9 @@ export function BookSheet() {
       // The sheet's own new-tab link is the way out when the frame won't load, so it stays a link.
       if (!a || !isBookingHref(a.getAttribute("href")) || a.closest("dialog")) return;
       e.preventDefault();
-      // A funnel page's call button says where it is (data-booked-from), so the booking's note can too.
-      openBooking("", a, (a as HTMLElement).dataset.bookedFrom ?? "");
+      // A call button away from the home page says where it is and what it's about (data-booked-from, data-focus), so the booking's note can too.
+      const { focus = "", bookedFrom = "" } = (a as HTMLElement).dataset;
+      openBooking(focus, a, bookedFrom);
     };
     const onPointer = (e: PointerEvent) => {
       // A touch may be the start of a scroll, so only a mouse or pen press warms up the connection.

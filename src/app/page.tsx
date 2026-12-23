@@ -115,7 +115,7 @@ export default async function Home() {
               {clubIsOpen && (
                 <a className="club-row" href="/club">
                   <span>
-                    <b>The 18K Club is open</b> <span className="cr-line">Learn live with me {clubPrice ? `for ${clubPrice} a month` : "every month"}.</span>
+                    <b>The 18K Club is open</b> <span className="cr-line">{clubPrice ? `Learn live with me for ${clubPrice} a month.` : "Learn live with me every month, free for now."}</span>
                   </span>
                   <span className="btn ink">Join</span>
                 </a>
@@ -146,7 +146,7 @@ export default async function Home() {
               <div className="cb-say">
                 <h2 id="club-h">Learn it live with me in the 18K Club</h2>
                 <p className="lede">Three live sessions a month, a London meetup, and a private group where I give you feedback on your work.</p>
-                {clubPrice && (
+                {clubPrice ? (
                   <>
                     <p className="club-price">
                       <b>{clubPrice}</b> a month
@@ -157,6 +157,10 @@ export default async function Home() {
                         : "Your price stays the same for as long as you're a member."}
                     </p>
                   </>
+                ) : (
+                  <p className="cb-terms">
+                    {club.freeNote} {club.feeNote}
+                  </p>
                 )}
                 <a className="btn ink" href="/club">
                   Join the Club
@@ -384,6 +388,11 @@ export default async function Home() {
                       <div className="pack-body">
                         <span className="kind">Community</span>
                         <p>Three live sessions a month, a London meetup, a private group for feedback on your work, and early access to every pack.</p>
+                        {clubIsOpen && !clubPrice && (
+                          <p>
+                            {club.freeNote} {club.feeNote}
+                          </p>
+                        )}
                         <p>
                           <a href="/club">{clubIsOpen ? "See the Club and join" : "See what's in the Club"}</a>
                         </p>
@@ -551,9 +560,12 @@ export default async function Home() {
               <details>
                 <summary>I want to learn this myself. Where do I start?</summary>
                 <p>
-                  You can learn with me one to one, in my 18K Club community, where I&apos;ll teach in groups, or through my packs.
-                  They&apos;re all paid. One-to-one is built around you. Tell me what you want to learn and how often, on a free call or in a
-                  question below, and I&apos;ll give you a price.{" "}
+                  You can learn with me one to one, in my 18K Club community, where I&apos;ll teach in groups, or through my packs.{" "}
+                  {clubIsOpen && !clubPrice
+                    ? "The Club is free for now, with a monthly fee later. One to one and the packs are paid. "
+                    : "They're all paid. "}
+                  One to one is {club.oneToOne.calls} a month with me, on what you&apos;re working on. Book a free call and
+                  I&apos;ll give you the price.{" "}
                   {guide?.preorder ? `The first pack drops on ${guide.day}. ` : ""}
                   {clubIsOpen ? (
                     <>
