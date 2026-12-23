@@ -67,7 +67,7 @@ export default function ClubTerms() {
               Cancel online at any time on <a href="/club/manage">your membership page</a>, or reply to any email from me.
             </>
           ) : (
-            "Cancel at any time by telling me in the group or replying to any email from me."
+            "Cancel at any time by messaging me privately on Telegram or replying to any email from me."
           )}{" "}
           There&apos;s no notice period and
           no fee. You keep access until the end of the month you&apos;ve paid for, and then you leave the group.

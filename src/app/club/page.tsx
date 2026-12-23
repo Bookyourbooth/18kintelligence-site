@@ -246,7 +246,7 @@ export default async function Club() {
                     end of the month you&apos;ve paid for. If you get stuck, reply to your welcome email and I&apos;ll do it for you.
                   </p>
                 ) : (
-                  <p>Tell me in the group, or reply to any email from me. There&apos;s no notice period. If you&apos;ve paid for the month, you keep access until it ends.</p>
+                  <p>Message me privately on Telegram, or reply to any email from me. There&apos;s no notice period. If you&apos;ve paid for the month, you keep access until it ends.</p>
                 )}
               </details>
               <details>
