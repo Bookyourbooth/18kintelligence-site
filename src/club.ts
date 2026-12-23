@@ -55,6 +55,8 @@ export const club = {
     /** What the booking says they want, so he can tell these calls from the others in Cal.com. */
     focus: "One to one teaching",
   },
+  /** Members get every course and pack free while they're in, the ones for sale included. Said wherever the Club lists what they get. */
+  included: "Members get all my courses and packs for free.",
   /** Said wherever the Club mentions his courses. Change it once one has a name, a date and a page. */
   coursesWhen: "in the new year",
 

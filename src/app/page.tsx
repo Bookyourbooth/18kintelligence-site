@@ -145,7 +145,7 @@ export default async function Home() {
             <div className="wrap club-band">
               <div className="cb-say">
                 <h2 id="club-h">Learn it live with me in the 18K Club</h2>
-                <p className="lede">Three live sessions a month, a London meetup, and a private group where I give you feedback on your work.</p>
+                <p className="lede">Three live sessions a month, a London meetup, and a private group where I give you feedback on your work. {club.included}</p>
                 {clubPrice ? (
                   <>
                     <p className="club-price">
@@ -387,7 +387,7 @@ export default async function Home() {
                       </summary>
                       <div className="pack-body">
                         <span className="kind">Community</span>
-                        <p>Three live sessions a month, a London meetup, a private group for feedback on your work, and early access to every pack.</p>
+                        <p>Three live sessions a month, a London meetup, and a private group for feedback on your work. {club.included}</p>
                         {clubIsOpen && !clubPrice && (
                           <p>
                             {club.freeNote} {club.feeNote}
@@ -562,7 +562,7 @@ export default async function Home() {
                 <p>
                   You can learn with me one to one, in my 18K Club community, where I&apos;ll teach in groups, or through my packs.{" "}
                   {clubIsOpen && !clubPrice
-                    ? "The Club is free for now, with a monthly fee later. One to one and the packs are paid. "
+                    ? "The Club is free for now, with a monthly fee later, and members get all my courses and packs for free. You can buy some packs on their own too. "
                     : "They're all paid. "}
                   One to one is {club.oneToOne.calls} a month with me, on what you&apos;re working on. Book a free call and
                   I&apos;ll give you the price.{" "}

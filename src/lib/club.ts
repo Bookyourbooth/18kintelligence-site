@@ -33,7 +33,8 @@ export function clubEmail(): string {
 ${link ? button(link, "Ask to join the group") : ""}
 ${dates ? `<p>Put these in your diary (UK time):</p><ul style="padding-left:20px">${dates}</ul>` : ""}
 <p>${showsPrice() ? "You don't pay on the website. I'll message you about payment myself." : `${club.freeNote} ${club.feeNote} Nothing gets charged without you paying it.`}</p>
-<p><b>Want more of my time?</b> I teach one to one as well: ${club.oneToOne.calls} a month, just on what you're working on. It's paid, and I take ${club.oneToOne.places} people at a time. <a href="${esc(bookingSrc(club.oneToOne.focus, "/club"))}" style="color:#d4af5a">Book a free call</a> and we'll see if it's right for you. My courses come out ${club.coursesWhen} too, and I'll email you when they do.</p>
+<p><b>All my courses and packs are free for members.</b> The courses come out ${club.coursesWhen}, and I'll email you when they do.</p>
+<p><b>Want more of my time?</b> I teach one to one as well: ${club.oneToOne.calls} a month, just on what you're working on. It's paid, and I take ${club.oneToOne.places} people at a time. <a href="${esc(bookingSrc(club.oneToOne.focus, "/club"))}" style="color:#d4af5a">Book a free call</a> and we'll see if it's right for you.</p>
 <p>Know someone who'd like it? Send them <a href="${site.url}/club" style="color:#d4af5a">the Club page</a>. I check everyone before they join.</p>
 <p>Got a question? Reply to this email.</p><p>Kwame<br>18K Intelligence</p>`;
 }

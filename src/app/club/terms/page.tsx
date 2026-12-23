@@ -34,8 +34,11 @@ export default function ClubTerms() {
         <h2>What you get</h2>
         <p>
           Each month: three live online sessions of about an hour, recordings of them, a meetup in London, and a place in the private Telegram
-          group, where I give feedback every Tuesday and Friday. You also get new packs before they go on the site. Paid packs aren&apos;t
-          included.
+          group, where I give feedback every Tuesday and Friday.
+        </p>
+        <p>
+          While you&apos;re a member you also get all my courses and packs for free, including the ones I sell. New packs come to you before they go
+          on the site.
         </p>
         <p>
           One to one is everything in the Club, plus {club.oneToOne.calls} with me each month on video, at times we agree. Calls you don&apos;t
@@ -67,7 +70,7 @@ export default function ClubTerms() {
               Cancel online at any time on <a href="/club/manage">your membership page</a>, or reply to any email from me.
             </>
           ) : (
-            "Cancel at any time by telling me in the group or replying to any email from me."
+            "Cancel at any time by messaging me privately on Telegram or replying to any email from me."
           )}{" "}
           There&apos;s no notice period and
           no fee. You keep access until the end of the month you&apos;ve paid for, and then you leave the group.
@@ -96,8 +99,8 @@ export default function ClubTerms() {
         </p>
         <h2>Results</h2>
         <p>
-          I teach what I use in my own work. I can&apos;t promise you&apos;ll earn money or reach a certain result, and nothing in the Club is
-          legal, tax or investment advice.
+          I can show you the right tools and systems to make money and scale. Ultimately it comes down to you, though. You have to be committed and consistent, put in the
+          work and follow my teaching to make it work. Nothing in the Club is legal, tax or investment advice.
         </p>
         <h2>If I change something</h2>
         <p>

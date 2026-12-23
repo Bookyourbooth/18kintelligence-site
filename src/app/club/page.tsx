@@ -9,7 +9,7 @@ import { bookingSrc } from "@/lib/booking";
 import { clubOffer, clubTakesCards, comingUp } from "@/lib/club";
 
 const description =
-  "Learn to build with AI, film, edit, market and sell with Kwame: three live sessions a month, a London meetup and a private group for feedback on your work.";
+  "Learn to build with AI, film, edit, market and sell with Kwame: three live sessions a month, a London meetup, a private group for feedback on your work, and all his courses and packs for free.";
 
 export const metadata: Metadata = {
   title: "The 18K Club",
@@ -53,7 +53,7 @@ export default async function Club() {
           <section className="club-hero" aria-labelledby="club-h">
             <div className="club-say">
               <h1 id="club-h">The 18K Club</h1>
-              <p className="lede">Learn to build with AI, film, edit, market and sell with me, live, every month.</p>
+              <p className="lede">Learn to build with AI, film, edit, market and sell with me, live, every month. {club.included}</p>
               <div className="club-offer" id="join">
                 {showsPrice() ? (
                   <>
@@ -124,11 +124,14 @@ export default async function Club() {
               </div>
               <div>
                 <dt>The private group</dt>
-                <dd>It&apos;s on Telegram. Ask questions, share wins and post your work. I give feedback in there every Tuesday and Friday.</dd>
+                <dd>It&apos;s on Telegram. Ask questions, share wins and post your work. I give feedback in there every Tuesday and Friday, and every online session&apos;s recording goes in there too.</dd>
               </div>
               <div>
-                <dt>Recordings and early packs</dt>
-                <dd>Every online session is recorded for you. You also get each new pack before it goes on the site.</dd>
+                <dt>All my courses and packs, free</dt>
+                <dd>
+                  You get every one as a member, including the ones I sell. New packs come to you before they go on the site, and the courses
+                  come out {club.coursesWhen}.
+                </dd>
               </div>
             </dl>
           </section>
@@ -190,7 +193,7 @@ export default async function Club() {
               </div>
               <div id="courses">
                 <h3>My courses</h3>
-                <p>They come out {club.coursesWhen}. Join the Club and I&apos;ll email you as soon as they&apos;re ready.</p>
+                <p>They come out {club.coursesWhen}, and Club members get them all for free. Join the Club and I&apos;ll email you as soon as they&apos;re ready.</p>
                 <a className="btn ink" href="#join">
                   Join the Club
                 </a>
@@ -246,7 +249,7 @@ export default async function Club() {
                     end of the month you&apos;ve paid for. If you get stuck, reply to your welcome email and I&apos;ll do it for you.
                   </p>
                 ) : (
-                  <p>Tell me in the group, or reply to any email from me. There&apos;s no notice period. If you&apos;ve paid for the month, you keep access until it ends.</p>
+                  <p>Message me privately on Telegram, or reply to any email from me. There&apos;s no notice period. If you&apos;ve paid for the month, you keep access until it ends.</p>
                 )}
               </details>
               <details>
@@ -255,7 +258,7 @@ export default async function Club() {
               </details>
               <details>
                 <summary>Will I make money from this?</summary>
-                <p>I can&apos;t promise that. I&apos;ll teach you what I use in my own businesses and tell you honestly what I&apos;d fix. The results depend on what you build and who you sell it to.</p>
+                <p>I can show you the right tools and systems to make money and scale. Ultimately it comes down to you, though. You have to be committed and consistent, put in the work and follow my teaching to make it work.</p>
               </details>
             </div>
           </section>
