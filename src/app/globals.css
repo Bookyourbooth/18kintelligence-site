@@ -737,9 +737,14 @@ html:has(.book-sheet[open]) { overflow: hidden; }
 .club-list div { display: grid; gap: 6px; align-content: start; padding: 24px; background: var(--raise); border-radius: var(--r); }
 .club-list dt { font: 500 var(--step-lead)/1.25 var(--body); letter-spacing: -.012em; }
 .club-list dd { margin: 0; color: var(--mute); max-width: 48ch; }
-.club-dates { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px var(--gutter); }
-.club-dates li { display: grid; gap: 8px; align-content: start; }
-.club-dates li p:last-child, .club-note { color: var(--mute); }
+.club-dates { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.club-dates li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 12px var(--gutter); padding: clamp(22px, 2.6vw, 36px); background: var(--raise); border-radius: var(--r); }
+.club-dates li div { display: grid; gap: 10px; }
+.club-dates .when { font: 500 var(--step-lead)/1.3 var(--body); letter-spacing: -.012em; }
+.club-dates .when span { display: block; margin-top: 6px; font: 400 var(--step-body)/1.5 var(--body); letter-spacing: 0; color: var(--mute); }
+.club-dates li div p { color: var(--mute); max-width: 62ch; }
+.club-dates li div b { color: var(--ink); font-weight: 500; }
+.club-note { color: var(--mute); }
 .club-one { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; padding: clamp(24px, 4vw, 56px); background: var(--raise); border-radius: var(--r); }
 .club-one > div { display: grid; gap: 16px; justify-items: start; }
 .club-one > div:first-child p { color: var(--mute); max-width: 52ch; }
@@ -749,10 +754,9 @@ html:has(.book-sheet[open]) { overflow: hidden; }
 @media (max-width: 1000px) {
   .club-say, .club-photo { grid-column: 1 / -1; }
   .club-photo { min-height: 0; aspect-ratio: 4 / 3; height: auto; margin-top: 8px; }
-  .club-dates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 700px) {
-  .club-list, .club-list.three, .club-dates, .club-one { grid-template-columns: minmax(0, 1fr); }
+  .club-list, .club-list.three, .club-dates li, .club-one { grid-template-columns: minmax(0, 1fr); }
   .club-offer { padding: 22px 20px; }
   .club-offer .btn, .club-one .btn { width: 100%; }
   .club-buy, .club-one-buy { justify-items: stretch !important; }

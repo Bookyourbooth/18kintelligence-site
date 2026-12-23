@@ -7,11 +7,39 @@ import type { CheckoutResult } from "@/lib/checkout";
 import { postToMeta, purchaseEvent, saleMetadata } from "@/lib/meta-server";
 import { accessUrl, button, esc, layout, mailer, saveContact, stripe, withRetry } from "@/lib/server";
 
-/** The Telegram invite link. Empty until the group exists, which keeps the Club closed. */
+/** The Telegram invite link. Until it's set, Kwame sends it to each new person himself. */
 const groupUrl = () => accessUrl(club.plans[0].slug);
 
-/** Whether someone can join right now: Stripe is set up and there's a group to send them to. */
-export const clubOpen = () => Boolean(stripe && groupUrl());
+/** Whether someone can pay by card right now: payments are on, Stripe is set up and there's a group to send them to. */
+export const clubTakesCards = () => club.payments && Boolean(stripe && groupUrl());
+
+/** Whether someone can join right now, by email or by card. */
+export const clubOpen = () => !club.payments || clubTakesCards();
+
+/** The sessions that haven't ended yet. */
+export const comingUp = () => club.sessions.filter((s) => Date.parse(s.ends) > Date.now());
+
+/** The email someone gets when they join with their email address: how to get into the group, and what's coming up. */
+export function clubEmail(): string {
+  const link = groupUrl();
+  const dates = comingUp()
+    .map((s) => `<li style="margin-bottom:14px"><b>${esc(s.when)}</b><br>${esc(s.kind)}: ${esc(s.title)}<br><span style="color:#aba79f">${esc(s.where)}. Bring: ${esc(s.bring)}</span></li>`)
+    .join("");
+  return `<p>Hey,</p><p>Welcome to the 18K Club. ${link ? "Here's how to get in:" : "I let people into the Telegram group by hand, so I'll send you your link myself. While you wait:"}</p>
+<ol style="padding-left:20px"><li>Get Telegram on your phone if you don't have it. It's free.</li>${
+    link ? "<li>Press the button below and ask to join. I check each name by hand, so it can take a few hours.</li>" : ""
+  }<li>${link ? "Once you're in" : "When you're in"}, say hello in Introductions: who you are and the one thing you want to build or learn first. I'll reply with where I'd start.</li></ol>
+${link ? button(link, "Ask to join the group") : ""}
+${dates ? `<p>Put these in your diary (UK time):</p><ul style="padding-left:20px">${dates}</ul>` : ""}
+<p>You don't pay on the website. I'll message you about payment myself.</p>
+<p>Got a question? Reply to this email.</p><p>Kwame<br>18K Intelligence</p>`;
+}
+
+/** The note to Kwame about someone who joined with their email address. */
+export const clubOwnerEmail = (email: string) =>
+  `<p>${esc(email)} wants to join the 18K Club.</p><p>${
+    groupUrl() ? "They've been sent the group link, so look out for their name in the group's join requests." : "The site doesn't have your group link yet, so send it to them yourself."
+  }</p>`;
 
 /** A Stripe price's name for this plan at this amount. The amount is part of it, so a new price never edits an old member's. */
 const lookupKey = (plan: ClubPlan, amount: number) => `${plan.slug}-${club.currency}-${amount}-month`;
@@ -61,7 +89,7 @@ export async function clubOffer(): Promise<ClubOffer> {
   const [main, oneToOne] = club.plans;
   let founding = true;
   let oneToOneOpen = true;
-  if (stripe) {
+  if (stripe && club.payments) {
     try {
       const [first, seats] = await Promise.all([countMembers(main, main.price, EVER), countMembers(oneToOne, oneToOne.price, NOW)]);
       founding = first < club.foundingPlaces;
@@ -81,7 +109,8 @@ export async function clubOffer(): Promise<ClubOffer> {
 export async function startClubCheckout(slug: string, request: Request, shown?: number): Promise<CheckoutResult> {
   const plan = clubPlan(slug);
   if (!plan) return { error: "That membership isn't available.", status: 404 };
-  if (!stripe || !clubOpen()) return { error: "The Club isn't open yet. Join the waitlist and I'll email you when it is.", status: 409 };
+  if (!club.payments) return { error: "Joining is by email for now. Put yours in on the Club page.", status: 409 };
+  if (!stripe || !clubTakesCards()) return { error: "The Club isn't open yet. Join the waitlist and I'll email you when it is.", status: 409 };
 
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? new URL(request.url).origin;
   try {
@@ -150,7 +179,7 @@ export async function clubJoined(session: Stripe.Checkout.Session): Promise<bool
   const name = session.customer_details?.name ?? "";
   const oneToOne = plan.slug === "18k-club-one-to-one";
   const paid = formatMoney(session.amount_total ?? 0, session.currency ?? club.currency);
-  const next = club.sessions.find((s) => Date.parse(s.ends) > Date.now());
+  const next = comingUp()[0];
   const link = groupUrl();
 
   const sent = await withRetry(() =>
@@ -248,7 +277,7 @@ export async function clubLeft(sub: Stripe.Subscription): Promise<void> {
  * the first time it's asked for, so there's nothing to set up in the Dashboard.
  */
 export async function clubPortalUrl(): Promise<string | null> {
-  if (!stripe) return null;
+  if (!stripe || !club.payments) return null;
   for await (const c of stripe.billingPortal.configurations.list({ active: true, limit: 100 })) {
     if (c.metadata?.for === "18k-club" && c.login_page.url) return c.login_page.url;
   }

@@ -4,7 +4,7 @@ import { BuyButton } from "@/components/buy-button";
 import { CaptureForm } from "@/components/capture-form";
 import { CookieSettingsButton } from "@/components/cookie-consent";
 import { formatMoney } from "@/content";
-import { clubOffer, clubOpen } from "@/lib/club";
+import { clubOffer, clubTakesCards, comingUp } from "@/lib/club";
 
 const description =
   "Learn to build with AI, film, edit, market and sell with Kwame: three live sessions a month, a London meetup and a private group for feedback on your work.";
@@ -21,10 +21,10 @@ export const revalidate = 600;
 const money = (pence: number) => formatMoney(pence, club.currency);
 
 export default async function Club() {
-  const open = clubOpen();
+  const cards = clubTakesCards();
   const offer = await clubOffer();
   const [main, oneToOne] = club.plans;
-  const sessions = club.sessions.filter((s) => Date.parse(s.ends) > Date.now());
+  const sessions = comingUp();
 
   return (
     <div className="gut">
@@ -49,7 +49,7 @@ export default async function Club() {
                     ? `That's the price for the first ${club.foundingPlaces} members, and it stays ${money(offer.amount)} for as long as you're in. After that it's ${money(club.standardPrice)}.`
                     : "Your price stays the same for as long as you're a member."}
                 </p>
-                {open ? (
+                {cards ? (
                   <>
                     <div className="club-buy">
                       <BuyButton slug={main.slug} name={main.name} value={offer.amount / 100} currency={club.currency} label={`Join for ${money(offer.amount)} a month`} />
@@ -61,9 +61,9 @@ export default async function Club() {
                 ) : (
                   <CaptureForm
                     id="club-email"
-                    source="waitlist"
-                    label="It opens soon. Join the waitlist and you'll get the link first."
-                    button="Join the waitlist"
+                    source={club.payments ? "waitlist" : "club"}
+                    label={club.payments ? "It opens soon. Join the waitlist and you'll get the link first." : "Put your email in to join. I'll send you what happens next."}
+                    button={club.payments ? "Join the waitlist" : "Join the Club"}
                     note={
                       <>
                         Plus my free newsletter, one email a week. Unsubscribe anytime. <a href="/privacy">Privacy</a>
@@ -113,15 +113,23 @@ export default async function Club() {
               <ul className="club-dates">
                 {sessions.map((s) => (
                   <li key={s.when}>
-                    <p className="kind">
-                      {s.when} · {s.kind}
+                    <p className="when">
+                      {s.when}
+                      <span>
+                        {s.kind}. {s.where}.
+                      </span>
                     </p>
-                    <h3>{s.title}</h3>
-                    <p>{s.text}</p>
+                    <div>
+                      <h3>{s.title}</h3>
+                      <p>{s.text}</p>
+                      <p>
+                        <b>Bring:</b> {s.bring}
+                      </p>
+                    </div>
                   </li>
                 ))}
               </ul>
-              <p className="club-note">Online sessions last an hour. All times are UK time.</p>
+              <p className="club-note">All times are UK time. I record the online ones, so you can catch up if you miss one.</p>
             </section>
           )}
 
@@ -150,10 +158,10 @@ export default async function Club() {
               <p className="club-price">
                 <b>{money(oneToOne.price)}</b> a month
               </p>
-              {open && offer.oneToOneOpen ? (
+              {cards && offer.oneToOneOpen ? (
                 <BuyButton slug={oneToOne.slug} name={oneToOne.name} value={oneToOne.price / 100} currency={club.currency} label="Join with one to one" />
               ) : (
-                <p>{offer.oneToOneOpen ? "Opens with the Club." : "Full right now. Members hear first when a place opens."}</p>
+                <p>{!club.payments ? "Join the Club, then message me in the group and we'll set it up." : offer.oneToOneOpen ? "Opens with the Club." : "Full right now. Members hear first when a place opens."}</p>
               )}
             </div>
           </section>
@@ -177,16 +185,26 @@ export default async function Club() {
                 <summary>I don&apos;t live in London. Is it still worth it?</summary>
                 <p>Everything except the monthly meetup is online: the three live sessions, the recordings, the group and my feedback.</p>
               </details>
+              {!club.payments && (
+                <details>
+                  <summary>How do I pay?</summary>
+                  <p>Not on this page. I&apos;ll message you about payment myself once you&apos;ve joined.</p>
+                </details>
+              )}
               <details id="cancel">
                 <summary>How do I cancel?</summary>
-                <p>
-                  <a href="/club/manage">Go to your membership page</a>, sign in with your email and press cancel. You keep access until the end
-                  of the month you&apos;ve paid for. If you get stuck, reply to your welcome email and I&apos;ll do it for you.
-                </p>
+                {club.payments ? (
+                  <p>
+                    <a href="/club/manage">Go to your membership page</a>, sign in with your email and press cancel. You keep access until the
+                    end of the month you&apos;ve paid for. If you get stuck, reply to your welcome email and I&apos;ll do it for you.
+                  </p>
+                ) : (
+                  <p>Tell me in the group, or reply to any email from me. There&apos;s no notice period. If you&apos;ve paid for the month, you keep access until it ends.</p>
+                )}
               </details>
               <details>
                 <summary>What if it isn&apos;t for me?</summary>
-                <p>Reply to your welcome email within {club.refundDays} days of joining and I&apos;ll refund you in full. You don&apos;t need to give a reason.</p>
+                <p>Reply to your welcome email within {club.refundDays} days of {club.payments ? "joining" : "your first payment"} and I&apos;ll refund you in full. You don&apos;t need to give a reason.</p>
               </details>
               <details>
                 <summary>Will I make money from this?</summary>
@@ -199,7 +217,7 @@ export default async function Club() {
         <footer className="fn-foot">
           <span>© {new Date().getFullYear()} 18K Intelligence · Run by Kwame Afrifah-Owusu</span>
           <a href="/club/terms">Club terms</a>
-          <a href="/club/manage">Manage membership</a>
+          {club.payments && <a href="/club/manage">Manage membership</a>}
           <a href="/privacy">Privacy</a>
           <CookieSettingsButton>Cookie settings</CookieSettingsButton>
         </footer>

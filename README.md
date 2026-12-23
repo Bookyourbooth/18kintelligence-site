@@ -73,12 +73,16 @@ child processes it would otherwise spawn. Don't remove it.
 
 ## The 18K Club
 
-`/club` sells a monthly membership. Prices, places and session dates are in `src/club.ts`; payments and emails are in
-`src/lib/club.ts`; the terms people agree to are `/club/terms`.
+`/club` is where people join the monthly membership. Prices, places and session dates are in `src/club.ts`; payments and
+emails are in `src/lib/club.ts`; the terms are `/club/terms`.
 
-- **Opening it:** set `ACCESS_URL_18K_CLUB` to the Telegram invite link (one that needs admin approval). Until it's set,
-  the page shows the waitlist and checkout refuses. Remove it to stop new sign-ups; members aren't affected.
-- **Address:** set `BUSINESS_ADDRESS` at the same time. UK sellers have to give one, and the terms show it.
+- **Joining is by email for now** (`payments: false` in `src/club.ts`). The form sends the person what happens next and the
+  January dates, tells Kwame, and saves them to the list. Nothing on the page asks for a card, and Kwame sorts payment with
+  each member himself. Founding places aren't counted while it's off, so keep count by hand.
+- **Telegram link:** set `ACCESS_URL_18K_CLUB` to the group's invite link (one that needs admin approval) and the welcome
+  email carries it. Until then the email says Kwame will send the link himself.
+- **Taking cards on the page:** set `payments: true`, `ACCESS_URL_18K_CLUB` and `BUSINESS_ADDRESS` (UK sellers have to give
+  one, and the terms show it), then do the webhook step under Leavers. The rest of this list is about that mode.
 - **Prices** are made in Stripe the first time each one is used, so there's nothing to set up there. Changing a price in
   `src/club.ts` makes a new one and leaves existing members on theirs.
 - **Places:** the first 30 who pay get the founding price, counted in Stripe. People who leave still count. One-to-one

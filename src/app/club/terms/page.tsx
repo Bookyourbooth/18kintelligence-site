@@ -42,17 +42,27 @@ export default function ClubTerms() {
         <h2>What you pay</h2>
         <p>
           The Club is {money(main.price)} a month for the first {club.foundingPlaces} members and {money(club.standardPrice)} a month for people
-          who join after that. The Club with one to one is {money(oneToOne.price)} a month. You pay by card through Stripe when you join, then
-          on the same date every month until you cancel. The price you join at stays the same for as long as your membership runs without a break.
+          who join after that. The Club with one to one is {money(oneToOne.price)} a month.{" "}
+          {club.payments
+            ? "You pay by card through Stripe when you join, then on the same date every month until you cancel."
+            : "You don't pay on this site. I'll message you myself about when and how to pay, and nothing is taken without you paying it."}{" "}
+          The price you join at stays the same for as long as your membership runs without a break.
         </p>
         <h2>Cancelling</h2>
         <p>
-          Cancel online at any time on <a href="/club/manage">your membership page</a>, or reply to any email from me. There&apos;s no notice period and
+          {club.payments ? (
+            <>
+              Cancel online at any time on <a href="/club/manage">your membership page</a>, or reply to any email from me.
+            </>
+          ) : (
+            "Cancel at any time by telling me in the group or replying to any email from me."
+          )}{" "}
+          There&apos;s no notice period and
           no fee. You keep access until the end of the month you&apos;ve paid for, and then you leave the group.
         </p>
         <h2>Refunds</h2>
         <p>
-          You can change your mind within {club.refundDays} days of joining and get all your money back, even if you&apos;ve been to a session. Reply to your
+          You can change your mind within {club.refundDays} days of {club.payments ? "joining" : "your first payment"} and get all your money back, even if you&apos;ve been to a session. Reply to your
           welcome email{site.email ? <> or write to <a href={`mailto:${site.email}`}>{site.email}</a></> : null}. You don&apos;t need to give a
           reason. I refund the card you paid with, within 14 days of you asking. After that, I don&apos;t refund months that have already started, unless
           something went wrong on my side.

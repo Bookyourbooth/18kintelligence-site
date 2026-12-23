@@ -1,4 +1,5 @@
 import { dropBySlug, dropPrice, formatMoney, kitItems, site } from "@/content";
+import { clubEmail, clubOwnerEmail } from "@/lib/club";
 import { accessUrl, button, esc, layout, mailer, saveContact } from "@/lib/server";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -61,6 +62,10 @@ ${kitUrl ? button(kitUrl, "Get the kit") : "<p>I'll send your download link in a
 ${kitUrl ? button(kitUrl, "Get the kit") : "<p>I'll send your download link in a separate email shortly.</p>"}
 <p>Every week I'll also send you my free newsletter on building, filming, editing and marketing. Reply any time and tell me what you want to learn first.</p><p>Kwame<br>18K Intelligence</p>`,
   },
+  club: {
+    subject: "You're in the 18K Club: what happens next",
+    body: () => clubEmail(),
+  },
   shotlist: {
     subject: "Your free shot list pack",
     body: () => shotListPack(),
@@ -73,7 +78,7 @@ ${kitUrl ? button(kitUrl, "Get the kit") : "<p>I'll send your download link in a
 } as const;
 
 /**
- * Email-list signups. "shotlist" was the home page's free pack form, taken off in December 2026 and kept so a cached page still works. The "On the way" form is the waitlist (the same, with the Starter Kit); the kit form is the kit. "courses", "newsletter" and "early" are older forms, kept so a cached page still works.
+ * Email-list signups. "shotlist" was the home page's free pack form, taken off in December 2026 and kept so a cached page still works. "club" is the Club page's join form. The "On the way" form is the waitlist (the same, with the Starter Kit); the kit form is the kit. "courses", "newsletter" and "early" are older forms, kept so a cached page still works.
  */
 export async function POST(request: Request) {
   const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
@@ -114,6 +119,9 @@ export async function POST(request: Request) {
   }
   if (source === "waitlist" && m.ownerTo) {
     await m.resend.emails.send({ from: m.from, to: m.ownerTo, subject: "New 18K waitlist signup", html: layout(`<p>${esc(email)} joined the waitlist for the packs and videos.</p>`) });
+  }
+  if (source === "club" && m.ownerTo) {
+    await m.resend.emails.send({ from: m.from, to: m.ownerTo, subject: `New Club member: ${email}`, html: layout(clubOwnerEmail(email)) });
   }
   if (source === "early" && m.ownerTo) {
     await m.resend.emails.send({ from: m.from, to: m.ownerTo, subject: "New 18K early-access signup", html: layout(`<p>${esc(email)} joined the list for courses and the Club.</p>`) });

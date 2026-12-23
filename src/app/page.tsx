@@ -310,8 +310,8 @@ export default function Home() {
                 <div className="ln-head">
                   <h3>Packs and videos on the way</h3>
                   <p>
-                    {coming.length > 0 ? "Packs, videos and a members' club. " : "A members' club. "}Join the waitlist to hear first when each one
-                    drops.
+                    {clubIsOpen ? "The 18K Club is open now. " : coming.length > 0 ? "Packs, videos and a members' club. " : "A members' club. "}Join the
+                    waitlist to hear first when each {clubIsOpen ? "pack and video" : "one"} drops.
                   </p>
                 </div>
                 {/* Each pack is one closed row: its name and where it stands; tap it to read what it is (and, for the guide, to pre-order). */}
