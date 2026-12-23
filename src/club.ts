@@ -20,7 +20,7 @@ export const club = {
   currency: "gbp",
   /** The first members pay the founding price for as long as they stay. After that, new members pay `standardPrice`. */
   foundingPlaces: 30,
-  standardPrice: 4900,
+  standardPrice: 7900,
   /** One-to-one members at any one time. Each gets an hour of Kwame's month. */
   oneToOnePlaces: 5,
   /** Full refund within this many days of joining. Covers the UK's 14-day right to cancel. */
@@ -29,13 +29,13 @@ export const club = {
     {
       slug: "18k-club",
       name: "The 18K Club",
-      price: 2900,
+      price: 4900,
       summary: "Three live sessions a month, a London meetup, and the private group where you get my feedback.",
     },
     {
       slug: "18k-club-one-to-one",
       name: "The 18K Club + one to one",
-      price: 14900,
+      price: 19900,
       summary: "Everything in the Club, plus one 60-minute call a month with me, just on what you're working on.",
     },
   ] as ClubPlan[],
