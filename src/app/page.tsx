@@ -13,6 +13,7 @@ import { Journey } from "@/components/journey";
 import { OpenOnHash } from "@/components/open-on-hash";
 import { CURRENCY, dropPrice, formatMoney, formatPrice, journey, kitItems, site } from "@/content";
 import { bookingSrc } from "@/lib/booking";
+import { clubOpen } from "@/lib/club";
 import { accessUrl } from "@/lib/server";
 
 /**
@@ -48,6 +49,7 @@ function FaqAsk({ className }: { className: string }) {
 
 export default function Home() {
   const live = site.products.filter((p) => p.live);
+  const clubIsOpen = clubOpen();
   const coming = site.products.filter((p) => !p.live);
   const kitList = listOf(kitItems().map((k) => k.phrase));
   // Each drop: on pre-order before its day, then out (when there's an access link to send) or nearly ready.
@@ -308,8 +310,8 @@ export default function Home() {
                 <div className="ln-head">
                   <h3>Packs and videos on the way</h3>
                   <p>
-                    {coming.length > 0 ? "Packs, videos and a members' club. " : "A members' club. "}Join the waitlist to hear first when each one
-                    drops.
+                    {clubIsOpen ? "The 18K Club is open now. " : coming.length > 0 ? "Packs, videos and a members' club. " : "A members' club. "}Join the
+                    waitlist to hear first when each {clubIsOpen ? "pack and video" : "one"} drops.
                   </p>
                 </div>
                 {/* Each pack is one closed row: its name and where it stands; tap it to read what it is (and, for the guide, to pre-order). */}
@@ -389,11 +391,14 @@ export default function Home() {
                         <span className="pack-name">
                           <b>The 18K Club</b>
                         </span>
-                        <span className="pack-status">Coming soon</span>
+                        <span className={clubIsOpen ? "pack-status on" : "pack-status"}>{clubIsOpen ? "Open now" : "Coming soon"}</span>
                       </summary>
                       <div className="pack-body">
                         <span className="kind">Community</span>
-                        <p>Monthly live build sessions, feedback on your content, sites and apps, and early access to every pack.</p>
+                        <p>Three live sessions a month, a London meetup, a private group for feedback on your work, and early access to every pack.</p>
+                        <p>
+                          <a href="/club">{clubIsOpen ? "See the Club and join" : "See what's in the Club"}</a>
+                        </p>
                       </div>
                     </details>
                   </li>
@@ -492,9 +497,14 @@ export default function Home() {
                   You can learn with me one to one, in my 18K Club community, where I&apos;ll teach in groups, or through my packs.
                   They&apos;re all paid. One-to-one is built around you. Tell me what you want to learn and how often, on a free call or in a
                   question below, and I&apos;ll give you a price.{" "}
-                  {guide?.preorder
-                    ? `The first pack drops on ${guide.day} and the Club is on the way, so join the waitlist to hear first.`
-                    : "The Club is on the way, so join the waitlist to hear first."}
+                  {guide?.preorder ? `The first pack drops on ${guide.day}. ` : ""}
+                  {clubIsOpen ? (
+                    <>
+                      The Club is open now: <a href="/club">see what you get and join</a>.
+                    </>
+                  ) : (
+                    "The Club is on the way, so join the waitlist to hear first."
+                  )}
                 </p>
               </details>
               {guide && (

@@ -1,0 +1,227 @@
+import type { Metadata } from "next";
+import { club } from "@/club";
+import { BuyButton } from "@/components/buy-button";
+import { CaptureForm } from "@/components/capture-form";
+import { CookieSettingsButton } from "@/components/cookie-consent";
+import { formatMoney } from "@/content";
+import { clubOffer, clubTakesCards, comingUp } from "@/lib/club";
+
+const description =
+  "Learn to build with AI, film, edit, market and sell with Kwame: three live sessions a month, a London meetup and a private group for feedback on your work.";
+
+export const metadata: Metadata = {
+  title: "The 18K Club",
+  description,
+  openGraph: { title: "The 18K Club", description, type: "website" },
+};
+
+/** Places left and past sessions are worked out again every 10 minutes. */
+export const revalidate = 600;
+
+const money = (pence: number) => formatMoney(pence, club.currency);
+
+export default async function Club() {
+  const cards = clubTakesCards();
+  const offer = await clubOffer();
+  const [main, oneToOne] = club.plans;
+  const sessions = comingUp();
+
+  return (
+    <div className="gut">
+      <div className="wrap club">
+        <header className="fn-top">
+          <a className="wordmark" href="/">
+            <b>18k</b>intelligence
+          </a>
+        </header>
+
+        <main>
+          <section className="club-hero" aria-labelledby="club-h">
+            <div className="club-say">
+              <h1 id="club-h">The 18K Club</h1>
+              <p className="lede">Learn to build with AI, film, edit, market and sell with me, live, every month.</p>
+              <div className="club-offer">
+                <p className="club-price">
+                  <b>{money(offer.amount)}</b> a month
+                </p>
+                <p>
+                  {offer.founding
+                    ? `That's the price for the first ${club.foundingPlaces} members, and it stays ${money(offer.amount)} for as long as you're in. After that it's ${money(club.standardPrice)}.`
+                    : "Your price stays the same for as long as you're a member."}
+                </p>
+                {cards ? (
+                  <>
+                    <div className="club-buy">
+                      <BuyButton slug={main.slug} name={main.name} value={offer.amount / 100} currency={club.currency} label={`Join for ${money(offer.amount)} a month`} />
+                    </div>
+                    <small>
+                      Cancel online any time. Full refund within {club.refundDays} days. <a href="/club/terms">Terms</a>
+                    </small>
+                  </>
+                ) : (
+                  <CaptureForm
+                    id="club-email"
+                    source={club.payments ? "waitlist" : "club"}
+                    label={club.payments ? "It opens soon. Join the waitlist and you'll get the link first." : "Put your email in to join. I'll send you what happens next."}
+                    button={club.payments ? "Join the waitlist" : "Join the Club"}
+                    note={
+                      <>
+                        Plus my free newsletter, one email a week. Unsubscribe anytime. <a href="/privacy">Privacy</a>
+                      </>
+                    }
+                  />
+                )}
+              </div>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="club-photo" src="/journey/ch09.jpg" width={1280} height={800} alt="Kwame on a hillside at dusk with a laptop in his hand and city lights behind him" />
+          </section>
+
+          <section aria-labelledby="club-get">
+            <h2 id="club-get">What you get every month</h2>
+            <dl className="club-list">
+              <div>
+                <dt>A seminar</dt>
+                <dd>I teach one skill from start to finish, then take your questions.</dd>
+              </div>
+              <div>
+                <dt>A live build</dt>
+                <dd>I make something on screen and you make yours alongside me.</dd>
+              </div>
+              <div>
+                <dt>A feedback night</dt>
+                <dd>Bring your website, app, video or page and I tell you what I&apos;d change first.</dd>
+              </div>
+              <div>
+                <dt>A London meetup</dt>
+                <dd>Meet me and the other members in person. Pay only for your own travel, food and drinks.</dd>
+              </div>
+              <div>
+                <dt>The private group</dt>
+                <dd>It&apos;s on Telegram. Ask questions, share wins and post your work. I give feedback in there every Tuesday and Friday.</dd>
+              </div>
+              <div>
+                <dt>Recordings and early packs</dt>
+                <dd>Every online session is recorded for you. You also get each new pack before it goes on the site.</dd>
+              </div>
+            </dl>
+          </section>
+
+          {sessions.length > 0 && (
+            <section aria-labelledby="club-next">
+              <h2 id="club-next">Coming up</h2>
+              <ul className="club-dates">
+                {sessions.map((s) => (
+                  <li key={s.when}>
+                    <p className="when">
+                      {s.when}
+                      <span>
+                        {s.kind}. {s.where}.
+                      </span>
+                    </p>
+                    <div>
+                      <h3>{s.title}</h3>
+                      <p>{s.text}</p>
+                      <p>
+                        <b>Bring:</b> {s.bring}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <p className="club-note">All times are UK time. I record the online ones, so you can catch up if you miss one.</p>
+            </section>
+          )}
+
+          <section aria-labelledby="club-plan">
+            <h2 id="club-plan">What we cover first</h2>
+            <dl className="club-list three">
+              {club.months.map((m) => (
+                <div key={m.month}>
+                  <dt>
+                    {m.month}: {m.topic.charAt(0).toLowerCase() + m.topic.slice(1)}
+                  </dt>
+                  <dd>{m.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <section className="club-one" aria-labelledby="club-1">
+            <div>
+              <h2 id="club-1">Want me one to one?</h2>
+              <p>
+                {oneToOne.summary} We pick the time together. I keep this to {club.oneToOnePlaces} people so I can do it properly.
+              </p>
+            </div>
+            <div className="club-one-buy">
+              <p className="club-price">
+                <b>{money(oneToOne.price)}</b> a month
+              </p>
+              {cards && offer.oneToOneOpen ? (
+                <BuyButton slug={oneToOne.slug} name={oneToOne.name} value={oneToOne.price / 100} currency={club.currency} label="Join with one to one" />
+              ) : (
+                <p>{!club.payments ? "Join the Club, then message me in the group and we'll set it up." : offer.oneToOneOpen ? "Opens with the Club." : "Full right now. Members hear first when a place opens."}</p>
+              )}
+            </div>
+          </section>
+
+          <section aria-labelledby="club-faq">
+            <h2 id="club-faq">Before you join</h2>
+            <div className="faq club-faq">
+              <details>
+                <summary>I&apos;m a complete beginner. Is it for me?</summary>
+                <p>Yes. You don&apos;t need to have written code or edited a video before. You&apos;ll want a laptop for the build sessions, and your phone is fine for filming.</p>
+              </details>
+              <details>
+                <summary>Do I need to pay for any tools?</summary>
+                <p>For building with AI I use Claude Code, which needs a paid Claude plan. You can watch the first build and decide after. You don&apos;t have to buy anything else to take part.</p>
+              </details>
+              <details>
+                <summary>What if I can&apos;t make a session?</summary>
+                <p>I record the online ones and post them in the group, so you can catch up and ask me questions there.</p>
+              </details>
+              <details>
+                <summary>I don&apos;t live in London. Is it still worth it?</summary>
+                <p>Everything except the monthly meetup is online: the three live sessions, the recordings, the group and my feedback.</p>
+              </details>
+              {!club.payments && (
+                <details>
+                  <summary>How do I pay?</summary>
+                  <p>Not on this page. I&apos;ll message you about payment myself once you&apos;ve joined.</p>
+                </details>
+              )}
+              <details id="cancel">
+                <summary>How do I cancel?</summary>
+                {club.payments ? (
+                  <p>
+                    <a href="/club/manage">Go to your membership page</a>, sign in with your email and press cancel. You keep access until the
+                    end of the month you&apos;ve paid for. If you get stuck, reply to your welcome email and I&apos;ll do it for you.
+                  </p>
+                ) : (
+                  <p>Tell me in the group, or reply to any email from me. There&apos;s no notice period. If you&apos;ve paid for the month, you keep access until it ends.</p>
+                )}
+              </details>
+              <details>
+                <summary>What if it isn&apos;t for me?</summary>
+                <p>Reply to your welcome email within {club.refundDays} days of {club.payments ? "joining" : "your first payment"} and I&apos;ll refund you in full. You don&apos;t need to give a reason.</p>
+              </details>
+              <details>
+                <summary>Will I make money from this?</summary>
+                <p>I can&apos;t promise that. I&apos;ll teach you what I use in my own businesses and tell you honestly what I&apos;d fix. The results depend on what you build and who you sell it to.</p>
+              </details>
+            </div>
+          </section>
+        </main>
+
+        <footer className="fn-foot">
+          <span>© {new Date().getFullYear()} 18K Intelligence · Run by Kwame Afrifah-Owusu</span>
+          <a href="/club/terms">Club terms</a>
+          {club.payments && <a href="/club/manage">Manage membership</a>}
+          <a href="/privacy">Privacy</a>
+          <CookieSettingsButton>Cookie settings</CookieSettingsButton>
+        </footer>
+      </div>
+    </div>
+  );
+}

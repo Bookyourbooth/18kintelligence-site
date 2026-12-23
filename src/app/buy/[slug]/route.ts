@@ -1,3 +1,4 @@
+import { clubPlan } from "@/club";
 import { dropBySlug, productBySlug } from "@/content";
 import { startCheckout } from "@/lib/checkout";
 
@@ -11,6 +12,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
   const result = await startCheckout(slug, request);
   if ("url" in result) return Response.redirect(result.url, 303);
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? new URL(request.url).origin;
+  if (clubPlan(slug)) return Response.redirect(`${base}/club`, 303);
   const known = Boolean(productBySlug(slug) || dropBySlug(slug));
   return Response.redirect(`${base}/${known ? `#${slug}` : "#learn"}`, 303);
 }

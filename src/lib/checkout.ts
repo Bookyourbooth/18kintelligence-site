@@ -1,5 +1,7 @@
 import type Stripe from "stripe";
+import { clubPlan } from "@/club";
 import { CURRENCY, dropBySlug, dropPrice, productBySlug } from "@/content";
+import { startClubCheckout } from "@/lib/club";
 import { saleMetadata } from "@/lib/meta-server";
 import { accessUrl, stripe } from "@/lib/server";
 
@@ -13,6 +15,8 @@ export type CheckoutResult = { url: string } | { error: string; status: number }
  * pay. A pack only sells once it is marked live and has an access link to deliver. A drop (site.drops) sells
  * as a pre-order at its pre-order price until it comes out, then at its full price once its access link is set.
  *
+ * `shown` is the price on the button they pressed. Only the Club uses it (lib/club), because its price goes up by itself.
+ *
  * For a buyer who said yes to advertising cookies, the checkout also keeps what the webhook needs to report
  * the sale to Meta (lib/meta-server).
  *
@@ -22,7 +26,8 @@ export type CheckoutResult = { url: string } | { error: string; status: number }
  * the tick box until a terms of service URL is saved in the Dashboard's public details; until then checkout still
  * works and shows the policy beside the pay button instead.
  */
-export async function startCheckout(slug: string, request: Request): Promise<CheckoutResult> {
+export async function startCheckout(slug: string, request: Request, shown?: number): Promise<CheckoutResult> {
+  if (clubPlan(slug)) return startClubCheckout(slug, request, shown);
   const product = productBySlug(slug);
   const drop = product ? undefined : dropBySlug(slug);
   if (!product && !drop) return { error: "That product isn't available.", status: 404 };

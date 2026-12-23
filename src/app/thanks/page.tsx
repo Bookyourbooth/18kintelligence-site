@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { clubPlan } from "@/club";
 import { dropBySlug, productBySlug } from "@/content";
 import { stripe } from "@/lib/server";
 
@@ -10,12 +11,14 @@ export default async function Thanks({ searchParams }: { searchParams: Promise<{
   let product = "";
   let email = "";
   let preorderDay = "";
+  let member = false;
   if (stripe && session_id?.startsWith("cs_")) {
     try {
       const s = await stripe.checkout.sessions.retrieve(session_id);
       if (s.payment_status === "paid") {
         const slug = s.metadata?.slug ?? "";
         const drop = dropBySlug(slug);
+        member = Boolean(clubPlan(slug));
         product = productBySlug(slug)?.name ?? drop?.name ?? "";
         if (drop && s.metadata?.preorder === "yes") preorderDay = drop.day;
         email = s.customer_details?.email ?? "";
@@ -31,9 +34,14 @@ export default async function Thanks({ searchParams }: { searchParams: Promise<{
         <a className="label g" href="/" style={{ textDecoration: "none" }}>
           ← 18K Intelligence
         </a>
-        <h1>{preorderDay ? "Your pre-order is in" : product ? `You're in. ${product} is yours.` : "Thank you for your order."}</h1>
+        <h1>{member ? "You're in the 18K Club" : preorderDay ? "Your pre-order is in" : product ? `You're in. ${product} is yours.` : "Thank you for your order."}</h1>
         <p className="lede">
-          {preorderDay ? (
+          {member ? (
+            <>
+              Your link to the group is on its way to {email ? <b style={{ color: "var(--ink)" }}>{email}</b> : "the email you used at checkout"}.
+              Open it on the phone you use for Telegram, ask to join, and I&apos;ll let you in.
+            </>
+          ) : preorderDay ? (
             <>
               Thanks for pre-ordering the {product.toLowerCase()}. It drops on {preorderDay}, and I&apos;ll email it to{" "}
               {email ? <b style={{ color: "var(--ink)" }}>{email}</b> : "the email you used at checkout"} that day. Your confirmation is on its

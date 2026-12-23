@@ -16,7 +16,7 @@ export function BuyButton({ slug, name, value, currency, label = "Buy now" }: { 
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ slug }),
+        body: JSON.stringify({ slug, value }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.url) {
