@@ -29,7 +29,7 @@ export function clubEmail(): string {
   return `<p>Hey,</p><p>Thanks for asking to join the 18K Club. ${link ? "Here's how to get in:" : "I let people into the Telegram group by hand, so I'll send you your link myself. While you wait:"}</p>
 <ol style="padding-left:20px"><li>Get Telegram on your phone if you don't have it. It's free.</li>${
     link ? "<li>Press the button below and ask to join, with the Telegram name you gave me. I check everyone myself, so it can take a few hours.</li>" : ""
-  }<li>${link ? "Once you're in" : "When you're in"}, say hello in Introductions: who you are and the one thing you want to build or learn first. I'll reply with where I'd start.</li></ol>
+  }<li>${link ? "Once you're in" : "When you're in"}, say hello in Chat: who you are and the one thing you want to build or learn first. I'll reply with where I'd start.</li></ol>
 ${link ? button(link, "Ask to join the group") : ""}
 ${dates ? `<p>Put these in your diary (UK time):</p><ul style="padding-left:20px">${dates}</ul>` : ""}
 <p>${showsPrice() ? "You don't pay on the website. I'll message you about payment myself." : `${club.freeNote} ${club.feeNote} Nothing gets charged without you paying it.`}</p>
@@ -188,7 +188,7 @@ export async function clubJoined(session: Stripe.Checkout.Session): Promise<bool
         subject: "You're in the 18K Club",
         html: layout(
           `${hey(name)}<p>Welcome to the Club. Here's how to get in:</p>
-<ol style="padding-left:20px"><li>Get Telegram on your phone if you don't have it. It's free.</li><li>Press the button below and ask to join. I check each name by hand, so it can take a few hours.</li><li>Once you're in, say hello in Introductions: who you are and the one thing you want to build or learn first. I'll reply with where I'd start.</li></ol>
+<ol style="padding-left:20px"><li>Get Telegram on your phone if you don't have it. It's free.</li><li>Press the button below and ask to join. I check each name by hand, so it can take a few hours.</li><li>Once you're in, say hello in Chat: who you are and the one thing you want to build or learn first. I'll reply with where I'd start.</li></ol>
 ${link ? button(link, "Ask to join the group") : "<p>Your invite link is on its way in a separate email.</p>"}
 ${next ? `<p><b>Next up:</b> ${esc(next.kind)}, ${esc(next.when)}. ${esc(next.title)}. The link to join is pinned in the group.</p>` : ""}
 <p><b>Your membership:</b> ${esc(plan.name)}, ${paid} a month. It renews every month on the date you joined until you cancel, and your price stays the same for as long as you're a member. <a href="${site.url}/club/manage">Cancel or change your card online</a> any time and you keep access until the end of the month you've paid for.</p>
