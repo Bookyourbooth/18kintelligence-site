@@ -18,7 +18,10 @@ export default function Refunds() {
           ← 18K Intelligence
         </a>
         <h1>Refunds</h1>
-        <p>This covers the packs and videos you buy on this site, pre-orders included.</p>
+        <p>
+          This covers the packs and videos you buy on this site, pre-orders included. The 18K Club is a monthly membership with its own
+          refunds and cancelling, in the <a href="/club/terms">Club terms</a>.
+        </p>
         <h2>Pre-orders</h2>
         <p>
           Changed your mind? You can get a full refund any time before it comes out. Reply to your confirmation email and I&apos;ll

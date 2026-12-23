@@ -1,6 +1,8 @@
 import { after } from "next/server";
 import type Stripe from "stripe";
+import { clubPlan } from "@/club";
 import { dropBySlug, formatMoney, productBySlug, site } from "@/content";
+import { clubJoined, clubLeft } from "@/lib/club";
 import { postToMeta, purchaseEvent } from "@/lib/meta-server";
 import { accessUrl, button, esc, layout, mailer, saveContact, stripe } from "@/lib/server";
 
@@ -31,6 +33,12 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid signature" }, { status: 400 });
   }
 
+  // Sent only if the endpoint in Stripe listens for it (README, "The 18K Club").
+  if (event.type === "customer.subscription.deleted") {
+    await clubLeft(event.data.object);
+    return Response.json({ received: true });
+  }
+
   if (event.type !== "checkout.session.completed" && event.type !== "checkout.session.async_payment_succeeded") {
     return Response.json({ received: true });
   }
@@ -39,6 +47,10 @@ export async function POST(request: Request) {
   if (session.payment_status !== "paid") return Response.json({ received: true });
 
   const slug = session.metadata?.slug ?? "";
+  if (clubPlan(slug)) {
+    // 500 so Stripe tries again, instead of a paying member never getting in.
+    return (await clubJoined(session)) ? Response.json({ received: true }) : Response.json({ error: "Welcome email failed" }, { status: 500 });
+  }
   const product = productBySlug(slug);
   const drop = product ? undefined : dropBySlug(slug);
   const item = product ?? drop;

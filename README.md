@@ -1,7 +1,7 @@
 # 18K Intelligence website
 
 Personal brand site: free 30-minute calls booked through Cal.com, the free Starter Kit and weekly email, digital
-products sold through Stripe, and the 18K Club waitlist. Next.js 16 (App Router) · React 19 · TypeScript. Node 22 (`.nvmrc`).
+products sold through Stripe, and the 18K Club (`/club`). Next.js 16 (App Router) · React 19 · TypeScript. Node 22 (`.nvmrc`).
 
 ## What it does
 
@@ -69,6 +69,23 @@ child processes it would otherwise spawn. Don't remove it.
    Copy the signing secret into `STRIPE_WEBHOOK_SECRET`.
 3. Set a product's final price and `live: true` in `src/content.ts`, set its `ACCESS_URL_…`, push.
 4. Buy it with card `4242 4242 4242 4242` and check the access email arrives. Then repeat steps 1–2 with live keys.
+
+
+## The 18K Club
+
+`/club` sells a monthly membership. Prices, places and session dates are in `src/club.ts`; payments and emails are in
+`src/lib/club.ts`; the terms people agree to are `/club/terms`.
+
+- **Opening it:** set `ACCESS_URL_18K_CLUB` to the Telegram invite link (one that needs admin approval). Until it's set,
+  the page shows the waitlist and checkout refuses. Remove it to stop new sign-ups; members aren't affected.
+- **Prices** are made in Stripe the first time each one is used, so there's nothing to set up there. Changing a price in
+  `src/club.ts` makes a new one and leaves existing members on theirs.
+- **Places:** the first 30 who pay get the founding price, counted in Stripe. People who leave still count. One-to-one
+  places free up when someone leaves.
+- **Cancelling:** `/club/manage` sends members to Stripe's own page, set up on first use.
+- **Leavers:** add `customer.subscription.deleted` to the webhook's events in Stripe to get the "take them out of the
+  group" email. Without it, check Stripe for cancelled members by hand.
+- **Dates:** each session leaves the page when it ends. Add the next month's before the last one goes.
 
 ## Cal.com
 
