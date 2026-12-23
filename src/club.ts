@@ -94,7 +94,7 @@ export const club = {
       where: "In person, in London",
       title: "Meet me and the other members",
       text: "We go through what everyone's building and what you want to make in February. I post the place in the group a week before.",
-      bring: "What you're working on, on your phone or laptop. You pay only for your own travel, food and drinks.",
+      bring: "What you're working on, on your phone or laptop.",
     },
   ],
 

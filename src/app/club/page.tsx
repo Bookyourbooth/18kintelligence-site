@@ -120,7 +120,7 @@ export default async function Club() {
               </div>
               <div>
                 <dt>A London meetup</dt>
-                <dd>Meet me and the other members in person. Pay only for your own travel, food and drinks.</dd>
+                <dd>Meet me and the other members in person.</dd>
               </div>
               <div>
                 <dt>The private group</dt>
