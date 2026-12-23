@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { club, showsPrice } from "@/club";
+import { BookSheet } from "@/components/book-sheet";
 import { BuyButton } from "@/components/buy-button";
 import { CaptureForm } from "@/components/capture-form";
 import { CookieSettingsButton } from "@/components/cookie-consent";
 import { formatMoney } from "@/content";
+import { bookingSrc } from "@/lib/booking";
 import { clubOffer, clubTakesCards, comingUp } from "@/lib/club";
 
 const description =
@@ -19,11 +21,23 @@ export const metadata: Metadata = {
 export const revalidate = 600;
 
 const money = (pence: number) => formatMoney(pence, club.currency);
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** What Kwame needs to match a sign-up to a request in the Telegram group, and to know who sent them. */
+const JOIN_FIELDS = [
+  {
+    name: "telegram",
+    label: "Your name on Telegram",
+    hint: "Your name or @username, so I know it's you when you ask to join the group.",
+    error: "Add your name on Telegram, so I know it's you.",
+  },
+  { name: "invitedBy", label: "Who invited you? (optional)" },
+];
 
 export default async function Club() {
   const cards = clubTakesCards();
   const offer = await clubOffer();
-  const [main, oneToOne] = club.plans;
+  const [main] = club.plans;
   const sessions = comingUp();
 
   return (
@@ -40,7 +54,7 @@ export default async function Club() {
             <div className="club-say">
               <h1 id="club-h">The 18K Club</h1>
               <p className="lede">Learn to build with AI, film, edit, market and sell with me, live, every month.</p>
-              <div className="club-offer">
+              <div className="club-offer" id="join">
                 {showsPrice() ? (
                   <>
                     <p className="club-price">
@@ -53,7 +67,12 @@ export default async function Club() {
                     </p>
                   </>
                 ) : (
-                  <p>{club.feeNote}</p>
+                  <>
+                    <p className="club-price">
+                      <b>Free</b> for now
+                    </p>
+                    <p>{club.feeNote}</p>
+                  </>
                 )}
                 {cards ? (
                   <>
@@ -68,8 +87,9 @@ export default async function Club() {
                   <CaptureForm
                     id="club-email"
                     source={club.payments ? "waitlist" : "club"}
-                    label={club.payments ? "It opens soon. Join the waitlist and you'll get the link first." : "Put your email in to join. I'll send you what happens next."}
-                    button={club.payments ? "Join the waitlist" : "Join the Club"}
+                    label={club.payments ? "It opens soon. Join the waitlist and you'll get the link first." : "Ask to join. I check everyone myself before I let them in."}
+                    button={club.payments ? "Join the waitlist" : "Ask to join"}
+                    extras={club.payments ? undefined : JOIN_FIELDS}
                     note={
                       <>
                         Plus my free newsletter, one email a week. Unsubscribe anytime. <a href="/privacy">Privacy</a>
@@ -100,7 +120,7 @@ export default async function Club() {
               </div>
               <div>
                 <dt>A London meetup</dt>
-                <dd>Meet me and the other members in person. Pay only for your own travel, food and drinks.</dd>
+                <dd>Meet me and the other members in person.</dd>
               </div>
               <div>
                 <dt>The private group</dt>
@@ -153,24 +173,28 @@ export default async function Club() {
             </dl>
           </section>
 
-          <section className="club-one" aria-labelledby="club-1">
-            <div>
-              <h2 id="club-1">Want me one to one?</h2>
-              <p>
-                {oneToOne.summary} We pick the time together. I keep this to {club.oneToOnePlaces} people so I can do it properly.
-              </p>
-            </div>
-            <div className="club-one-buy">
-              {showsPrice() && (
-                <p className="club-price">
-                  <b>{money(oneToOne.price)}</b> a month
+          {/* Gold, because this button is the free call. */}
+          <section id="more" aria-labelledby="club-more">
+            <h2 id="club-more">More ways to learn with me</h2>
+            <div className="club-more">
+              <div id="one-to-one">
+                <h3>One to one</h3>
+                <p>
+                  {cap(club.oneToOne.calls)} a month with me, just on what you&apos;re working on, plus everything in the Club. I take{" "}
+                  {club.oneToOne.places} people at a time.
                 </p>
-              )}
-              {cards && offer.oneToOneOpen ? (
-                <BuyButton slug={oneToOne.slug} name={oneToOne.name} value={oneToOne.price / 100} currency={club.currency} label="Join with one to one" />
-              ) : (
-                <p>{!club.payments ? "Join the Club, then message me in the group and we'll set it up." : offer.oneToOneOpen ? "Opens with the Club." : "Full right now. Members hear first when a place opens."}</p>
-              )}
+                <p>It&apos;s paid. Book a free call first and tell me what you want to do. If it&apos;s right for you, I&apos;ll give you the price there.</p>
+                <a className="btn au" href={bookingSrc(club.oneToOne.focus, "/club")} target="_blank" rel="noopener noreferrer" data-booked-from="/club" data-focus={club.oneToOne.focus}>
+                  Book a free call
+                </a>
+              </div>
+              <div id="courses">
+                <h3>My courses</h3>
+                <p>They come out {club.coursesWhen}. Join the Club and I&apos;ll email you as soon as they&apos;re ready.</p>
+                <a className="btn ink" href="#join">
+                  Join the Club
+                </a>
+              </div>
             </div>
           </section>
 
@@ -195,14 +219,25 @@ export default async function Club() {
               </details>
               {!club.payments && (
                 <details>
-                  <summary>How do I pay?</summary>
+                  <summary>{showsPrice() ? "How do I pay?" : "Is it free?"}</summary>
                   <p>
                     {showsPrice()
                       ? "Not on this page. I'll message you about payment myself once you've joined."
-                      : "Not on this page. Once I've announced the monthly fee, I'll message you about how to pay."}
+                      : `Yes, for now. ${club.feeNote} When I do, I'll message you about how to pay, and you can leave if you'd rather not. Nothing gets charged without you paying it.`}
                   </p>
                 </details>
               )}
+              <details>
+                <summary>How does one to one work?</summary>
+                <p>
+                  Book a free 30-minute call and tell me what you&apos;re working on. If it&apos;s right for both of us, I send you a payment link and we pick your two
+                  calls for the month. You pay a month at a time and you can stop whenever you like.
+                </p>
+              </details>
+              <details>
+                <summary>Can I invite someone?</summary>
+                <p>Yes. Send them this page. I check everyone myself before they join, so an invite doesn&apos;t guarantee a place.</p>
+              </details>
               <details id="cancel">
                 <summary>How do I cancel?</summary>
                 {club.payments ? (
@@ -216,7 +251,7 @@ export default async function Club() {
               </details>
               <details>
                 <summary>What if it isn&apos;t for me?</summary>
-                <p>Reply to your welcome email within {club.refundDays} days of {club.payments ? "joining" : "your first payment"} and I&apos;ll refund you in full. You don&apos;t need to give a reason.</p>
+                <p>{showsPrice() ? "Reply" : "It's free for now, so you can leave whenever you like. Once there's a fee, reply"} to your welcome email within {club.refundDays} days of {club.payments ? "joining" : "your first payment"} and I&apos;ll refund you in full. You don&apos;t need to give a reason.</p>
               </details>
               <details>
                 <summary>Will I make money from this?</summary>
@@ -234,6 +269,7 @@ export default async function Club() {
           <CookieSettingsButton>Cookie settings</CookieSettingsButton>
         </footer>
       </div>
+      <BookSheet />
     </div>
   );
 }

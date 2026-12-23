@@ -4,6 +4,9 @@ import { accessUrl, button, esc, layout, mailer, saveContact } from "@/lib/serve
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/** A short line of text someone typed, on one line. */
+const line = (v: unknown) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, 80) : "");
+
 /** "a, b and c" */
 const listOf = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
 
@@ -63,7 +66,7 @@ ${kitUrl ? button(kitUrl, "Get the kit") : "<p>I'll send your download link in a
 <p>Every week I'll also send you my free newsletter on building, filming, editing and marketing. Reply any time and tell me what you want to learn first.</p><p>Kwame<br>18K Intelligence</p>`,
   },
   club: {
-    subject: "You're in the 18K Club: what happens next",
+    subject: "Joining the 18K Club: what happens next",
     body: () => clubEmail(),
   },
   shotlist: {
@@ -121,7 +124,10 @@ export async function POST(request: Request) {
     await m.resend.emails.send({ from: m.from, to: m.ownerTo, subject: "New 18K waitlist signup", html: layout(`<p>${esc(email)} joined the waitlist for the packs and videos.</p>`) });
   }
   if (source === "club" && m.ownerTo) {
-    await m.resend.emails.send({ from: m.from, to: m.ownerTo, subject: `New Club member: ${email}`, html: layout(clubOwnerEmail(email)) });
+    // A page left open from before the form asked for a Telegram name sends none, so the note says when it's missing.
+    const telegram = line(body.telegram);
+    const note = clubOwnerEmail({ email, telegram, invitedBy: line(body.invitedBy) });
+    await m.resend.emails.send({ from: m.from, to: m.ownerTo, replyTo: email, subject: `Wants to join the Club: ${telegram || email}`, html: layout(note) });
   }
   if (source === "early" && m.ownerTo) {
     await m.resend.emails.send({ from: m.from, to: m.ownerTo, subject: "New 18K early-access signup", html: layout(`<p>${esc(email)} joined the list for courses and the Club.</p>`) });

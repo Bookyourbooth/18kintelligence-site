@@ -77,7 +77,7 @@ export function packEmail(f: Funnel, e: Entry): { subject: string; html: string 
   } else {
     // Learners joined the list with this sign-up, and the list hears first.
     parts.push(
-      "<p>My courses and the 18K Club open soon. You're on my list, so you'll hear first, and founding members keep their price for life.</p><p>Reply any time and tell me what you're working on.</p>",
+      `<p>The 18K Club is open, and it's free for now. We go live three times a month and meet up in London. <a href="${esc(`${site.url}/club`)}" style="color:#d4af5a">See what you get</a>.</p><p>My courses open soon. You're on my list, so you'll hear first. Reply any time and tell me what you're working on.</p>`,
     );
   }
   parts.push(SIGN_OFF);
