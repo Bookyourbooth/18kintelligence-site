@@ -410,6 +410,7 @@ const LISTS = {
   shotlist: "Shot list pack",
   roadmap: "AI roadmap pack",
   content: "$39 content stack pack",
+  setup: "Claude Code starter kit",
 } as const;
 
 /**
