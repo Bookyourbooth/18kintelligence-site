@@ -6,23 +6,35 @@
  * quotes. A product only takes payment once `live` is true.
  */
 
+/** The four things Kwame does, in the order Kwame gave them (29 Dec 2026). Every pack goes under one of them on the home page. */
+export const SKILLS = [
+  { id: "ai", name: "Build with AI", line: "Websites, apps, AI agents and automations. You don't need to know how to code." },
+  { id: "marketing", name: "Marketing", line: "Get people to find you and want what you sell." },
+  { id: "content", name: "Content", line: "Plan it, film it, edit it and post it." },
+  { id: "sales", name: "Sales", line: "Turn the people watching into people who pay." },
+] as const;
+export type SkillId = (typeof SKILLS)[number]["id"];
+
+/** A free pack on the home page. `href` is its own page (src/funnels.ts); without one, it comes with the waitlist. */
+export type FreePack = { skill: SkillId; name: string; line: string; href?: string };
+
 export type Product = {
   slug: string;
+  /** The heading it sits under. */
+  skill: SkillId;
   name: string;
   kind: string;
-  /** The two lines of type on the product cover; the second is gold. */
-  cover: [string, string];
   flagship?: boolean;
   summary: string;
   points: string[];
-  /** Short facts under the cover, e.g. "12 lessons", "3h 40m". */
+  /** Short facts, e.g. "12 lessons", "3h 40m". */
   meta: string[];
   /** In the smallest currency unit: 9700 = $97.00. */
   price: number;
   /**
    * Off until the price is final and the access link is set
-   * (ACCESS_URL_<SLUG> in the environment). While off, the card says
-   * "Coming soon" and points to the email list instead of checkout.
+   * (ACCESS_URL_<SLUG> in the environment). While off, its row says
+   * "Coming soon" instead of taking payment.
    */
   live: boolean;
 };
@@ -32,6 +44,8 @@ export const CURRENCY = "usd";
 /** A pack or video with a release date, sold as a pre-order until then. Prices are in pence. */
 export type Drop = {
   slug: string;
+  /** The heading it sits under. */
+  skill: SkillId;
   name: string;
   kind: string;
   /** Shown beside the name, e.g. "Drops 10 January". */
@@ -209,7 +223,23 @@ export const site = {
   },
 
   /**
-   * Packs and videos that have a date. Shown first under "On the way", each with a Stripe pre-order button
+   * The free packs, each under its heading. The words come from the packs and their pages. The free shot list pack isn't
+   * here: Kwame had it taken off the home page (PR 34), and it's still at /shotlist for the SHOTLIST comment.
+   */
+  freePacks: [
+    {
+      skill: "ai",
+      name: "The Claude Code starter kit",
+      line: "Six steps to get set up, then five messages to copy that take you from an idea to your first demo.",
+      href: "/setup",
+    },
+    { skill: "ai", name: "The AI roadmap", line: "LLMs, skills, MCP servers, automation and agents, in the order to learn them.", href: "/roadmap" },
+    { skill: "ai", name: "Creator-Builder Starter Kit", line: "The AI tools I build with and a checklist for your first website. It comes with the waitlist." },
+    { skill: "content", name: "The $39 content stack", line: "The 13 tools from my video, what each one costs and how to set it up.", href: "/content" },
+  ] as FreePack[],
+
+  /**
+   * Packs and videos that have a date. Shown under their heading, each with a Stripe pre-order button
    * (api/checkout). Before `dropsAt` a checkout is a pre-order at `preorderPrice` and the buyer gets a
    * "your pre-order is in" email; from `dropsAt` it costs `fullPrice` and only sells once
    * ACCESS_URL_<SLUG> is set, like a pack. Matches the closing card of the free shot list pack.
@@ -217,6 +247,7 @@ export const site = {
   drops: [
     {
       slug: "shot-list-video-guide",
+      skill: "content",
       name: "Shot list video guide",
       kind: "Video guide",
       when: "Drops 10 January",
@@ -231,16 +262,15 @@ export const site = {
     },
   ] as Drop[],
 
-  /** In the order Kwame listed the skills he teaches (14 Dec 2026). */
+  /** What's on the way, each under its heading. Marketing and Sales were one pack until 29 Dec 2026. */
   products: [
     {
       slug: "build-with-ai",
-      name: "Build With AI",
+      skill: "ai",
+      name: "Build With AI pack",
       kind: "Packs and videos",
-      cover: ["Build With", "AI"],
       flagship: true,
-      summary:
-        "Plan, build and launch software with AI: websites, apps, AI agents, automations and content pipelines. If you can describe it, you can build it, and I'll show you how step by step, even if you've never written code.",
+      summary: "Plan, build and launch software with AI, step by step. If you can describe it, you can build it.",
       points: [
         "Turn any idea into a clear plan an AI can build from",
         "Websites and apps, from the first screen to taking payments",
@@ -254,9 +284,9 @@ export const site = {
     },
     {
       slug: "film-it-yourself",
+      skill: "content",
       name: "Film It Yourself",
       kind: "Packs and videos",
-      cover: ["Film It", "Yourself"],
       summary: "Shoot and edit cinematic brand videos on a phone or camera.",
       points: [
         "Camera settings and framing that look expensive",
@@ -269,9 +299,9 @@ export const site = {
     },
     {
       slug: "edit-it-yourself",
+      skill: "content",
       name: "Edit It Yourself",
       kind: "Packs and videos",
-      cover: ["Edit It", "Yourself"],
       summary: "Edit your own videos the way I edit mine, from the first cut to captions, sound and colour.",
       points: [],
       meta: [],
@@ -281,21 +311,33 @@ export const site = {
     },
     {
       slug: "content-os",
+      skill: "content",
       name: "Content OS",
       kind: "Template pack",
-      cover: ["Content", "OS"],
-      summary: "The planning system behind my weekly posting, ready to copy.",
+      summary: "The planning system behind my weekly posting, ready to copy in Notion and Sheets.",
       points: ["Content calendar and idea bank", "Shot lists and script templates", "A weekly routine for one-person teams"],
       meta: ["Notion + Sheets"],
       price: 3700,
       live: false,
     },
     {
-      slug: "marketing-and-sales",
-      name: "Marketing and Sales",
+      slug: "marketing-pack",
+      skill: "marketing",
+      name: "Marketing pack",
       kind: "Packs and videos",
-      cover: ["Marketing", "and Sales"],
-      summary: "Marketing, sales, funnels and digital ads: how I turn viewers into paying customers.",
+      summary: "Marketing, funnels and digital ads, the way I do them.",
+      points: [],
+      meta: [],
+      /** No price yet: set one before `live` goes on. */
+      price: 0,
+      live: false,
+    },
+    {
+      slug: "sales-pack",
+      skill: "sales",
+      name: "Sales pack",
+      kind: "Packs and videos",
+      summary: "How I turn viewers into paying customers.",
       points: [],
       meta: [],
       /** No price yet: set one before `live` goes on. */
@@ -433,7 +475,7 @@ export const journey: JourneyStep[] = [
       "I built the inbound side too. From November 2022 I'd been filming studios on my iPhone to build our Instagram and a waiting list. That content started doing more of the selling for me. It brought in warm leads while I chased the cold ones.",
     ],
     media: { kind: "video", src: "/journey/ch03.mp4", poster: "/journey/ch03.jpg", alt: "", caption: "Filming studio visits for our Instagram from March 2023, and me at a Book Your Booth stand in August 2023", shots: [{ t: 0.0, caption: "Walking into a studio, March 2023" }, { t: 2.47, caption: "Another studio visit, May 2023" }, { t: 5.92, caption: "A studio's page on the app, inside that studio, July 2023" }, { t: 9.63, caption: "SM Studios, July 2023" }, { t: 11.08, caption: "VixMix Studios on the app, inside VixMix, August 2023" }, { t: 12.93, caption: "Heading into a session, September 2023" }, { t: 16.38, caption: "The Book Your Booth hoodie, October 2023" }, { t: 17.53, caption: "Me at a Book Your Booth stand, August 2023" }] },
-    became: { label: "Marketing and Sales", href: "#marketing-and-sales" },
+    became: { label: "Marketing and Sales", href: "#learn-marketing" },
   },
   {
     when: "2023 to January 2024",

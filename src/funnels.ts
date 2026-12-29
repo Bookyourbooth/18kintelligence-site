@@ -290,7 +290,7 @@ export const funnels: Record<FunnelSlug, Funnel> = {
       heading: "Want the full video guide?",
       text: "This pack is the short version. In the full video guide, I explain and show you the shots and how they come out in a video.",
       button: "See the video guide",
-      href: "/#next",
+      href: "/#shot-list-video-guide",
     },
   },
   // The pack is the free three-page AI roadmap (18kintelligence/roadmap-pack on Kwame's Mac, the dark phone version),
@@ -328,7 +328,7 @@ export const funnels: Record<FunnelSlug, Funnel> = {
       heading: "Want to learn it properly?",
       text: "I'm making packs and videos that teach every part of this. Join the waitlist and you'll hear first.",
       button: "Join the waitlist",
-      href: "/#next",
+      href: "/#join",
     },
   },
   // The pack is the $39 content stack (18kintelligence/content-pack on Kwame's Mac, the dark phone version), for the
@@ -365,7 +365,7 @@ export const funnels: Record<FunnelSlug, Funnel> = {
       heading: "Want to learn it properly?",
       text: "I'm making packs and videos that teach every part of this. Join the waitlist and you'll hear first.",
       button: "Join the waitlist",
-      href: "/#next",
+      href: "/#join",
     },
   },
   // The pack is the Claude Code starter kit (18kintelligence/setup-kit on Kwame's Mac, the dark phone version), for the

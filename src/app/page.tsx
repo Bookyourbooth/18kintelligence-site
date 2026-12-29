@@ -1,6 +1,5 @@
 import { BookCard } from "@/components/book-card";
 import { BookSheet } from "@/components/book-sheet";
-import { BuyButton } from "@/components/buy-button";
 import { CaptureForm } from "@/components/capture-form";
 import { HeroMedia } from "@/components/hero-media";
 import { KitLink } from "@/components/kit-link";
@@ -9,10 +8,11 @@ import { MobileMenu } from "@/components/mobile-menu";
 import { ContactForm } from "@/components/contact-form";
 import { CookieSettingsButton } from "@/components/cookie-consent";
 import { Reels } from "@/components/reels";
+import { SkillList } from "@/components/skill-list";
 import { Journey } from "@/components/journey";
 import { OpenOnHash } from "@/components/open-on-hash";
 import { club, showsPrice } from "@/club";
-import { CURRENCY, dropPrice, formatMoney, formatPrice, journey, kitItems, site } from "@/content";
+import { dropPrice, formatMoney, journey, site } from "@/content";
 import { bookingSrc } from "@/lib/booking";
 import { clubOffer, clubOpen, comingUp } from "@/lib/club";
 import { accessUrl } from "@/lib/server";
@@ -22,9 +22,6 @@ import { accessUrl } from "@/lib/server";
  * day (site.drops dropsAt), and shows a Buy button once its access link is set in the environment.
  */
 export const revalidate = 600;
-
-/** "a, b and c" */
-const listOf = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
 
 /**
  * Every booking link points at the Cal.com event itself, dark and tagged as booked from this site, so it works
@@ -54,8 +51,6 @@ export default async function Home() {
   const { amount: clubAmount, founding } = await clubOffer();
   const clubPrice = showsPrice() ? formatMoney(clubAmount, club.currency) : null;
   const sessions = comingUp();
-  const coming = site.products.filter((p) => !p.live);
-  const kitList = listOf(kitItems().map((k) => k.phrase));
   // Each drop: on pre-order before its day, then out (when there's an access link to send) or nearly ready.
   const drops = site.drops.map((d) => {
     const { amount, preorder } = dropPrice(d);
@@ -298,183 +293,41 @@ export default async function Home() {
           </section>
         )}
 
-        {/* The second path: people who want to learn it rather than hire it. No gold here. */}
+        {/* The second path: people who want to learn it rather than hire it. Four headings, and every pack under one. No gold fills. */}
         <section id="learn" className="gut" aria-labelledby="learn-h">
           <div className="wrap">
             <div className="sec-head">
               <h2 id="learn-h">Learn to do it yourself</h2>
-              <p className="lede">
-                I&apos;m teaching every skill I use: building websites, apps and automations with AI, filmmaking, content creation and
-                editing, marketing, sales, funnels and digital ads. Start with the free Starter Kit.
-              </p>
+              <p className="lede">I build with AI, do the marketing, make the content and run the sales. Pick what you want to learn.</p>
             </div>
-
-            {live.length > 0 && (
-              <div id="products" className="products">
-                {live.map((p) => (
-                  <article className="product" id={p.slug} key={p.slug}>
-                    <div className="cover">
-                      {p.flagship && (
-                        <span className="hallmark">
-                          <span>750</span>
-                          <span>Flagship</span>
-                        </span>
-                      )}
-                      <b>
-                        {p.cover[0]} <em>{p.cover[1]}</em>
-                      </b>
-                      <span className="kind">{[p.kind, ...p.meta].join(", ")}</span>
-                    </div>
-                    <div className="product-body">
-                      <p>{p.summary}</p>
-                      <ul className="ticks">
-                        {p.points.map((pt) => (
-                          <li key={pt}>{pt}</li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div className="price-row">
-                      <span className="price">{formatPrice(p.price)}</span>
-                      <BuyButton slug={p.slug} name={p.name} value={p.price / 100} currency={CURRENCY} />
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
-
-            <div className="learn">
-              <div className="learn-kit">
-                <div className="lk-head">
-                  <h3>Creator-Builder Starter Kit</h3>
-                  <span className="hallmark" aria-label="Hallmark: 750, free">
-                    <span>750</span>
-                    <span>Free</span>
-                  </span>
-                </div>
+            {/* Links in the free packs and emails already sent out land here (#next). */}
+            <div id="next">
+              <SkillList drops={drops} />
+            </div>
+            <div className="learn-end">
+              <div id="community" className="le-club">
+                <h3>{clubIsOpen ? "Learn all four in the 18K Club" : "The 18K Club is coming soon"}</h3>
                 <p>
-                  {kitList.charAt(0).toUpperCase() + kitList.slice(1)}. One page you can bookmark, and I add to it as I go.
+                  A community of like-minded people with big goals, where I teach everything I know. {club.included}
+                  {clubIsOpen && !clubPrice && ` ${club.freeNote} ${club.feeNote}`}
                 </p>
+                <a className="btn ink" href="/club">
+                  {clubIsOpen ? "See the Club and join" : "See what's in the Club"}
+                </a>
+              </div>
+              <div className="le-list">
+                <h3>Hear first when a pack drops</h3>
                 <CaptureForm
                   formId="join"
                   id="learn-email"
                   source="waitlist"
-                  label="Join the waitlist. You'll hear first when each pack drops, and get my free Starter Kit today."
+                  label="Join the waitlist, and get my free Starter Kit today."
                   button="Join the waitlist"
                   note={
                     <>
                       Plus my free newsletter, one email a week. Unsubscribe anytime. <a href="/privacy">Privacy</a>
                     </>
                   }
-                />
-              </div>
-              <div id="next" className="learn-next">
-                <div className="ln-head">
-                  <h3>Packs and videos on the way</h3>
-                  <p>
-                    {clubIsOpen ? "The 18K Club is open now. " : coming.length > 0 ? "Packs, videos and a members' club. " : "A members' club. "}Join the
-                    waitlist to hear first when each {clubIsOpen ? "pack and video" : "one"} drops.
-                  </p>
-                </div>
-                {/* Each pack is one closed row: its name and where it stands; tap it to read what it is (and, for the guide, to pre-order). */}
-                <ul className="ln-list">
-                  <li id="community">
-                    <details className="pack">
-                      <summary>
-                        <span className="pack-name">
-                          <b>The 18K Club</b>
-                        </span>
-                        <span className={clubIsOpen ? "pack-status on" : "pack-status"}>{clubIsOpen ? "Open now" : "Coming soon"}</span>
-                      </summary>
-                      <div className="pack-body">
-                        <span className="kind">Community</span>
-                        <p>Three live sessions a month, a London meetup, and a private group for feedback on your work. {club.included}</p>
-                        {clubIsOpen && !clubPrice && (
-                          <p>
-                            {club.freeNote} {club.feeNote}
-                          </p>
-                        )}
-                        <p>
-                          <a href="/club">{clubIsOpen ? "See the Club and join" : "See what's in the Club"}</a>
-                        </p>
-                      </div>
-                    </details>
-                  </li>
-                  {drops.map((d) => (
-                    <li id={d.slug} key={d.slug}>
-                      <details className="pack">
-                        <summary>
-                          <span className="pack-name">
-                            <b>{d.name}</b>
-                          </span>
-                          <span className={d.ready ? "pack-status on" : "pack-status"}>
-                            {d.preorder ? `Pre-order ${formatMoney(d.amount, d.currency)}` : d.ready ? "Out now" : "Nearly ready"}
-                          </span>
-                        </summary>
-                        <div className="pack-body">
-                          <span className="kind">
-                            {d.kind}, {d.preorder ? d.when : d.ready ? "Out now" : "Nearly ready"}
-                          </span>
-                          <p>{d.summary}</p>
-                          {d.preorder ? (
-                            <p className="drop-offer">
-                              <b>{formatMoney(d.preorderPrice, d.currency)}</b> to pre-order. That&apos;s a special discounted price. It goes up to{" "}
-                              {formatMoney(d.fullPrice, d.currency)} on the day it drops.
-                            </p>
-                          ) : d.ready ? (
-                            <p className="drop-offer">
-                              <b>{formatMoney(d.amount, d.currency)}</b>. Your access link comes by email straight after you pay.
-                            </p>
-                          ) : (
-                            <p className="drop-offer">Join the waitlist and I&apos;ll email you the moment it&apos;s ready.</p>
-                          )}
-                          {d.ready && (
-                            <div className="drop-buy">
-                              <BuyButton
-                                slug={d.slug}
-                                name={d.name}
-                                value={d.amount / 100}
-                                currency={d.currency}
-                                label={`${d.preorder ? "Pre-order" : "Buy"} for ${formatMoney(d.amount, d.currency)}`}
-                              />
-                              <small>
-                                {d.preorder ? `Pay by card through Stripe. I'll email it to you on ${d.day}, and you can get a full refund until then.` : "Pay by card through Stripe."}{" "}
-                                <a href="/refunds">Refunds</a>
-                              </small>
-                            </div>
-                          )}
-                        </div>
-                      </details>
-                    </li>
-                  ))}
-                  {coming.map((p) => (
-                    <li id={p.slug} key={p.slug}>
-                      <details className="pack">
-                        <summary>
-                          <span className="pack-name">
-                            <b>{p.name}</b>
-                            {p.flagship && (
-                              <span className="hallmark">
-                                <span>750</span>
-                                <span>Flagship</span>
-                              </span>
-                            )}
-                          </span>
-                          <span className="pack-status">Coming soon</span>
-                        </summary>
-                        <div className="pack-body">
-                          <span className="kind">{[p.kind, ...p.meta].join(", ")}</span>
-                          <p>{p.summary}</p>
-                        </div>
-                      </details>
-                    </li>
-                  ))}
-                </ul>
-                <CaptureForm
-                  id="early-email"
-                  source="waitlist"
-                  label="Join the waitlist to hear first when each one drops."
-                  button="Join the waitlist"
-                  note="Plus my free newsletter, one email a week. Unsubscribe anytime."
                 />
               </div>
             </div>

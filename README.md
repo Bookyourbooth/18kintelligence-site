@@ -10,6 +10,9 @@ products sold through Stripe, and the 18K Club (`/club`). Next.js 16 (App Router
   Each sends its own email through Resend and saves the contact to the "18K Intelligence list" segment with a `source`.
   Resend is shared with bybhub and 4angles, and one unsubscribe covers all three, so a contact who's already there
   joins the list but keeps their unsubscribe and their first `source` (`upsertContact` in `src/lib/server.ts`).
+- **The packs section** (`#learn`, `src/components/skill-list.tsx`): four headings that open like dropdowns, Build with AI,
+  Marketing, Content and Sales. A link to a pack (`#content-os`) opens its heading and goes to it.
+  Every free pack, drop and product in `src/content.ts` names its heading (`skill`).
 - **Products** (`src/content.ts`): name, copy, price and a `live` switch. A product only sells when `live: true`
   and its `ACCESS_URL_<SLUG>` is set; until then the card says "Coming soon" and points to the list.
 - **Checkout** (`POST /api/checkout`): Stripe Checkout with the price taken from `content.ts` on the server.
