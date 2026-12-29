@@ -96,8 +96,8 @@ next dates, and the first link in the menu. All three send people to `/club`.
 - **Prices** are made in Stripe the first time each one is used, so there's nothing to set up there. Changing a price in
   `src/club.ts` makes a new one and leaves existing members on theirs.
 - **Places:** the first 30 who pay get the founding price, counted in Stripe. People who leave still count.
-- **One to one:** not sold on the site. `/club` sends people to the free call, and Kwame gives the price there and sends a
-  payment link. What it is and how many places are in `club.oneToOne`. Keep its price out of this repo: the repo is public.
+- **One to one:** not sold on the site. `/club` sends people to the free call, and Kwame agrees it with each person there. Keep
+  its price, its terms and what it comes with off the site and out of this repo: the repo is public.
 - **Cancelling:** `/club/manage` sends members to Stripe's own page, set up on first use.
 - **Leavers:** add `customer.subscription.deleted` to the webhook's events in Stripe to get the "take them out of the
   group" email. Without it, check Stripe for cancelled members by hand.

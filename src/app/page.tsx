@@ -417,8 +417,7 @@ export default async function Home() {
                   {clubIsOpen && !clubPrice
                     ? "The Club is free for now, with a monthly fee later, and members get all my courses and packs for free. You can buy some packs on their own too. "
                     : "They're all paid. "}
-                  One to one is {club.oneToOne.calls} a month with me, on what you&apos;re working on. Book a free call and
-                  I&apos;ll give you the price.{" "}
+                  For one to one, book a free call and tell me what you want to do.{" "}
                   {guide?.preorder ? `The first pack drops on ${guide.day}. ` : ""}
                   {clubIsOpen ? (
                     <>

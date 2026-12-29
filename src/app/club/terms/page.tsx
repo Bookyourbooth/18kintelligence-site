@@ -23,7 +23,7 @@ export default function ClubTerms() {
         <h1>Club terms</h1>
         <p>
           The 18K Club is run by Kwame Afrifah-Owusu, trading as 18K Intelligence. These terms are between you and me. They apply from the
-          day you join.{address ? ` You can write to me at ${address}.` : ""} Last updated 23 December 2026.
+          day you join.{address ? ` You can write to me at ${address}.` : ""} Last updated 29 December 2026.
         </p>
         {!club.payments && (
           <>
@@ -41,11 +41,6 @@ export default function ClubTerms() {
           on the site.
         </p>
         <p>
-          One to one is everything in the Club, plus {club.oneToOne.calls} with me each month on video, at times we agree. Calls you don&apos;t
-          book don&apos;t carry over to the next month. Need to move one? Tell me at least 24 hours before. If I have to cancel one, we pick a
-          new time, or I refund it if we can&apos;t.
-        </p>
-        <p>
           If I have to move or cancel a session, I&apos;ll post in the group and give you a new date. If a month has fewer sessions than I promised
           and I can&apos;t make it up, ask me and I&apos;ll refund that part.
         </p>
@@ -59,10 +54,7 @@ export default function ClubTerms() {
             : "You don't pay on this site. I'll message you myself about when and how to pay, and nothing is taken without you paying it."}{" "}
           The price you {showsPrice() ? "join" : "start"} at stays the same for as long as your membership runs without a break.
         </p>
-        <p>
-          One to one is paid from the start. I give you the price before you agree to anything, then send you a payment link for each month. Your
-          calls for that month are booked once it&apos;s paid.
-        </p>
+        <p>One to one isn&apos;t part of these terms. If we agree to work together, I send you what we agreed before you pay.</p>
         <h2>Cancelling</h2>
         <p>
           {club.payments ? (
