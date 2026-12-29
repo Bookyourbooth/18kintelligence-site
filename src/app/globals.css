@@ -343,15 +343,21 @@ section { padding-block: var(--sec); }
   .faq details:hover, .faq details[open] { background: transparent; }
 }
 
-/* Learn: the second path. The four things I do, each a heading with its packs beside it, then the Club and the waitlist. No gold fills. */
-.skills { display: grid; gap: clamp(56px, 6vw, 88px); margin-top: clamp(48px, 6vw, 80px); }
-.skill { padding-block: 0; scroll-margin-top: 24px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px var(--gutter); align-items: start; }
-.sk-head { grid-column: 1 / span 4; display: grid; gap: 10px; }
-.sk-head h3 { font: 400 var(--step-head)/1.08 var(--serif); font-optical-sizing: auto; letter-spacing: -.015em; }
-.sk-head p { color: var(--mute); max-width: 32ch; }
-.sk-rows { grid-column: 5 / -1; list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.sk-row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px 28px; padding: 18px 20px; background: var(--raise); border-radius: var(--r); scroll-margin-top: 96px; transition: background-color var(--t-fast) var(--ease); }
-.sk-row:has(a.btn):hover { background: var(--raise-2); }
+/* Learn: the second path. The four things I do, each a dropdown that opens to its packs, then the Club and the waitlist. No gold fills. */
+.skills { display: grid; gap: 10px; margin-top: clamp(40px, 5vw, 64px); }
+.skill { background: var(--raise); border-radius: var(--r); scroll-margin-top: 16px; transition: background-color var(--t-fast) var(--ease); }
+.skill:not([open]):hover { background: var(--raise-2); }
+.skill > summary { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr) 10px; align-items: center; gap: 6px var(--gutter); min-height: 112px; padding: 20px clamp(20px, 2.4vw, 36px); list-style: none; cursor: pointer; border-radius: var(--r); }
+.skill > summary::-webkit-details-marker { display: none; }
+.skill > summary::after { content: ""; width: 10px; height: 10px; margin-top: -5px; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: rotate(45deg); transition: transform var(--t) var(--ease); }
+.skill[open] > summary::after { transform: translateY(6px) rotate(-135deg); }
+.skill > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.skill h3 { font: 400 var(--step-head)/1.08 var(--serif); font-optical-sizing: auto; letter-spacing: -.015em; }
+.sk-line { color: var(--mute); text-wrap: pretty; }
+.sk-inside { color: var(--mute); font-size: var(--step-small); text-align: right; }
+.sk-rows { list-style: none; margin: 0; padding: 0 clamp(10px, 1.2vw, 18px) clamp(10px, 1.2vw, 18px); display: grid; gap: 8px; }
+.sk-row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px 28px; padding: 18px clamp(16px, 1.3vw, 20px); background: var(--raise-2); border-radius: var(--r); scroll-margin-top: 96px; transition: background-color var(--t-fast) var(--ease); }
+.sk-row:has(a.btn):hover { background: #26221E; }
 .sk-what { display: grid; gap: 4px; min-width: 0; }
 .sk-what h4 { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font: 500 var(--step-lead)/1.25 var(--body); letter-spacing: -.012em; }
 .sk-what p { color: var(--mute); max-width: 56ch; }
@@ -359,10 +365,10 @@ section { padding-block: var(--sec); }
 .sk-what .ticks { margin-top: 8px; color: var(--mute); }
 .sk-get { flex: none; display: grid; justify-items: end; }
 .sk-get .btn { min-height: 44px; padding-inline: 20px; }
-.sk-get .btn.quiet { background: var(--raise-3); }
+.sk-get .btn.quiet { background: #383229; }
 /* The whole row takes the tap. */
 .sk-get a.btn::after { content: ""; position: absolute; inset: 0; }
-.sk-row:has(a.btn):hover .btn.quiet { background: #35302B; }
+.sk-row:has(a.btn):hover .btn.quiet { background: #453E33; }
 /* The things you can buy: white, because gold is only for the call. */
 .sk-get .btn.au { background: var(--ink); color: var(--bg); font-weight: 600; }
 .sk-get .buy-msg { max-width: 28ch; margin-top: 8px; }
@@ -374,7 +380,10 @@ section { padding-block: var(--sec); }
 .le-list .btn.quiet { background: var(--raise-3); }
 .le-list .btn.quiet:hover { background: #35302B; }
 @media (max-width: 900px) {
-  .sk-head, .sk-rows { grid-column: 1 / -1; }
+  /* The name and the arrow on the first line, what it is and what's inside under them. */
+  .skill > summary { grid-template-columns: minmax(0, 1fr) 10px; min-height: 0; padding-block: 20px; }
+  .skill > summary::after { grid-column: 2; grid-row: 1; }
+  .sk-line, .sk-inside { grid-column: 1; text-align: left; }
   .learn-end { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
@@ -724,7 +733,7 @@ html:has(.book-sheet[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, .btn.au svg, .chip span, .chip span::before, .reel h3, .sc-became, .sl-dot, .faq details, .faq summary::after, .sk-row, .reel-more summary, .reel-more summary::after, .mbar, .mbar.away, .bs-frame iframe, .bs-close { transition: none; }
+  .btn, .btn.au svg, .chip span, .chip span::before, .reel h3, .sc-became, .sl-dot, .faq details, .faq summary::after, .skill, .skill > summary::after, .sk-row, .reel-more summary, .reel-more summary::after, .mbar, .mbar.away, .bs-frame iframe, .bs-close { transition: none; }
   .book-sheet[open] { animation: none; }
   .btn.au:hover svg { transform: none; }
 }

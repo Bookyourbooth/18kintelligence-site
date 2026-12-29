@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { BuyButton } from "@/components/buy-button";
 import { KitLink } from "@/components/kit-link";
-import { CURRENCY, SKILLS, formatMoney, formatPrice, site, type Drop } from "@/content";
+import { CURRENCY, SKILLS, formatMoney, formatPrice, site, type Drop, type SkillId } from "@/content";
 
 /** A drop with today's price: on pre-order, out now, or out but without its access link yet (not `ready`). */
 export type DropToday = Drop & { amount: number; preorder: boolean; ready: boolean };
@@ -29,19 +29,34 @@ function Row({ id, name, stamp, children, get, big }: { id?: string; name: strin
 
 const Soon = () => <span className="sk-soon">Coming soon</span>;
 
+/** What a closed heading says is inside it, e.g. "3 free, 1 coming soon". */
+function inside(skill: SkillId, drops: DropToday[]): string {
+  const free = site.freePacks.filter((p) => p.skill === skill).length;
+  const mine = drops.filter((d) => d.skill === skill);
+  const packs = site.products.filter((p) => p.skill === skill);
+  const preorder = mine.filter((d) => d.ready && d.preorder).length;
+  const buy = mine.filter((d) => d.ready && !d.preorder).length + packs.filter((p) => p.live).length;
+  const soon = mine.filter((d) => !d.ready).length + packs.filter((p) => !p.live).length;
+  if (!free && !preorder && !buy) return "Coming soon";
+  return [free && `${free} free`, preorder && `${preorder} on pre-order`, buy && `${buy} to buy`, soon && `${soon} coming soon`].filter(Boolean).join(", ");
+}
+
 /**
- * What Kwame does, under four headings, with every pack in the one it belongs to: free ones first, then what's for sale,
- * then what's on the way. Each pack says which heading it goes under in src/content.ts (`skill`).
+ * What Kwame does, as four headings that each open to show their packs: free ones first, then what's for sale, then what's
+ * on the way. Each pack says which heading it goes under in src/content.ts (`skill`). A link to a pack opens its heading
+ * (components/open-on-hash).
  */
 export function SkillList({ drops }: { drops: DropToday[] }) {
   return (
     <div className="skills">
       {SKILLS.map((s) => (
-        <section className="skill" id={`learn-${s.id}`} key={s.id} aria-labelledby={`sk-${s.id}`}>
-          <div className="sk-head">
-            <h3 id={`sk-${s.id}`}>{s.name}</h3>
-            <p>{s.line}</p>
-          </div>
+        // The browser can open one before React starts, when the address points inside it.
+        <details className="skill" id={`learn-${s.id}`} key={s.id} suppressHydrationWarning>
+          <summary>
+            <h3>{s.name}</h3>
+            <span className="sk-line">{s.line}</span>
+            <span className="sk-inside">{inside(s.id, drops)}</span>
+          </summary>
           <ul className="sk-rows">
             {site.freePacks
               .filter((p) => p.skill === s.id)
@@ -121,7 +136,7 @@ export function SkillList({ drops }: { drops: DropToday[] }) {
                 </Row>
               ))}
           </ul>
-        </section>
+        </details>
       ))}
     </div>
   );
