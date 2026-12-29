@@ -21,7 +21,6 @@ export const metadata: Metadata = {
 export const revalidate = 600;
 
 const money = (pence: number) => formatMoney(pence, club.currency);
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** What Kwame needs to match a sign-up to a request in the Telegram group, and to know who sent them. */
 const JOIN_FIELDS = [
@@ -182,11 +181,8 @@ export default async function Club() {
             <div className="club-more">
               <div id="one-to-one">
                 <h3>One to one</h3>
-                <p>
-                  {cap(club.oneToOne.calls)} a month with me, just on what you&apos;re working on, plus everything in the Club. I take{" "}
-                  {club.oneToOne.places} people at a time.
-                </p>
-                <p>It&apos;s paid. Book a free call first and tell me what you want to do. If it&apos;s right for you, I&apos;ll give you the price there.</p>
+                <p>I teach people one to one as well, and it&apos;s paid.</p>
+                <p>Book a free call and tell me what you want to do. If it&apos;s right for you, we&apos;ll work out the rest there.</p>
                 <a className="btn au" href={bookingSrc(club.oneToOne.focus, "/club")} target="_blank" rel="noopener noreferrer" data-booked-from="/club" data-focus={club.oneToOne.focus}>
                   Book a free call
                 </a>
@@ -233,8 +229,8 @@ export default async function Club() {
               <details>
                 <summary>How does one to one work?</summary>
                 <p>
-                  Book a free 30-minute call and tell me what you&apos;re working on. If it&apos;s right for both of us, I send you a payment link and we pick your two
-                  calls for the month. You pay a month at a time and you can stop whenever you like.
+                  Book a free 30-minute call and tell me what you&apos;re working on. If it&apos;s right for both of us, we&apos;ll work out what you need on that
+                  call.
                 </p>
               </details>
               <details>

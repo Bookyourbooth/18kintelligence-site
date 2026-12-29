@@ -45,13 +45,10 @@ export const club = {
   ] as ClubPlan[],
 
   /**
-   * One to one: a free call first, then Kwame sends a payment link. It's never sold on the site, and its price stays out of
-   * this file on purpose: he gives it on the call, and this code is public.
+   * One to one: a free call first, then Kwame sends what they agreed. Each person's is different, so what it comes with, its
+   * terms and its price are never on the site or in this repo, which is public.
    */
   oneToOne: {
-    calls: "two 60-minute calls",
-    /** People at any one time. Two calls each is 20 hours of Kwame's month when it's full. */
-    places: 10,
     /** What the booking says they want, so he can tell these calls from the others in Cal.com. */
     focus: "One to one teaching",
   },
