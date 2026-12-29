@@ -10,7 +10,7 @@
  * Google Drive or YouTube link. Until then the form still works. The email says the pack will follow, and
  * Kwame gets a note to send it by hand.
  *
- * TAGS. Every sign-up is saved in Resend with its page as `source`. Learners (system, edit, prompt, learn, shotlist, roadmap, content) also
+ * TAGS. Every sign-up is saved in Resend with its page as `source`. Learners (system, edit, prompt, learn, shotlist, roadmap, content, setup) also
  * join the "18K Intelligence list", the weekly email. Business owners (growth, win) don't: they hear about
  * working together instead. Once the segments below exist, each sign-up also joins its page's segment and its
  * audience's.
@@ -21,7 +21,7 @@ export type Copy = string | Todo;
 export const todo = (what: string): Todo => ({ todo: what });
 export const isTodo = (c: unknown): c is Todo => typeof c === "object" && c !== null && "todo" in c;
 
-export const FUNNEL_SLUGS = ["growth", "system", "edit", "prompt", "learn", "win", "shotlist", "roadmap", "content"] as const;
+export const FUNNEL_SLUGS = ["growth", "system", "edit", "prompt", "learn", "win", "shotlist", "roadmap", "content", "setup"] as const;
 export type FunnelSlug = (typeof FUNNEL_SLUGS)[number];
 export const isFunnelSlug = (s: unknown): s is FunnelSlug => typeof s === "string" && (FUNNEL_SLUGS as readonly string[]).includes(s);
 
@@ -368,6 +368,47 @@ export const funnels: Record<FunnelSlug, Funnel> = {
       href: "/#next",
     },
   },
+  // The pack is the Claude Code starter kit (18kintelligence/setup-kit on Kwame's Mac, the dark phone version), for the
+  // SETUP comment on his Claude Code video. Rebuild it there and copy it over
+  // public/packs/claude-code-starter-kit.pdf. Not the Starter Kit at /kit, which is a different thing.
+  setup: {
+    slug: "setup",
+    audience: "learner",
+    keyword: "SETUP",
+    title: "The Claude Code starter kit",
+    description: "My free kit to get you set up with Claude Code. There's no code in it. It opens straight away, and I'll email you a copy.",
+    stamp: "Free kit",
+    h1: "The Claude Code starter kit",
+    lede: OPENS_HERE,
+    fields: "basic",
+    button: "Send me the kit",
+    inside: {
+      heading: "What's in it",
+      items: [
+        "Which plan to start on, and what each one costs",
+        "Six steps to get set up, with no code",
+        "Five messages to copy that take you from an idea to your first demo",
+        "How to teach it the way you like things, so you don't have to keep saying it",
+        "Five jobs to start your own team: sales, marketing, creative, engineering and a chief of staff",
+        "What to do when it goes wrong, and a plan for your first week",
+      ],
+    },
+    pack: {
+      name: "the Claude Code starter kit",
+      url: "/packs/claude-code-starter-kit.pdf",
+      open: "Open the starter kit",
+      missing: todo("The Claude Code starter kit PDF."),
+      after: "Start with pages 2 and 3 today. Tag me @18kscales when you've built something. I want to see it.",
+      subject: "Your Claude Code starter kit",
+    },
+    next: {
+      kind: "link",
+      heading: "Want to build with other people?",
+      text: "The 18K Club is a community of like-minded people with big goals, where I teach everything I know. It's free for now.",
+      button: "See the 18K Club",
+      href: "/club",
+    },
+  },
 };
 
 export const WIN_NEEDS = { video: "Video marketing", software: "A software build", unsure: "Not sure yet" } as const;
@@ -378,7 +419,7 @@ export type WinNeed = keyof typeof WIN_NEEDS;
  * Learners who opt in also join the "18K Intelligence list" (RESEND_SEGMENT_ID). Business owners don't.
  */
 export const SEGMENTS: { page: Record<FunnelSlug, string>; audience: Record<Funnel["audience"], string>; waitlist: string } = {
-  page: { growth: "", system: "", edit: "", prompt: "", learn: "", win: "", shotlist: "", roadmap: "", content: "" },
+  page: { growth: "", system: "", edit: "", prompt: "", learn: "", win: "", shotlist: "", roadmap: "", content: "", setup: "" },
   audience: { business: "", learner: "" },
   waitlist: "",
 };
