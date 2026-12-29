@@ -63,8 +63,8 @@ export const club = {
   /** Dated sessions. Each one leaves the page once it has ended; add the next month before the last one goes. */
   sessions: [
     {
-      when: "Monday 4 January, 7pm to 8pm",
-      ends: "2027-01-04T20:00:00Z",
+      when: "Sunday 3 January, 7pm to 8pm",
+      ends: "2027-01-03T20:00:00Z",
       kind: "Seminar",
       where: "Online, in the Telegram group",
       title: "Turn your idea into a plan AI can build from",
@@ -77,7 +77,7 @@ export const club = {
       kind: "Live build",
       where: "Online, in the Telegram group",
       title: "Build a one-page website with me",
-      text: "I build one from scratch in Claude Code while you build yours alongside me. Use the plan you made on the 4th if you have one.",
+      text: "I build one from scratch in Claude Code while you build yours alongside me. Use the plan you made on the 3rd if you have one.",
       bring: "A laptop. To build along you need Claude Code, which comes with a paid Claude plan. You can watch without it.",
     },
     {
