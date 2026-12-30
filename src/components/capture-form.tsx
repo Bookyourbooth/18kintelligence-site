@@ -35,6 +35,7 @@ export function CaptureForm({ id, source, label, button, note, formId, extras = 
   const [msg, setMsg] = useState("");
   /** The Club's group link, which the server sends back once someone has signed up. */
   const [group, setGroup] = useState<{ link: string; emailed: boolean } | null>(null);
+  const [copied, setCopied] = useState<"" | "yes" | "no">("");
   const next = useRef<HTMLDivElement>(null);
 
   // The fields go once it's sent, so the page gets shorter and the next step can land off screen.
@@ -149,6 +150,28 @@ export function CaptureForm({ id, source, label, button, note, formId, extras = 
             I check everyone myself, so it can take a few hours.{" "}
             {group.emailed ? "I've emailed you this link too. If you can't see it, look in your junk folder." : "Keep this link, because my email didn't go through."}
           </small>
+          {/* From inside Instagram or TikTok the link can open Telegram without the group. Tapped inside Telegram, it finds it. */}
+          <small>
+            Telegram opened but not the group? Copy the link, paste it into your Saved Messages in Telegram and tap it there.
+          </small>
+          {copied === "no" ? (
+            <small className="cap-link">{group.link}</small>
+          ) : (
+            <button
+              className="cap-copy"
+              type="button"
+              onClick={() =>
+                Promise.resolve()
+                  .then(() => navigator.clipboard.writeText(group.link))
+                  .then(
+                    () => setCopied("yes"),
+                    () => setCopied("no"),
+                  )
+              }
+            >
+              {copied === "yes" ? "Copied" : "Copy the link"}
+            </button>
+          )}
         </div>
       )}
     </form>

@@ -411,6 +411,8 @@ section { padding-block: var(--sec); }
 .capture small { color: var(--mute); font-size: var(--step-small); }
 .capture small a { color: var(--mute); }
 .cap-next { display: grid; gap: 12px; justify-items: start; }
+.cap-copy { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: 500 var(--step-small)/1 var(--body); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.cap-next .cap-link { color: var(--ink); overflow-wrap: anywhere; user-select: all; }
 .msg { font-size: var(--step-small); min-height: 1.3em; }
 .msg.ok { color: var(--gold); }
 .msg.bad { color: #F09A8A; }
