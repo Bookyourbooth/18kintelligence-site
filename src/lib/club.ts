@@ -8,8 +8,8 @@ import type { CheckoutResult } from "@/lib/checkout";
 import { postToMeta, purchaseEvent, saleMetadata } from "@/lib/meta-server";
 import { accessUrl, button, esc, layout, mailer, saveContact, stripe, withRetry } from "@/lib/server";
 
-/** The Telegram invite link. Until it's set, Kwame sends it to each new person himself. */
-const groupUrl = () => accessUrl(club.plans[0].slug);
+/** The Telegram invite link. Until it's set, Kwame sends it to each new person himself. Its requests need his approval, so sign-ups can see it. */
+export const groupUrl = () => accessUrl(club.plans[0].slug);
 
 /** Whether someone can pay by card right now: payments are on, Stripe is set up and there's a group to send them to. */
 export const clubTakesCards = () => club.payments && Boolean(stripe && groupUrl());
@@ -45,7 +45,7 @@ export const clubOwnerEmail = ({ email, telegram, invitedBy }: { email: string; 
 <p>Telegram: <b>${esc(telegram || "not given")}</b><br>Email: ${esc(email)}<br>Invited by: ${esc(invitedBy || "nobody named")}</p>
 <p>${
     groupUrl()
-      ? "They've been sent the group link. When that name shows up in the group's join requests, approve it or turn it down there."
+      ? "They've got the group link. When that name shows up in the group's join requests, approve it or turn it down there."
       : "The site doesn't have your group link yet, so send it to them yourself."
   }</p><p>Want to ask them something first? Reply to this email.</p>`;
 

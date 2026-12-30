@@ -410,6 +410,7 @@ section { padding-block: var(--sec); }
 .capture-row input:focus, .cap-field input:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
 .capture small { color: var(--mute); font-size: var(--step-small); }
 .capture small a { color: var(--mute); }
+.cap-next { display: grid; gap: 12px; justify-items: start; }
 .msg { font-size: var(--step-small); min-height: 1.3em; }
 .msg.ok { color: var(--gold); }
 .msg.bad { color: #F09A8A; }
