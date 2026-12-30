@@ -1,5 +1,5 @@
 import { dropBySlug, dropPrice, formatMoney, kitItems, site } from "@/content";
-import { clubEmail, clubOwnerEmail } from "@/lib/club";
+import { clubEmail, clubOwnerEmail, groupUrl } from "@/lib/club";
 import { accessUrl, button, esc, layout, mailer, saveContact } from "@/lib/server";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -66,7 +66,7 @@ ${kitUrl ? button(kitUrl, "Get the kit") : "<p>I'll send your download link in a
 <p>Every week I'll also send you my free newsletter on building, filming, editing and marketing. Reply any time and tell me what you want to learn first.</p><p>Kwame<br>18K Intelligence</p>`,
   },
   club: {
-    subject: "Joining the 18K Club: what happens next",
+    subject: "Your link to join the 18K Club on Telegram",
     body: () => clubEmail(),
   },
   shotlist: {
@@ -98,6 +98,10 @@ export async function POST(request: Request) {
     return Response.json({ error: "Sign-ups are paused for a moment. Please try again shortly." }, { status: 503 });
   }
 
+  // A club sign-up gets the group link on the page as well as by email, because emails end up in junk. It's safe to show:
+  // Kwame approves each request to join.
+  const link = source === "club" ? groupUrl() : "";
+
   const s = SOURCES[source];
   const sent = await m.resend.emails.send({
     from: m.from,
@@ -107,10 +111,10 @@ export async function POST(request: Request) {
   });
   if (sent.error) {
     console.error("subscribe: email failed", sent.error);
-    // The free pack also opens on the page, so a send that fails on this end (the day's limit, an outage) still counts.
+    // The free pack and the Club's link also show on the page, so a send that fails on this end (the day's limit, an outage) still counts.
     // A bad address is the one thing the visitor can fix.
     const badAddress = sent.error.name === "validation_error" && /\bto\b/i.test(sent.error.message);
-    if (source !== "shotlist" || badAddress) {
+    if ((source !== "shotlist" && !link) || badAddress) {
       return Response.json({ error: "We couldn't send your email. Check the address and try again." }, { status: badAddress ? 422 : 502 });
     }
   }
@@ -132,5 +136,5 @@ export async function POST(request: Request) {
   if (source === "early" && m.ownerTo) {
     await m.resend.emails.send({ from: m.from, to: m.ownerTo, subject: "New 18K early-access signup", html: layout(`<p>${esc(email)} joined the list for courses and the Club.</p>`) });
   }
-  return Response.json({ ok: true, emailed: !sent.error });
+  return Response.json({ ok: true, emailed: !sent.error, ...(link ? { link } : {}) });
 }

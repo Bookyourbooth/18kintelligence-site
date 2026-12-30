@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { trackSignUp } from "@/lib/meta-pixel";
 
 const DONE = {
@@ -33,6 +33,17 @@ type Props = {
 export function CaptureForm({ id, source, label, button, note, formId, extras = [] }: Props) {
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [msg, setMsg] = useState("");
+  /** The Club's group link, which the server sends back once someone has signed up. */
+  const [group, setGroup] = useState<{ link: string; emailed: boolean } | null>(null);
+  const [copied, setCopied] = useState<"" | "yes" | "no">("");
+  const next = useRef<HTMLDivElement>(null);
+
+  // The fields go once it's sent, so the page gets shorter and the next step can land off screen.
+  useEffect(() => {
+    if (!group) return;
+    const box = next.current?.getBoundingClientRect();
+    if (box && (box.top < 80 || box.bottom > window.innerHeight)) next.current?.scrollIntoView({ block: "center" });
+  }, [group]);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -69,8 +80,10 @@ export function CaptureForm({ id, source, label, button, note, formId, extras = 
       if (!d.get("website")) trackSignUp(source, { email });
       // The field is about to go: blur it first, since Safari sends no focusout for a removed field.
       (form.elements.namedItem("email") as HTMLInputElement | null)?.blur();
+      const link = typeof data.link === "string" && data.link.startsWith("https://t.me/") ? data.link : "";
+      setGroup(link ? { link, emailed: data.emailed !== false } : null);
       setState("done");
-      setMsg(DONE[source]);
+      setMsg(link ? "One more step: press the button and ask to join the group." : DONE[source]);
     } catch {
       setState("idle");
       setMsg("You seem to be offline. Check your connection and try again.");
@@ -79,7 +92,7 @@ export function CaptureForm({ id, source, label, button, note, formId, extras = 
 
   return (
     <form className="capture" id={formId} method="post" onSubmit={onSubmit} noValidate>
-      {extras.length > 0 ? (
+      {group ? null : extras.length > 0 ? (
         <p className="label g">{label}</p>
       ) : (
         <label className="label g" htmlFor={id}>
@@ -128,6 +141,39 @@ export function CaptureForm({ id, source, label, button, note, formId, extras = 
       <p className={`msg${state === "done" ? " ok" : msg ? " bad" : ""}`} role="status">
         {msg}
       </p>
+      {state === "done" && group && (
+        <div className="cap-next" ref={next}>
+          <a className="btn" href={group.link} target="_blank" rel="noopener noreferrer">
+            Ask to join on Telegram
+          </a>
+          <small>
+            I check everyone myself, so it can take a few hours.{" "}
+            {group.emailed ? "I've emailed you this link too. If you can't see it, look in your junk folder." : "Keep this link, because my email didn't go through."}
+          </small>
+          {/* From inside Instagram or TikTok the link can open Telegram without the group. Tapped inside Telegram, it finds it. */}
+          <small>
+            Telegram opened but not the group? Copy the link, paste it into your Saved Messages in Telegram and tap it there.
+          </small>
+          {copied === "no" ? (
+            <small className="cap-link">{group.link}</small>
+          ) : (
+            <button
+              className="cap-copy"
+              type="button"
+              onClick={() =>
+                Promise.resolve()
+                  .then(() => navigator.clipboard.writeText(group.link))
+                  .then(
+                    () => setCopied("yes"),
+                    () => setCopied("no"),
+                  )
+              }
+            >
+              {copied === "yes" ? "Copied" : "Copy the link"}
+            </button>
+          )}
+        </div>
+      )}
     </form>
   );
 }
