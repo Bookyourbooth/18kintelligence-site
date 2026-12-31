@@ -411,6 +411,7 @@ const LISTS = {
   roadmap: "AI roadmap pack",
   content: "$39 content stack pack",
   setup: "Claude Code starter kit",
+  app: "App starter kit",
 } as const;
 
 /**

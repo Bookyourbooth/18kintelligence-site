@@ -10,7 +10,7 @@
  * Google Drive or YouTube link. Until then the form still works. The email says the pack will follow, and
  * Kwame gets a note to send it by hand.
  *
- * TAGS. Every sign-up is saved in Resend with its page as `source`. Learners (system, edit, prompt, learn, shotlist, roadmap, content, setup) also
+ * TAGS. Every sign-up is saved in Resend with its page as `source`. Learners (system, edit, prompt, learn, shotlist, roadmap, content, setup, app) also
  * join the "18K Intelligence list", the weekly email. Business owners (growth, win) don't: they hear about
  * working together instead. Once the segments below exist, each sign-up also joins its page's segment and its
  * audience's.
@@ -21,7 +21,7 @@ export type Copy = string | Todo;
 export const todo = (what: string): Todo => ({ todo: what });
 export const isTodo = (c: unknown): c is Todo => typeof c === "object" && c !== null && "todo" in c;
 
-export const FUNNEL_SLUGS = ["growth", "system", "edit", "prompt", "learn", "win", "shotlist", "roadmap", "content", "setup"] as const;
+export const FUNNEL_SLUGS = ["growth", "system", "edit", "prompt", "learn", "win", "shotlist", "roadmap", "content", "setup", "app"] as const;
 export type FunnelSlug = (typeof FUNNEL_SLUGS)[number];
 export const isFunnelSlug = (s: unknown): s is FunnelSlug => typeof s === "string" && (FUNNEL_SLUGS as readonly string[]).includes(s);
 
@@ -409,6 +409,48 @@ export const funnels: Record<FunnelSlug, Funnel> = {
       href: "/club",
     },
   },
+  // The pack is the app starter kit (18kintelligence/app-kit on Kwame's Mac, the dark phone version), for the APP
+  // comment on "Launch an app in under 60 seconds". Rebuild it there and copy it over
+  // public/packs/app-starter-kit.pdf. The prices and store rules in it were checked on 31 December 2026.
+  app: {
+    slug: "app",
+    audience: "learner",
+    keyword: "APP",
+    title: "The app starter kit",
+    description: "My free kit to help you build your first app. There's no code in it. It opens straight away, and I'll email you a copy.",
+    stamp: "Free kit",
+    h1: "The app starter kit",
+    lede: OPENS_HERE,
+    fields: "basic",
+    button: "Send me the kit",
+    inside: {
+      heading: "What's in it",
+      items: [
+        "What everything costs, and what's free until you launch",
+        "Four messages that turn your idea into a document Claude can build from",
+        "What one page of that document looks like, from my own app",
+        "Two ways to build it, and what to type",
+        "How to set up log-ins and payments safely with Supabase and Stripe",
+        "What Apple looks for before it lets you on the App Store",
+        "How to get your first users, and a plan for your first two weeks",
+      ],
+    },
+    pack: {
+      name: "the app starter kit",
+      url: "/packs/app-starter-kit.pdf",
+      open: "Open the starter kit",
+      missing: todo("The app starter kit PDF."),
+      after: "Start with page 2 today. Tag me @18kscales when you've got it on your phone. I want to see it.",
+      subject: "Your app starter kit",
+    },
+    next: {
+      kind: "link",
+      heading: "Want to build with other people?",
+      text: "The 18K Club is a community of like-minded people with big goals, where I teach everything I know. It's free for now.",
+      button: "See the 18K Club",
+      href: "/club",
+    },
+  },
 };
 
 export const WIN_NEEDS = { video: "Video marketing", software: "A software build", unsure: "Not sure yet" } as const;
@@ -419,7 +461,7 @@ export type WinNeed = keyof typeof WIN_NEEDS;
  * Learners who opt in also join the "18K Intelligence list" (RESEND_SEGMENT_ID). Business owners don't.
  */
 export const SEGMENTS: { page: Record<FunnelSlug, string>; audience: Record<Funnel["audience"], string>; waitlist: string } = {
-  page: { growth: "", system: "", edit: "", prompt: "", learn: "", win: "", shotlist: "", roadmap: "", content: "", setup: "" },
+  page: { growth: "", system: "", edit: "", prompt: "", learn: "", win: "", shotlist: "", roadmap: "", content: "", setup: "", app: "" },
   audience: { business: "", learner: "" },
   waitlist: "",
 };
