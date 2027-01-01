@@ -31,6 +31,7 @@ const DONE: Record<FunnelSlug, string> = {
   content: "Here's the content stack",
   setup: "Here's the starter kit",
   app: "Here's the app starter kit",
+  launch: "Here's the app launch starter kit",
 };
 
 const WHO = {

@@ -412,6 +412,7 @@ const LISTS = {
   content: "$39 content stack pack",
   setup: "Claude Code starter kit",
   app: "App starter kit",
+  launch: "App launch starter kit",
 } as const;
 
 /**
