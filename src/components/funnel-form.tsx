@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import { BotTrap, trapped } from "@/components/bot-trap";
 import type { FunnelSlug } from "@/funnels";
 import { finishDmForm, trackSignUp } from "@/lib/meta-pixel";
 
@@ -163,6 +164,11 @@ export function FunnelForm({ page, fields, button, note, needs, heading, pack, n
       if (!val("need")) return stop("Pick what you need.", "need");
       if (!val("why")) return stop("Tell me why your business should win.", "why");
     }
+    const again = trapped(f);
+    if (again) {
+      setMsg(again);
+      return;
+    }
 
     setState("sending");
     setMsg("");
@@ -182,7 +188,6 @@ export function FunnelForm({ page, fields, button, note, needs, heading, pack, n
           why: val("why"),
           marketing: d.get("marketing") === "yes",
           utm: utmTags(),
-          botcheck: val("botcheck"),
         }),
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string; field?: string; pack?: Delivered; emailed?: boolean };
@@ -193,8 +198,7 @@ export function FunnelForm({ page, fields, button, note, needs, heading, pack, n
         else setMsg(text);
         return;
       }
-      // The server quietly turns away anything that filled in the hidden field, so that isn't a lead.
-      if (!val("botcheck")) trackSignUp(page, { email: val("email") });
+      trackSignUp(page, { email: val("email") });
       finishDmForm();
       clearDraft(page);
       // The field is about to go: blur it first, since Safari sends no focusout for a removed field.
@@ -369,10 +373,7 @@ export function FunnelForm({ page, fields, button, note, needs, heading, pack, n
           </label>
         </>
       )}
-      <div className="hp" aria-hidden="true">
-        <label htmlFor={`${page}-botcheck`}>Leave this empty</label>
-        <input id={`${page}-botcheck`} name="botcheck" type="text" tabIndex={-1} autoComplete="off" />
-      </div>
+      <BotTrap />
       {/* Off until the page's code has loaded, so an early tap can't send the form the browser's own way. */}
       <button className={`btn ink${ready ? "" : " wait"}`} type="submit" disabled={!ready || state === "sending"} aria-describedby={noteId}>
         {state === "sending" ? "Sending…" : button}

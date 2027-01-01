@@ -85,7 +85,6 @@ ${kitUrl ? button(kitUrl, "Get the kit") : "<p>I'll send your download link in a
  */
 export async function POST(request: Request) {
   const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
-  if (body.website) return Response.json({ ok: true }); // honeypot
 
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase().slice(0, 200) : "";
   const source = typeof body.source === "string" && body.source in SOURCES ? (body.source as keyof typeof SOURCES) : null;

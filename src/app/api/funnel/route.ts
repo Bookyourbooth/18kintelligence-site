@@ -82,8 +82,6 @@ export async function POST(request: Request) {
   const body = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
   const f = isFunnelSlug(body.page) ? funnels[body.page] : null;
   if (!f) return fail("Something went wrong. Refresh the page and try again.", 400);
-  // The hidden field only a bot fills in. It gets the same answer as a person, and nothing is sent or saved.
-  if (line(body.botcheck, 50)) return Response.json({ ok: true, pack: null, emailed: true });
 
   const email = line(body.email, 200).toLowerCase();
   if (!EMAIL.test(email)) return fail("Enter a valid email address, like you@example.com.", 422, "email");
