@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { BotTrap, trapped } from "@/components/bot-trap";
 
 /** Ask Kwame a question on the site. It reaches his inbox (api/contact) and he replies by email. */
 export function ContactForm({ id }: { id: string }) {
@@ -22,13 +23,18 @@ export function ContactForm({ id }: { id: string }) {
       (form.elements.namedItem("message") as HTMLTextAreaElement | null)?.focus();
       return;
     }
+    const again = trapped(form);
+    if (again) {
+      setMsg(again);
+      return;
+    }
     setState("sending");
     setMsg("");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: d.get("name"), email, message: d.get("message"), website: d.get("website") }),
+        body: JSON.stringify({ name: d.get("name"), email, message: d.get("message") }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -65,10 +71,7 @@ export function ContactForm({ id }: { id: string }) {
             <label htmlFor={`${id}-message`}>Your question</label>
             <textarea id={`${id}-message`} name="message" rows={4} maxLength={4000} required />
           </div>
-          <div className="hp" aria-hidden="true">
-            <label htmlFor={`${id}-website`}>Website</label>
-            <input id={`${id}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
-          </div>
+          <BotTrap />
           <button className="btn quiet" type="submit" disabled={state === "sending"}>
             {state === "sending" ? "Sending…" : "Send my question"}
           </button>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { BotTrap, trapped } from "@/components/bot-trap";
 import { trackSignUp } from "@/lib/meta-pixel";
 
 const DONE = {
@@ -62,13 +63,18 @@ export function CaptureForm({ id, source, label, button, note, formId, extras = 
       (form.elements.namedItem(missing.name) as HTMLInputElement | null)?.focus();
       return;
     }
+    const again = trapped(form);
+    if (again) {
+      setMsg(again);
+      return;
+    }
     setState("sending");
     setMsg("");
     try {
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...more, email, source, website: d.get("website") }),
+        body: JSON.stringify({ ...more, email, source }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -76,8 +82,7 @@ export function CaptureForm({ id, source, label, button, note, formId, extras = 
         setMsg(data.error ?? "Something went wrong. Please try again.");
         return;
       }
-      // The server quietly turns away anything that filled in the hidden field, so that isn't a lead.
-      if (!d.get("website")) trackSignUp(source, { email });
+      trackSignUp(source, { email });
       // The field is about to go: blur it first, since Safari sends no focusout for a removed field.
       (form.elements.namedItem("email") as HTMLInputElement | null)?.blur();
       const link = typeof data.link === "string" && data.link.startsWith("https://t.me/") ? data.link : "";
@@ -133,10 +138,7 @@ export function CaptureForm({ id, source, label, button, note, formId, extras = 
           </button>
         </div>
       )}
-      <div className="hp" aria-hidden="true">
-        <label htmlFor={`${id}-website`}>Website</label>
-        <input id={`${id}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
-      </div>
+      <BotTrap />
       {note && state !== "done" && <small>{note}</small>}
       <p className={`msg${state === "done" ? " ok" : msg ? " bad" : ""}`} role="status">
         {msg}
